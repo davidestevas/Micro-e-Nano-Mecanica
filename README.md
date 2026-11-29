@@ -106,6 +106,32 @@ cd 06_abaqus_bars
 python3 05_python_bridge/make_final_figures.py
 ```
 
+
+### 4b. Verificacoes MD: 5 Sementes (300 K) e Seccao 2x2 / 4x4
+```bash
+cd 04_lammps_bars
+lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 135791 -var tag L5nm_v10ms_s3 -in in.bar_300K_pull -log log.bar300K_L5nm_v10ms_s3
+lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 246802 -var tag L5nm_v10ms_s4 -in in.bar_300K_pull -log log.bar300K_L5nm_v10ms_s4
+lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 774411 -var tag L5nm_v10ms_s5 -in in.bar_300K_pull -log log.bar300K_L5nm_v10ms_s5
+lmp_serial -var Lnm 5 -var du 0.02 -var nsteps 550 -var dskip 50 -in in.bar_0K_pull_2x2 -log log.bar0K_L5nm_2x2
+lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_2x2 -in in.bar_300K_pull_2x2 -log log.bar300K_L5nm_v10ms_2x2
+python3 ../05_python_bridge/analyze_md_verifications.py
+```
+
+### 5b. GCI Uniforme (r = 2), Figuras Finais e Registo de Execucao
+No Windows (`06_abaqus_bars/`): `abaqus python make_fix_and_gci_r2.py`, correr `gci_{pbc,free}_r2_M{1,2,3}` e `bar0K_L10nm_bilin`, e extrair tempos com `abaqus python extract_timings.py`.
+
+```bash
+python3 05_python_bridge/compute_gci.py
+python3 05_python_bridge/update_figs_3_4.py
+python3 05_python_bridge/update_fig05_gci.py
+python3 05_python_bridge/make_execution_log.py
+```
+
+Ver `EXECUTION_LOG.md` (comando, maquina e tempo de cada simulacao). Os ficheiros `gci_{pbc,free}_M*` antigos foram substituidos por `gci_{pbc,free}_r2_M*`; `bar0K_L40nm_bilin` nao convergiu no pico.
+
+---
+
 ## Principais Resultados
 
 | Propriedade / Métrica | 0 K | 300 K (10 m/s) | 300 K (1 m/s) |
