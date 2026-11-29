@@ -231,39 +231,10 @@ ax2.legend(loc="lower right", fontsize=7.5)
 fig.tight_layout()
 save_fig(fig, "fig04_scaling_and_rate")
 
-# FIG 5: Convergencia de malha GCI (PBC vs Faces Livres)
-fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.4, 4.3))
-pbc_jobs = [("gci_pbc_M1", "M1 (66 el, h=0.50 nm)", "C0", ":"),
-            ("bar0K_L5nm_xn", "M2 (420 el, h=0.25 nm)", "C0", "--"),
-            ("gci_pbc_M3", "M3 (1488 el, h=0.17 nm)", "C0", "-")]
-free_jobs = [("gci_free_M1", "M1 livre (66 el, h=0.50 nm)", "C3", ":"),
-             ("gci_free_M2", "M2 livre (504 el, h=0.25 nm)", "C3", "--"),
-             ("gci_free_M3", "M3 livre (1674 el, h=0.17 nm)", "C3", "-")]
-
-for jn, lbl, col, ls in pbc_jobs + free_jobs:
-    c = load_abq_csv(jn)
-    if c:
-        ax1.plot(c["u"], c["Tn"], ls, color=col, lw=1.7, label=lbl)
-ax1.set_xlim(0, 1.05)
-ax1.set_ylim(0, 17.0)
-ax1.set_xlabel("Deslocamento total $u$ (nm)")
-ax1.set_ylabel(r"Tração normal $T_n$ (GPa)")
-ax1.set_title(r"(a) Convergência de malha e condição lateral ($L=5$ nm, 0 K)")
-ax1.legend(loc="lower right", fontsize=7.3)
-
-hs = np.array([0.50, 0.25, 1.0/6.0])
-upk_pbc = [load_abq_csv(jn)["u"][np.argmax(load_abq_csv(jn)["Tn"])] for jn, _, _, _ in pbc_jobs]
-upk_free = [load_abq_csv(jn)["u"][np.argmax(load_abq_csv(jn)["Tn"])] for jn, _, _, _ in free_jobs]
-
-ax2.plot(hs, upk_pbc, "C0o-", lw=1.8, ms=6, label=r"PBC laterais ($\mathrm{GCI}_{21}=0.076\%$)")
-ax2.plot(hs, upk_free, "C3s-", lw=1.8, ms=6, label=r"Faces livres ($\mathrm{GCI}_{21}=0.009\%$)")
-ax2.invert_xaxis()
-ax2.set_xlabel("Tamanho característico da malha $h$ (nm)")
-ax2.set_ylabel(r"Deslocamento no pico $u_{\mathrm{pico}}$ (nm)")
-ax2.set_title(r"(b) Refinamento de malha ($h = 0.50 \to 0.25 \to 0.17$ nm)")
-ax2.legend(loc="center right", fontsize=8.0)
-fig.tight_layout()
-save_fig(fig, "fig05_gci_mesh_convergence")
+# FIG 5: Convergencia de malha GCI (gerada por compute_gci.py + update_fig05_gci.py, sem valores hardcoded)
+import subprocess, sys
+subprocess.run([sys.executable, str(BRIDGE_DIR / 'compute_gci.py')], check=True)
+subprocess.run([sys.executable, str(BRIDGE_DIR / 'update_fig05_gci.py')], check=True)
 
 # Tabela resumo
 print("\n=== 0 K (LAMMPS MS vs Abaqus Xu-Needleman) ===")
