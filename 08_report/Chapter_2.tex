@@ -1,0 +1,68 @@
+\chapter{Methodology and Model Description}
+
+\section{Overview of the Multiscale Workflow and Nomenclature}
+The multiscale pipeline comprises four sequential stages: (1)~bulk crystal calibration and $\Sigma 5(310)[001]$ bicrystal energy minimization in LAMMPS~\cite{thompson2022}; (2)~extraction of intrinsic Mode~I traction--separation laws from short cells ($L_{\text{mob}} < L_{\text{snap}}$); (3)~direct atomistic tensile benchmarks on bicrystal bars ($L = 2\text{--}40\;\text{nm}$); and (4)~3D anisotropic FE simulations with zero-thickness cohesive elements in Abaqus/Standard~2023~\cite{abaqus2023}. All scripts, input decks, extracted CSVs, and execution logs are archived at \url{https://github.com/davidestevas/Micro-e-Nano-Mecanica}. Table~\ref{tab:nomenclature} summarizes the principal symbols.
+
+\begin{table}[H]
+\centering
+\caption{Summary of principal symbols and definitions.}
+\label{tab:nomenclature}
+\small
+\begin{tabular}{@{}ll@{\hspace{1.0cm}}ll@{}}
+\toprule
+Symbol & Definition & Symbol & Definition \\
+\midrule
+$a_0, a$ & Lattice parameter ($0\;\text{K}$, $300\;\text{K}$) & $T_n, t_0$ & Normal traction, peak cohesive strength \\
+$C_{ij}$ & Cubic elastic constants & $\delta, \delta_0, \delta_f, \delta_c$ & Separation, onset, failure, XN scale \\
+$M_0, M_{300}$ & Constrained uniaxial $[310]$ modulus & $G_c, W_{\text{sep}}$ & Fracture energy, ideal work of separation \\
+$M_{\text{sec}}$ & Bulk anharmonic secant modulus & $L, L_{\text{mob}}$ & Bar length, mobile atomistic slab length \\
+$E_{[310]}$ & Unconstrained Young's modulus $[310]$ & $L_{\text{snap}}, \ell_{cz}$ & Snap-back threshold, cohesive zone length \\
+$\gamma_s, \gamma_{\text{GB}}$ & $(310)$ surface and GB excess energies & $r, p, \text{GCI}_{21}$ & Mesh ratio, observed order, fine-grid GCI \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Atomistic Model (LAMMPS)}
+\subsection{Interatomic Potential and Crystallographic Geometry}
+All atomistic simulations employ the Mishin et~al.~\cite{mishin2001} EAM alloy potential for FCC Cu (\texttt{Cu\_mishin1.eam.alloy}, cutoff $r_c = 5.51\;\text{\AA}$). The bicrystal consists of two symmetric grains rotated by $\pm \theta/2 = \pm \arctan(1/3) = \pm 18.435^\circ$ about the $[001]$ tilt axis, forming a $\Sigma 5(310)[001]$ boundary normal to $z$. The Cartesian axes align with $x = [001]$, $y = [1\bar{3}0]$ (Grain~1) / $[\bar{1}30]$ (Grain~2), and $z = [310]$ (Grain~1) / $[3\bar{1}0]$ (Grain~2), with repeat distances $a_x = a$, $a_y = \sqrt{10}\,a$, and $a_z = \sqrt{10}\,a$.
+
+The unit ($1\times 1$) periodic cross-section has lateral dimensions $L_x \times L_y = 1.1431 \times 1.4460\;\text{nm}$ ($A = 1.653\;\text{nm}^2$) at $0\;\text{K}$ and $1.1485 \times 1.4527\;\text{nm}$ ($A = 1.668\;\text{nm}^2$) at $300\;\text{K}$ after thermal expansion, containing 8 atoms per $(310)$ plane. Periodic boundary conditions (PBC) act along $x$ and $y$, while $z$ is non-periodic (\texttt{p p s}) with rigid atomic grips of thickness $\sim 1.0\;\text{nm}$ ($> r_c$) at both ends.
+
+\subsection{Minimum-Energy GB Search, Bulk Calibration, and Tensile Protocols}
+At $0\;\text{K}$, a $10 \times 10$ lateral translation grid across four overlap-deletion cutoffs ($0.55\text{--}0.85\,d_{\text{nn}}$, 400 configurations) was minimized (force tolerance $10^{-10}\;\text{eV/\AA}$) with free $z$-relaxation, verifying thickness independence ($H = 40$ vs.\ $80\;\text{\AA}$). At $300\;\text{K}$, $a(300\;\text{K})$ was equilibrated in NPT ($P=0$), and $C_{11}, C_{12}, C_{44}$ were computed from $\pm 0.5\%$ NVT strains. Timestep convergence was verified in bulk NVE ($\Delta t = 0.5$ vs.\ $1.0\;\text{fs}$, $p = 1.96$) and in $300\;\text{K}$ bar tension.
+
+At $0\;\text{K}$ (molecular statics, MS), incremental grip displacements $\Delta u = 0.02\text{--}0.05\;\text{\AA}$ are minimized at each step, extracting cohesive separation via
+\begin{equation}
+\delta = u - \frac{T_n\,L_{\text{mob}}}{M},
+\label{eq:delta_extraction}
+\end{equation}
+where $T_n = F_z / A$ and $M$ is the anisotropic $[310]$ constrained modulus ($\varepsilon_{xx} = \varepsilon_{yy} = 0$, $\sigma_{yz} = 0$). Five mobile thicknesses ($L_{\text{mob}} = 0.45\text{--}2.55\;\text{nm}$) bracketed $L_{\text{snap}}$, with $L_{\text{mob}} = 1.06\;\text{nm}$ (\texttt{Hmob11}) chosen as the $0\;\text{K}$ reference. At $300\;\text{K}$ (MD, $\Delta t = 1\;\text{fs}$), the short cell ($L_{\text{mob}} = 1.01\;\text{nm}$) was pulled at $10$ and $1\;\text{m/s}$ up to $u = 1.0\;\text{nm}$ (15-point moving average). Full bars spanned $L = 2\text{--}40\;\text{nm}$ ($0\;\text{K}$) and $L = 5\text{--}40\;\text{nm}$ ($300\;\text{K}$), supplemented at $L = 5\;\text{nm}$ ($300\;\text{K}$, $10\;\text{m/s}$) by five thermal seeds on $1\times 1$ and replicated $2\times 2$ ($2.29 \times 2.89\;\text{nm}$, $4\,480$ atoms) and $4\times 4$ ($4.59 \times 5.81\;\text{nm}$, $17\,920$ atoms) cross-sections (single run, seed 492845).
+
+\section{Cohesive Zone Law Parameterizations}
+Two constitutive laws were calibrated to reproduce both $t_0$ and $G_c$ exactly:
+\begin{enumerate}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Bilinear law:} linear elastic loading with stiffness $K_0 = t_0/\delta_0$ up to $\delta_0$, followed by linear softening to $\delta_f = 2 G_c / t_0$, giving the analytical snap-back threshold
+\begin{equation}
+L_{\text{snap}}^{\text{Bilin}} = \frac{M(\delta_f - \delta_0)}{t_0}.
+\label{eq:lsnap_bilin}
+\end{equation}
+\item \textbf{Xu--Needleman (exponential) law~\cite{xu1993}:}
+\begin{equation}
+T_n(\delta) = t_0 \frac{\delta}{\delta_c}\exp\!\left(1 - \frac{\delta}{\delta_c}\right), \qquad \delta_c = \frac{G_c}{e\,t_0},
+\label{eq:xn_law}
+\end{equation}
+whose steepest softening slope at $\delta = 2\delta_c$ is $t_0/(e\,\delta_c) = t_0^2/G_c$, yielding an exact identity between snap-back length and cohesive zone length $\ell_{cz}$:
+\begin{equation}
+L_{\text{snap}}^{\text{XN}} = \frac{M\,G_c}{t_0^2} \equiv \ell_{cz}.
+\label{eq:lsnap_xn}
+\end{equation}
+\end{enumerate}
+
+\section{Continuum Finite Element Model (Abaqus/Standard 2023)}
+Three-dimensional bicrystal bars matching the atomistic cross-sections ($1.1431 \times 1.4460\;\text{nm}$ at $0\;\text{K}$; $1.1485 \times 1.4527\;\text{nm}$ at $300\;\text{K}$) and lengths $L \in \{1, 2, 3, 5, 10, 20, 40\}\;\text{nm}$ were generated via \texttt{make\_bar\_inp.py} and solved in \textbf{Abaqus/Standard~2023}~\cite{abaqus2023}.
+\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+\item \textbf{Bulk grains:} 8-node linear bricks (\texttt{C3D8}) with full 21-component anisotropic elasticity (\texttt{*ELASTIC, TYPE=ANISOTROPIC}) obtained by rotating the LAMMPS cubic constants $(C_{11}, C_{12}, C_{44})$ by $+18.435^\circ$ (bottom grain) and $-18.435^\circ$ (top grain).
+\item \textbf{Cohesive interface:} zero-thickness \texttt{COH3D8} layer at $z = L/2$ (\texttt{MAXS} damage initiation at $t_0$; linear displacement softening for Bilinear, and tabulated damage $D(\delta_{\text{pl}})$ up to $T_n/t_0 = 3\times 10^{-3}$ for Xu--Needleman).
+\item \textbf{Boundary conditions and solver:} $z=0$ clamped in $u_z$ (corner node fixed in $x,y$); $z=L$ tied uniformly in $u_z$ to reference node \texttt{RP}. Periodic lateral boundary conditions are imposed directly via \texttt{*EQUATION} linear constraints pairing opposite $x$- and $y$-faces (plus a free-face family for GCI). Snap-back paths are traced with \texttt{*STATIC, RIKS} ($F_{\text{ref}} = t_0 A$, maximum arc-length increment $0.01\text{--}0.015$).
+\item \textbf{Execution environment:} 40 LAMMPS runs and Python post-processing ran on macOS (Intel Core~i5 1.6~GHz, 8~GB RAM); 39 Abaqus/Standard~2023 jobs ran on Windows 64-bit (Intel Core~i7-3667U 2.00~GHz, 8~GB RAM, 78~min total wallclock), documented in \texttt{EXECUTION\_LOG.md}.
+\end{itemize}

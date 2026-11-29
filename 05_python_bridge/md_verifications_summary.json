@@ -77,5 +77,19 @@
       "u_pk_nm": 0.6440000000000001,
       "dE_end_Jm2": 2.43883641008523
     }
+  },
+  "timestep_check_L5nm_300K": {
+    "dt1p0_fs": {
+      "tag": "L5nm_v10ms",
+      "t_pk_smooth_GPa": 15.31239333333333,
+      "u_pk_nm": 0.7677550000000001
+    },
+    "dt0p5_fs": {
+      "tag": "L5nm_v10ms_dt0p5",
+      "t_pk_smooth_GPa": 15.42666,
+      "u_pk_nm": 0.823752
+    },
+    "diff_t_pct": 0.7462364907902641,
+    "diff_u_pct": 7.293602776927521
   }
 }
