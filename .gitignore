@@ -20,8 +20,8 @@ __pycache__/
 *.res
 *.023
 *.msg
-*.dat
-*.log
+06_abaqus_bars/*.dat
+06_abaqus_bars/*.log
 *.rpy*
 *.rec
 *.jnl

@@ -41,7 +41,7 @@ minimize        0.0 1.0e-11 10000 100000
 run             0
 
 unfix           f_top0
-write_data      data.bar_L${Lnm}nm_0K_eq
+write_data      data.bar_L${Lnm}nm_2x2_0K_eq
 
 # 2. Preparacao para tracao controlada em deslocamento
 fix             f_top top_fix setforce 0.0 0.0 0.0
