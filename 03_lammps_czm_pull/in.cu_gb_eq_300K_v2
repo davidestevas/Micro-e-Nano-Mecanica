@@ -60,4 +60,5 @@ velocity        bot_fix set 0.0 0.0 0.0
 velocity        top_fix set 0.0 0.0 0.0
 
 write_restart   restart.gb310_300K_eq_v2
+run 0
 print           "DONE_EQ_V2: A = $(v_A_area:%.4f) A^2 | T_mob = $(c_T_mob:%.1f) K | tn_bot = $(v_tn_bot:%.4f) GPa"

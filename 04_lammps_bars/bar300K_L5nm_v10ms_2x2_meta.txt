@@ -1,1 +1,1 @@
-# Cu Sigma5(310) 300 K bar | L_nom=5 nm | tag=L5nm_v10ms_2x2 | vel=0.10 A/ps | seed=492845 | Lmob0=50.8650987759042 A | Area=2669.5624532836 A^2 | Nmob=11136
+# Cu Sigma5(310) 300 K bar | L_nom=5 nm | tag=L5nm_v10ms_2x2 | vel=0.10 A/ps | seed=492845 | Lmob0=50.8650146015821 A | Area=667.390613320901 A^2 | Nmob=2784
