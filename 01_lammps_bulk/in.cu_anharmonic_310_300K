@@ -1,0 +1,35 @@
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+box tilt large
+read_data data.bulk310_300K
+pair_style eam/alloy
+pair_coeff * * ../00_potentials/Cu_mishin1.eam.alloy Cu
+thermo_style custom step atoms temp pzz pxz lz
+timestep 0.001
+velocity all create 600.0 492845 mom yes rot yes dist gaussian
+fix fnpt all npt temp 300.0 300.0 0.1 xz 0.0 0.0 1.0
+run 8000
+reset_timestep 0
+variable lz0 equal $(lz)
+variable szz equal -pzz*1.0e-4
+print "# eps_zz sigma_zz_GPa M_sec_GPa" file bulk310_anharmonic_300K.dat screen no
+fix av0 all ave/time 1 4000 4000 v_szz
+run 4000
+print "0.0000 $(f_av0:%.6f) 171.1879" append bulk310_anharmonic_300K.dat screen no
+unfix av0
+variable k loop 14
+label loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  change_box all z final 0.0 ${lz_t} remap units box
+  run 4000
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300

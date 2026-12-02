@@ -1,63 +1,67 @@
 \chapter{Verification, Limitations, and Scale Bridging}
-\section{Finite Element Grid Convergence Index (GCI)}
-Spatial discretization error was evaluated at $L = 5\;\text{nm}$ ($0\;\text{K}$, Xu--Needleman) on three uniformly refined meshes with constant refinement ratio $r = 2.0$: M1 ($h = 0.500\;\text{nm}$, 66 elements), M2 ($h = 0.250\;\text{nm}$, 504 elements), and M3 ($h = 0.125\;\text{nm}$, 3936 elements), for both lateral PBC and free-face boundary conditions (Figure~\ref{fig:gci} and Table~\ref{tab:gci}). Following Roache~\cite{roache1994} with safety factor $F_s = 1.25$, formal GCI metrics are reported exclusively for $u_{\text{peak}}$, which exhibits monotonic asymptotic convergence in both families:
-\begin{itemize}[leftmargin=1.5em, itemsep=2pt]
-\item \textbf{Lateral PBC:} $p = 1.55$, $f_{\text{ext}} = 0.48919\;\text{nm}$, $\text{GCI}_{21} = 0.033\%$, asymptotic ratio $0.9995$.
-\item \textbf{Free lateral faces:} $p = 2.02$ (matching the formal second-order accuracy of \texttt{C3D8}/\texttt{COH3D8}), $f_{\text{ext}} = 0.96666\;\text{nm}$, $\text{GCI}_{21} = 0.060\%$, asymptotic ratio $1.0015$.
-\end{itemize}
-Across M1--M3, peak traction $t_{\text{peak}}$ varies by less than $0.1\%$ and dissipated energy $G_{\text{dmd}}$ (for PBC) varies by $\sim 0.2\%$; because these variations sit near Riks incrementation noise (yielding non-asymptotic observed orders), Richardson extrapolation is not applied to them. Note that while all free-face jobs terminated cleanly (\texttt{COMPLETED} in \texttt{.sta}), post-peak extraction truncated early on M1/M2, so $G_{\text{dmd}}$ is not tabulated for those two meshes. Finally, verifying the cohesive-zone resolution rule $h \le \ell_{cz}/3$~\cite{turon2007} depends on the modulus chosen: with $M_0 = 177.7\;\text{GPa}$ (PBC), $\ell_{cz}/3 = 0.51\;\text{nm}$ (satisfied by M1--M3); with $E_{[310]} = 81.5\;\text{GPa}$ (free faces), $\ell_{cz}/3 = 0.234\;\text{nm}$, which only M3 ($h = 0.125\;\text{nm}$) satisfies.
 
-\begin{figure}[H]
+\section{Finite Element Grid Convergence Index (GCI)}
+Spatial discretization error was quantified at $L = 5\;\mathrm{nm}$ (0~K, Xu--Needleman) on three uniformly refined meshes with constant ratio $r = 2.0$: M1 ($h = 0.500\;\mathrm{nm}$, 66 elements), M2 ($h = 0.250\;\mathrm{nm}$, 504 elements), and M3 ($h = 0.125\;\mathrm{nm}$, 3936 elements), for both lateral PBC and free-face conditions (Figure~\ref{fig:gci} and Table~\ref{tab:gci}). Following Roache~\cite{roache1994} with $F_s = 1.25$, formal GCI metrics are reported exclusively for $u_{\mathrm{peak}}$, which converges monotonically:
+\begin{itemize}
+\item \textbf{Lateral PBC:} $p = 1.55$, $f_{\mathrm{ext}} = 0.48919\;\mathrm{nm}$, $\mathrm{GCI}_{21} = 0.033\%$, asymptotic ratio $0.9995$.
+\item \textbf{Free lateral faces:} $p = 2.02$ (matching the formal second-order accuracy of C3D8/COH3D8), $f_{\mathrm{ext}} = 0.96666\;\mathrm{nm}$, $\mathrm{GCI}_{21} = 0.060\%$, asymptotic ratio $1.0015$.
+\end{itemize}
+Across M1--M3, $t_{\mathrm{peak}}$ varies by $< 0.1\%$ and PBC $G_{\mathrm{dmd}}$ by $\approx 0.2\%$ (near Riks incrementation noise, so Richardson extrapolation is not applied to them). Although all free-face jobs completed cleanly, post-peak curve extraction truncated early on M1/M2. Resolving the cohesive process zone ($h \le \ell_{cz}/3$~\cite{turon2007}) requires $h \le 0.51\;\mathrm{nm}$ under PBC ($M_0 = 177.7\;\mathrm{GPa}$, met by M1--M3), but $h \le 0.234\;\mathrm{nm}$ under free faces ($E_{[310]} = 81.5\;\mathrm{GPa}$, met only by M3).
+
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figs/fig05_gci_mesh_convergence.pdf}
-\caption{Uniform mesh refinement study ($r=2.0$, $L=5\;\text{nm}$, $0\;\text{K}$, Xu--Needleman): (a)~traction--displacement curves for PBC and free lateral faces; (b)~monotonic convergence of $u_{\text{peak}}(h)$ with Richardson extrapolation and $\ell_{cz}/3$ criterion.}
+\includegraphics[width=0.98\textwidth]{figs/fig07_gci_mesh_convergence.pdf}
+\caption{Uniform mesh refinement ($r = 2.0$, $L = 5\;\mathrm{nm}$, 0~K, Xu--Needleman): (a) traction--displacement curves for PBC and free faces; (b) monotonic convergence of $u_{\mathrm{peak}}(h)$ with Richardson extrapolation and $\ell_{cz}/3$ threshold.}
 \label{fig:gci}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Uniform-mesh GCI analysis ($r=2.0$, $F_s=1.25$) for peak displacement $u_{\text{peak}}$ at $L=5\;\text{nm}$, $0\;\text{K}$.}
+\caption{Uniform-mesh GCI analysis ($r = 2.0$, $F_s = 1.25$) for peak displacement $u_{\mathrm{peak}}$ at $L = 5\;\mathrm{nm}$, 0~K.}
 \label{tab:gci}
 \small
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{lccccccc}
 \toprule
-BC Family & M1 ($0.500\;\text{nm}$) & M2 ($0.250\;\text{nm}$) & M3 ($0.125\;\text{nm}$) & $p_{\text{obs}}$ & $f_{\text{ext}}$ (nm) & $\text{GCI}_{21}$ (\%) & Asymp.\ Ratio \\
+BC Family & M1 ($0.500\;\mathrm{nm}$) & M2 ($0.250\;\mathrm{nm}$) & M3 ($0.125\;\mathrm{nm}$) & $p_{\mathrm{obs}}$ & $f_{\mathrm{ext}}$ (nm) & $\mathrm{GCI}_{21}$ (\%) & Asymp.\ Ratio \\
 \midrule
-Lateral PBC & $0.49032\;\text{nm}$ & $0.48958\;\text{nm}$ & $0.48933\;\text{nm}$ & $1.55$ & $0.48919$ & $0.033$ & $0.9995$ \\
-Free faces & $0.95902\;\text{nm}$ & $0.96478\;\text{nm}$ & $0.96620\;\text{nm}$ & $2.02$ & $0.96666$ & $0.060$ & $1.0015$ \\
+Lateral PBC & 0.49032~nm & 0.48958~nm & 0.48933~nm & 1.55 & 0.48919 & 0.033 & 0.9995 \\
+Free faces  & 0.95902~nm & 0.96478~nm & 0.96620~nm & 2.02 & 0.96666 & 0.060 & 1.0015 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\section{Atomistic Stochastic Scatter, Timestep, and Lateral Cross-Section Dependence}
-Table~\ref{tab:md_verif} compiles the atomistic verification suite at $L=5\;\text{nm}$. Across five independent thermal velocity seeds at $300\;\text{K}$ ($10\;\text{m/s}$), the $1\times 1$ cell yields $t_{\text{peak}} = 15.23 \pm 0.28\;\text{GPa}$ ($\text{CV} = 1.8\%$) and $u_{\text{peak}} = 0.772 \pm 0.033\;\text{nm}$ ($\text{CV} = 4.3\%$). Halving the timestep from $\Delta t = 1.0\;\text{fs}$ to $0.5\;\text{fs}$ (seed 492845) shifts $t_{\text{peak}}$ by only $+0.75\%$ ($15.43$ vs.\ $15.31\;\text{GPa}$), well within thermal scatter; the $+7.3\%$ shift in $u_{\text{peak}}$ ($0.824\;\text{nm}$, $\sim 1.6\sigma$) reflects chaotic trajectory divergence of a single finite-temperature realization, complementing the deterministic bulk NVE verification ($p = 1.96$).
+\section{Stochastic Scatter, Timestep, and Lateral Cross-Section Dependence}
+Table~\ref{tab:md_verif} compiles the atomistic verification suite at $L = 5\;\mathrm{nm}$. Across five thermal seeds at 300~K (10~m/s), the $1\times 1$ cell yields $t_{\mathrm{peak}} = 15.23 \pm 0.28\;\mathrm{GPa}$ ($\mathrm{CV} = 1.8\%$) and $u_{\mathrm{peak}} = 0.772 \pm 0.033\;\mathrm{nm}$ ($\mathrm{CV} = 4.3\%$). Comparing three paired seeds at $\Delta t = 0.5\;\mathrm{fs}$ against the same three seeds at $\Delta t = 1.0\;\mathrm{fs}$ yields $t_{\mathrm{peak}} = 15.54 \pm 0.19$ vs.\ $15.16 \pm 0.37\;\mathrm{GPa}$ ($+2.5\%$, overlapping error bars) and identical initial elastic slope ($dT_n/du = 27.5\text{--}27.9\;\mathrm{GPa/nm}$), while the three-seed mean $u_{\mathrm{peak}}$ shifts by $+11.3\%$ ($0.841 \pm 0.031$ vs.\ $0.756 \pm 0.036\;\mathrm{nm}$). Thus, despite $10^{-8}$ bulk NVE drift ($p = 1.96$), the thermally activated fracture instant under rapid Nos\'e--Hoover loading retains mild timestep sensitivity that increases—rather than shrinks—the MD--FE displacement gap.
 
-Crucially, lateral cross-section scaling reveals a fundamental difference between $0\;\text{K}$ and $300\;\text{K}$ (Table~\ref{tab:md_verif}). At $0\;\text{K}$, expanding the section from $1\times 1$ to $2\times 2$ ($4\,480$ atoms, $4\times$ area) leaves $t_{\text{peak}}$ and $u_{\text{peak}}$ invariant within $-0.7\%$ and $-1.5\%$. At $300\;\text{K}$, however, $t_{\text{peak}}$ and $u_{\text{peak}}$ decrease monotonically with interface area: $-6.8\%$ ($\sim 3.7\sigma$) on $2\times 2$ ($6.67\;\text{nm}^2$) and $-12.2\%$ ($\sim 6.6\sigma$) on $4\times 4$ ($26.70\;\text{nm}^2$, single runs with seed 492845). While lateral PBC on the $1\times 1$ cell ($1.15 \times 1.45\;\text{nm}$) enforce nearly uniform cleavage, larger lateral domains allow thermally activated localized nucleation of crack embryos or partial defects at weaker structural sites (weakest-link scaling). Accordingly, the $300\;\text{K}$ CZM parameters in Table~\ref{tab:czm_params} are strictly valid for the $1.15 \times 1.45\;\text{nm}$ cross-section used across the bar benchmarks and represent an upper bound for wider finite-temperature interfaces.
+Lateral cross-section scaling reveals a fundamental difference between 0~K and 300~K (Table~\ref{tab:md_verif}). At 0~K, doubling lateral dimensions ($2\times 2$: $2.29\times 2.89\;\mathrm{nm}$, 4480 atoms) leaves $t_{\mathrm{peak}}$ and $u_{\mathrm{peak}}$ invariant within $-0.7\%$ and $-1.5\%$. At 300~K, however, $t_{\mathrm{peak}}$ drops monotonically with interface area: $-6.8\%$ ($\approx 3.7\sigma$) on $2\times 2$ ($2.30\times 2.91\;\mathrm{nm}$) and $-12.2\%$ ($\approx 6.6\sigma$) on $4\times 4$ ($4.59\times 5.81\;\mathrm{nm}$, single runs with seed 492845). Whereas $1\times 1$ PBC enforce nearly uniform cleavage, wider lateral domains allow thermally activated localized nucleation of a crack embryo at weaker atomic sites (Figure~\ref{fig:ovito}(d)), directly echoing the site-driven early atomistic failure reported by Coffman et al.~\cite{coffman2008}. Consequently, the 300~K CZM parameters in Table~\ref{tab:czm_params} are strictly valid for the $1.15\times 1.45\;\mathrm{nm}$ cross-section and act as an upper bound for wider finite-temperature interfaces.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Atomistic verification at $L=5\;\text{nm}$: 5-seed thermal statistics, timestep check, and lateral cross-section scaling ($2\times 2$ and $4\times 4$ are single runs with seed 492845).}
+\caption{Atomistic verification at $L = 5\;\mathrm{nm}$: 5-seed statistics, 3-seed paired $\Delta t$ comparison, and lateral cross-section scaling ($2\times 2$ and $4\times 4$ are single runs with seed 492845).}
 \label{tab:md_verif}
-\small
-\begin{tabular}{@{}lccccc@{}}
+\footnotesize
+\begin{tabular}{lccccc}
 \toprule
-Verification Case & Area (nm$^2$) & $N_{\text{atoms}}$ & $t_{\text{peak}}$ (GPa) & $u_{\text{peak}}$ (nm) & Deviation vs.\ Ref. \\
+Verification Case & Area ($\mathrm{nm^2}$) & $N_{\mathrm{atoms}}$ & $t_{\mathrm{peak}}$ (GPa) & $u_{\mathrm{peak}}$ (nm) & Deviation vs.\ Ref. \\
 \midrule
-$300\;\text{K}$, $10\;\text{m/s}$, $1\times 1$ ($N=5$ seeds) & $1.67$ & $1\,120$ & $15.23 \pm 0.28$ & $0.772 \pm 0.033$ & Reference ($\text{CV} = 1.8\% / 4.3\%$) \\
-$300\;\text{K}$, $10\;\text{m/s}$, $1\times 1$, $\Delta t = 0.5\;\text{fs}$ & $1.67$ & $1\,120$ & $15.43$ & $0.824$ & $+0.75\%$ / $+7.29\%$ (vs.\ seed 1) \\
-$300\;\text{K}$, $10\;\text{m/s}$, $2\times 2$ (1 run) & $6.67$ & $4\,480$ & $14.20$ & $0.666$ & $-6.77\%$ / $-13.67\%$ \\
-$300\;\text{K}$, $10\;\text{m/s}$, $4\times 4$ (1 run) & $26.70$ & $17\,920$ & $13.38$ & $0.576$ & $-12.15\%$ / $-25.33\%$ \\
+300~K, 10~m/s, $1\times 1$ ($N=5$ seeds) & 1.67 & 1\,120 & $15.23 \pm 0.28$ & $0.772 \pm 0.033$ & Reference ($\mathrm{CV}=1.8\% / 4.3\%$) \\
+300~K, 10~m/s, $1\times 1$ ($\Delta t=1.0\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.16 \pm 0.37$ & $0.756 \pm 0.036$ & Paired $\Delta t$ reference \\
+300~K, 10~m/s, $1\times 1$ ($\Delta t=0.5\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.54 \pm 0.19$ & $0.841 \pm 0.031$ & $+2.5\%$ / $+11.3\%$ (vs.\ 3-seed $1\;\mathrm{fs}$) \\
+300~K, 10~m/s, $2\times 2$ (1 run) & 6.67 & 4\,480 & 14.20 & 0.666 & $-6.8\%$ / $-13.7\%$ \\
+300~K, 10~m/s, $4\times 4$ (1 run) & 26.70 & 17\,920 & 13.38 & 0.576 & $-12.2\%$ / $-25.3\%$ \\
 \midrule
-$0\;\text{K}$, $1\times 1$ (MS) & $1.65$ & $1\,120$ & $16.23$ & $0.654$ & Reference ($0\;\text{K}$) \\
-$0\;\text{K}$, $2\times 2$ (MS) & $6.61$ & $4\,480$ & $16.12$ & $0.644$ & $-0.67\%$ / $-1.53\%$ \\
+0~K, $1\times 1$ (MS) & 1.65 & 1\,120 & 16.23 & 0.654 & Reference (0~K) \\
+0~K, $2\times 2$ (MS) & 6.61 & 4\,480 & 16.12 & 0.644 & $-0.7\%$ / $-1.5\%$ \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Extension to Micrometer-Scale Continuum Interfaces}
-Directly inserting the atomistic cohesive parameters ($t_0 \approx 15.7\;\text{GPa}$, $\delta_c \approx 0.05\;\text{nm}$, $\ell_{cz} \approx 1.5\;\text{nm}$) into a micrometer-scale FE model ($L \sim 1\text{--}100\;\mu\text{m}$) is neither physically representative nor numerically tractable: resolving $\ell_{cz}/3 \approx 0.5\;\text{nm}$ across micrometer grains is prohibitive, and $L / L_{\text{snap}} \sim 10^3\text{--}10^5$ induces extreme snap-back instability. Following the renormalization theory of Nguyen and Ortiz~\cite{nguyen2002}, coarse-graining $N$ atomic planes in series into an effective macroscale cohesive zone preserves the interfacial fracture energy $G_c$ while scaling the effective cohesive traction and opening as
+Inserting nanometer-scale atomistic parameters ($t_0 \approx 15.7\;\mathrm{GPa}$, $\ell_{cz} \approx 1.5\;\mathrm{nm}$) directly into a micrometer-scale FE model ($\bar{d} \sim 1\text{--}10\;\mu\mathrm{m}$) is neither numerically feasible (resolving $\ell_{cz}/3 \approx 0.5\;\mathrm{nm}$ is prohibitive and $L/L_{\mathrm{snap}} \sim 10^3\text{--}10^5$) nor physically representative. In the coarse-graining renormalization theory of Nguyen and Ortiz~\cite{nguyen2002}, grouping $N = \bar{d}/d$ atomic $(310)$ planes of spacing $d = a_0/(2\sqrt{10}) = 0.0572\;\mathrm{nm}$ in series preserves the fracture energy ($\bar{G}_c = 2\gamma = W_{\mathrm{sep}} = 2.127\;\mathrm{J/m^2}$) while scaling effective traction, opening, and cohesive zone length asymptotically as
 \begin{equation}
-\bar{\sigma}_c \propto N^{-1/2}, \qquad \bar{\delta}_c \propto N^{1/2}, \qquad \bar{G}_c = G_c = \text{invariant}, \qquad \bar{\ell}_{cz} = \frac{E' G_c}{\bar{\sigma}_c^2} \propto N.
+\bar{\sigma}_c = 2\sqrt{\frac{C\,\gamma}{N}} \propto N^{-1/2}, \qquad \bar{\delta}_c \propto N^{1/2}, \qquad \bar{G}_c = G_c = \mathrm{invariant}, \qquad \bar{\ell}_{cz} = \frac{E' G_c}{\bar{\sigma}_c^2} \propto N,
 \label{eq:nguyen_ortiz}
 \end{equation}
-Thus, bridging from nanometer cleavage to micrometer-scale engineering interfaces requires replacing the theoretical atomic strength ($t_0 \sim 15\;\text{GPa}$) with a renormalized lower traction $\bar{\sigma}_c$ (e.g., $\bar{\sigma}_c \sim 0.5\text{--}1.5\;\text{GPa}$ for $N \sim 10^2\text{--}10^3$, also reflecting defect-driven weakening observed in the $4\times 4$ section) and a proportionally wider opening $\bar{\delta}_c$, keeping $G_c$ unchanged so that energy release rates remain exact while $\bar{\ell}_{cz}$ expands into the sub-micrometer regime resolvable by continuum meshes.
+where $C = C_{3333}^{[310]}/d = 3.304 \times 10^{21}\;\mathrm{N/m^3}$ and $\gamma = W_{\mathrm{sep}}/2 = 1.063\;\mathrm{J/m^2}$, yielding $\bar{\sigma}_c \approx 118.5 / \sqrt{N}\;\mathrm{GPa}$.
+
+For micrometer continuum elements ($\bar{d} = 1\text{--}10\;\mu\mathrm{m}$), the plane count is $N \approx 1.7\times 10^4\text{--}1.7\times 10^5$ (whereas $N \sim 10^2\text{--}10^3$ spans only $6\text{--}60\;\mathrm{nm}$). Equation~\eqref{eq:nguyen_ortiz} therefore predicts $\bar{\sigma}_c \approx 0.29\text{--}0.90\;\mathrm{GPa}$ at the $1\text{--}10\;\mu\mathrm{m}$ scale. Comparing this against the micrometer continuum benchmark (Project~A3: $G_c = 2.0\;\mathrm{J/m^2}$—nearly identical to our $W_{\mathrm{sep}} = 2.13\;\mathrm{J/m^2}$—but $\bar{\sigma}_c = 50\;\mathrm{MPa}$) reveals an order-of-magnitude gap: elastic coarse-graining of a pristine boundary alone cannot reduce strength to $50\;\mathrm{MPa}$. Rather, engineering cohesive strengths of $\sim 50\;\mathrm{MPa}$ arise from pre-existing structural defects, voids, impurities, and weakest-link crack nucleation—a mechanism already foreshadowed at the nanoscale by the $-12.2\%$ weakening in our $4\times 4$ 300~K interface and by Coffman et al.~\cite{coffman2008}.

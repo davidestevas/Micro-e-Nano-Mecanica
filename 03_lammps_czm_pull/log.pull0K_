@@ -1,0 +1,4 @@
+LAMMPS (23 Jun 2022 - Update 1)
+caffeinate -i lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 135791 -var tag L5nm_v10ms_dt0p5_s3 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L5nm_v10ms_dt0p5_s3 | grep -E "DONE_BAR_300K|ERROR"
+ERROR: Unknown command: caffeinate -i lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 135791 -var tag L5nm_v10ms_dt0p5_s3 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L5nm_v10ms_dt0p5_s3 | grep -E "DONE_BAR_300K|ERROR" (src/input.cpp:279)
+Last command: caffeinate -i lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 135791 -var tag L5nm_v10ms_dt0p5_s3 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L5nm_v10ms_dt0p5_s3 | grep -E "DONE_BAR_300K|ERROR"

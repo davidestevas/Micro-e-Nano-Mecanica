@@ -1,126 +1,135 @@
 \chapter{Atomistic and Continuum Fracture Results}
 
 \section{Bulk Elastic Properties and $\Sigma 5(310)[001]$ Interfacial Energies}
-Table~\ref{tab:bulk_gb} summarizes the atomistic calibration of bulk FCC Cu and the $\Sigma 5(310)[001]$ interface. At $0\;\text{K}$, the EAM potential reproduces experimental Cu properties accurately ($a_0 = 3.6149\;\text{\AA}$, $E_{\text{coh}} = -3.540\;\text{eV/atom}$, vacancy formation energy $E_v^f = 1.273\;\text{eV}$). Thermal expansion to $300\;\text{K}$ increases the lattice constant by $+0.47\%$ and softens the elastic constants by $3.5\text{--}5.9\%$ (Zener anisotropy ratio $A = 3.28$). Due to strong cubic anisotropy, the constrained $[310]$ modulus with lateral PBC and shear relaxation ($M_0 = 177.73\;\text{GPa}$ at $0\;\text{K}$) is more than double the unconstrained Young's modulus ($E_{[310]} = 81.47\;\text{GPa}$), highlighting why lateral boundary conditions strongly control structural compliance.
+Table~\ref{tab:bulk_gb} summarizes bulk FCC Cu and $\Sigma 5(310)[001]$ interface calibration. At 0~K, the EAM potential reproduces Cu properties accurately ($a_0 = 3.6149\;\text{\AA}$, $E_{\mathrm{coh}} = -3.540\;\mathrm{eV/atom}$, vacancy formation energy $E_v^f = 1.273\;\mathrm{eV}$). Thermal expansion to 300~K increases $a$ by $+0.47\%$ and softens the elastic constants by $2.0\text{--}5.9\%$ ($C_{12}$ by $2.0\%$, $C_{11}$ by $3.5\%$, and $C_{44}$ by $5.9\%$; Zener anisotropy ratio $A = 3.28$). Because of strong cubic anisotropy, the constrained $[310]$ modulus under lateral PBC ($M_0 = 177.73\;\mathrm{GPa}$ at 0~K) is more than double the unconstrained Young's modulus ($E_{[310]} = 81.47\;\mathrm{GPa}$).
 
-The 400-configuration translation search converged to the symmetric kite-unit $\Sigma 5(310)$ ground state with $\gamma_{\text{GB}} = 0.9048\;\text{J/m}^2$ (thickness check $H = 40$ vs.\ $80\;\text{\AA}$ agreed within $0.001\;\text{mJ/m}^2$) and free-surface energy $\gamma_s(310) = 1.5156\;\text{J/m}^2$ ($<0.001\;\text{mJ/m}^2$ convergence), yielding $W_{\text{sep}} = 2\gamma_s - \gamma_{\text{GB}} = 2.1265\;\text{J/m}^2$.
+The 400-configuration translation search converged to the symmetric kite-unit $\Sigma 5(310)$ ground state (Figure~\ref{fig:ovito}(a)) with $\gamma_{\mathrm{GB}} = 0.9048\;\mathrm{J/m^2}$ (thickness check $H = 40$ vs.\ $80\;\text{\AA}$ agreed within $0.001\;\mathrm{mJ/m^2}$) and free-surface energy $\gamma_s(310) = 1.5156\;\mathrm{J/m^2}$, yielding $W_{\mathrm{sep}} = 2\gamma_s - \gamma_{\mathrm{GB}} = 2.1265\;\mathrm{J/m^2}$.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Bulk elastic properties of FCC Cu (Mishin EAM) and $\Sigma 5(310)[001]$ interfacial energetics.}
+\caption{Bulk elastic properties of FCC Cu (Mishin EAM) and $\Sigma 5(310)[001]$ interfacial energetics. Uncertainties at 300~K are block standard errors (SE).}
 \label{tab:bulk_gb}
 \small
-\begin{tabular}{@{}lccccccc@{}}
+\begin{tabular}{lccccccc}
 \toprule
 Temperature & $a$ (\AA) & $C_{11}$ (GPa) & $C_{12}$ (GPa) & $C_{44}$ (GPa) & $C_{3333}^{[310]}$ (GPa) & $M_{[310]}$ (GPa) & $E_{[310]}$ (GPa) \\
 \midrule
-$0\;\text{K}$ (MS) & $3.6149$ & $169.92$ & $122.63$ & $76.21$ & $188.84$ & $177.73$ & $81.47$ \\
-$300\;\text{K}$ (MD) & $3.6319$ & $163.89\pm 0.29$ & $120.15\pm 0.24$ & $71.68\pm 0.20$ & $181.82$ & $171.19$ & $75.72$ \\
-\midrule
-\multicolumn{8}{@{}l@{}}{\textbf{$0\;\text{K}$ Interfacial energetics:} $\gamma_s(310) = 1.5156\;\text{J/m}^2$, \quad $\gamma_{\text{GB}} = 0.9048\;\text{J/m}^2$, \quad $W_{\text{sep}} = 2.1265\;\text{J/m}^2$.} \\
+0~K (MS)   & 3.6149 & 169.92 & 122.63 & 76.21 & 188.84 & 177.73 & 81.47 \\
+300~K (MD) & 3.6319 & $163.89 \pm 0.29$ & $120.15 \pm 0.24$ & $71.68 \pm 0.20$ & 181.82 & 171.19 & 75.72 \\
 \bottomrule
+\multicolumn{8}{l}{\footnotesize 0~K interfacial energetics: $\gamma_s(310) = 1.5156\;\mathrm{J/m^2}$, $\gamma_{\mathrm{GB}} = 0.9048\;\mathrm{J/m^2}$, $W_{\mathrm{sep}} = 2.1265\;\mathrm{J/m^2}$.}
 \end{tabular}
 \end{table}
 
-\section{Traction--Separation Laws at $0\;\text{K}$ and $300\;\text{K}$}
-Figure~\ref{fig:czm_laws}(a) shows the extracted $0\;\text{K}$ traction--separation curves across five mobile thicknesses. For $L_{\text{mob}} \le 1.06\;\text{nm}$, unloading is completely smooth and continuous, collapsing onto a unique intrinsic curve with $t_0 = 15.70\;\text{GPa}$ and maximum softening slope $K_{\text{soft,max}} = 15.87\;\text{GPa/\AA}$, predicting $L_{\text{snap}}^{\text{MS}} = M_0 / K_{\text{soft,max}} = 1.12\;\text{nm}$. For $L_{\text{mob}} = 1.57$ and $2.55\;\text{nm}$ ($> 1.12\;\text{nm}$), abrupt vertical drops confirm snap-back instability. Integrating the reference \texttt{Hmob11} curve gives $G_c = 2.1268\;\text{J/m}^2$, matching the thermodynamic $W_{\text{sep}} = 2.1265\;\text{J/m}^2$ to within \textbf{$0.015\%$} (far below the $2\%$ verification tolerance).
+\section{Traction--Separation Laws at 0~K and 300~K}
+Figure~\ref{fig:czm_laws}(a) shows the 0~K traction--separation sweep across mobile slab thicknesses. For $L_{\mathrm{mob}} \le 1.06\;\mathrm{nm}$, unloading is smooth with monotonically increasing $\Delta E(u)$, yielding $t_0 = 15.70\;\mathrm{GPa}$, maximum softening slope $K_{\mathrm{soft,max}} = 158.7\;\mathrm{GPa/nm}$, and analytical threshold $L_{\mathrm{snap}}^{\mathrm{MS}} = M_0 / K_{\mathrm{soft,max}} = 1.12\;\mathrm{nm}$. At $L_{\mathrm{mob}} = 1.23\;\mathrm{nm}$ (\texttt{Hmob11p6}), $\Delta E(u)$ drops discontinuously ($2.217 \to 2.046\;\mathrm{J/m^2}$), confirming snap-back within the tight interval $1.06 < L_{\mathrm{snap}} < 1.23\;\mathrm{nm}$. Integrating \texttt{Hmob11} gives $G_c = 2.1268\;\mathrm{J/m^2}$, matching $W_{\mathrm{sep}} = 2.1265\;\mathrm{J/m^2}$ within $0.015\%$.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figs/fig01_czm_laws.pdf}
-\caption{Atomistic traction--separation laws for Cu $\Sigma 5(310)[001]$: (a)~$0\;\text{K}$ thickness sweep demonstrating the transition to snap-back above $L_{\text{snap}} = 1.12\;\text{nm}$ with fitted Bilinear and Xu--Needleman laws; (b)~effect of temperature ($300\;\text{K}$) and pulling velocity ($1$ vs.\ $10\;\text{m/s}$).}
+\includegraphics[width=0.98\textwidth]{figs/fig02_czm_laws.pdf}
+\caption{Atomistic traction--separation laws for Cu $\Sigma 5(310)[001]$: (a) 0~K thickness sweep bracketing snap-back within $1.06 < L_{\mathrm{snap}} < 1.23\;\mathrm{nm}$ with fitted Bilinear and Xu--Needleman laws; (b) 300~K curves at 10~m/s (three-seed mean $\pm$ SD band) and 1~m/s.}
 \label{fig:czm_laws}
 \end{figure}
 
-At $300\;\text{K}$ (Figure~\ref{fig:czm_laws}(b) and Table~\ref{tab:czm_params}), reducing the pulling velocity from $10\;\text{m/s}$ to $1\;\text{m/s}$ lowers $t_0$ from $15.91$ to $15.03\;\text{GPa}$ ($-5.6\%$) due to thermally activated bond breaking. Notably, the apparent fracture energy rises by $+44\text{--}53\%$ to $G_c = 3.06\text{--}3.24\;\text{J/m}^2$. Atomic trajectory diagnostics at the final displacement ($u = 1.0\;\text{nm}$) confirm that both fractured halves are fully separated beyond the EAM cutoff ($r_c = 5.51\;\text{\AA}$), with minimum 3D inter-face distances of $8.19\;\text{\AA}$ ($10\;\text{m/s}$) and $6.93\;\text{\AA}$ ($1\;\text{m/s}$). Over the final 20 output steps, the time-averaged traction is $+0.12 \pm 1.52\;\text{GPa}$ ($10\;\text{m/s}$) and $-0.01 \pm 0.68\;\text{GPa}$ ($1\;\text{m/s}$); thus, isolated instantaneous values near $1.35\;\text{GPa}$ represent free acoustic/thermal oscillations of the detached slabs rather than residual cohesion. The physical origin of the higher $G_c$ at $300\;\text{K}$ is the genuine $1\text{--}2.7\;\text{GPa}$ softening tail over $\delta \approx 0.2\text{--}0.6\;\text{nm}$ caused by thermally assisted atomic bridging and local interface roughening (5 atoms of Grain~1 transferred across the crack at $10\;\text{m/s}$; 14 atoms of Grain~2 retained at $1\;\text{m/s}$).
+At 300~K (Figure~\ref{fig:czm_laws}(b) and Table~\ref{tab:czm_params}), three independent seeds at 10~m/s give $t_0 = 15.30 \pm 0.53\;\mathrm{GPa}$ and apparent dissipated work $G_c = 3.05 \pm 0.31\;\mathrm{J/m^2}$ ($+43\%$ above $W_{\mathrm{sep}}$; seed~1 used for FE calibration gives $15.91\;\mathrm{GPa}$ and $3.245\;\mathrm{J/m^2}$). Lowering the pulling rate to 1~m/s gives $t_0 = 15.03\;\mathrm{GPa}$ and $G_c = 3.063\;\mathrm{J/m^2}$. Importantly, $G_c(300\;\mathrm{K})$ is a \emph{rate-dependent dissipated fracture work}, not an equilibrium thermodynamic cleavage energy. Trajectory diagnostics (\texttt{fracture\_diagnostics.py}) at $u = 1.0\;\mathrm{nm}$ confirm full separation beyond $r_c = 5.51\;\text{\AA}$ across all 300~K pulls (minimum 3D inter-face gaps $6.93\text{--}9.74\;\text{\AA}$; time-averaged final tractions $+0.12 \pm 1.52\;\mathrm{GPa}$ at 10~m/s and $-0.01 \pm 0.68\;\mathrm{GPa}$ at 1~m/s). The elevated 300~K dissipation arises from thermally assisted atomic bridges spanning $\delta \approx 0.2\text{--}0.6\;\mathrm{nm}$ (Figure~\ref{fig:ovito}(c)), leaving 5--14 atoms transferred across the fracture plane.
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Calibrated Bilinear and Xu--Needleman CZM parameters and analytical snap-back lengths (PBC).}
+\caption{Calibrated Bilinear and Xu--Needleman CZM parameters and analytical snap-back lengths (PBC). At 300~K (10~m/s), three-seed statistics are $t_0 = 15.30 \pm 0.53\;\mathrm{GPa}$ and $G_c = 3.05 \pm 0.31\;\mathrm{J/m^2}$ (seed~1 used for FE runs).}
 \label{tab:czm_params}
 \small
-\begin{tabular}{@{}lcccccccc@{}}
+\begin{tabular}{lcccccccc}
 \toprule
-Condition & $t_0$ (GPa) & $G_c$ (J/m$^2$) & $K_0$ (GPa/\AA) & $\delta_0$ (nm) & $\delta_f$ (nm) & $\delta_c^{\text{XN}}$ (nm) & $L_{\text{snap}}^{\text{XN}}$ (nm) & $L_{\text{snap}}^{\text{Bilin}}$ (nm) \\
+Condition & $t_0$ (GPa) & $G_c$ ($\mathrm{J/m^2}$) & $K_0$ (GPa/nm) & $\delta_0$ (nm) & $\delta_f$ (nm) & $\delta_c^{\mathrm{XN}}$ (nm) & $L_{\mathrm{snap}}^{\mathrm{XN}}$ (nm) & $L_{\mathrm{snap}}^{\mathrm{Bilin}}$ (nm) \\
 \midrule
-$0\;\text{K}$ (MS) & $15.70$ & $2.127$ & $54.57$ & $0.0288$ & $0.2709$ & $0.0498$ & $1.53$ & $2.74$ \\
-$300\;\text{K}$, $10\;\text{m/s}$ & $15.91$ & $3.245$ & $34.04$ & $0.0467$ & $0.4079$ & $0.0750$ & $2.19$ & $3.89$ \\
-$300\;\text{K}$, $1\;\text{m/s}$ & $15.03$ & $3.063$ & $39.08$ & $0.0384$ & $0.4077$ & $0.0750$ & $2.32$ & $4.21$ \\
+0~K (MS)           & 15.70 & 2.127 & 545.7 & 0.0288 & 0.2709 & 0.0498 & 1.53 & 2.74 \\
+300~K, 10~m/s (s1) & 15.91 & 3.245 & 340.4 & 0.0467 & 0.4079 & 0.0750 & 2.19 & 3.89 \\
+300~K, 1~m/s       & 15.03 & 3.063 & 390.8 & 0.0384 & 0.4077 & 0.0750 & 2.32 & 4.21 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \section{Snap-Back Instability Thresholds Across Models}
-Figure~\ref{fig:abaqus_snap} shows Abaqus/Standard~2023 Riks curves spanning the snap-back transition at $0\;\text{K}$ and $300\;\text{K}$ for both cohesive laws, and Table~\ref{tab:lsnap} compares observed transitions against Eqs.~\eqref{eq:lsnap_general}--\eqref{eq:lsnap_xn}. Every analytical threshold sits cleanly inside the simulated transition bracket. Because the Xu--Needleman law has a steeper post-peak inflection slope than the linear softening ramp of the Bilinear law (for equal $t_0$ and $G_c$), Xu--Needleman triggers snap-back at shorter bar lengths ($1.53$ vs.\ $2.74\;\text{nm}$ at $0\;\text{K}$; $2.19$ vs.\ $3.89\;\text{nm}$ at $300\;\text{K}$), matching $\ell_{cz} = M G_c / t_0^2$ identically. For all completed Abaqus Riks jobs, the dissipated damage energy $G_{\text{dmd}} = \text{ALLDMD}/A$ recovers $G_c$ within $0.6\%$ ($2.111\text{--}2.127\;\text{J/m}^2$ at $0\;\text{K}$; $3.225\text{--}3.249\;\text{J/m}^2$ at $300\;\text{K}$). The sole non-converged case, \texttt{bar0K\_L40nm\_bilin}, stalled at the sharp bilinear peak because $L = 40\;\text{nm}$ lies $\approx 15\times$ above $L_{\text{snap}}^{\text{Bilin}}$ ($2.74\;\text{nm}$); it is therefore omitted from completed tables, while the Bilinear series is complete over $1\text{--}20\;\text{nm}$ and Xu--Needleman converges across the entire $1\text{--}40\;\text{nm}$ range.
+Figure~\ref{fig:abaqus_snapback} shows Abaqus Riks equilibrium paths across the refined snap-back brackets, and Table~\ref{tab:lsnap_comp} compares observed transitions with Eqs.~\eqref{eq:lsnap_general}, \eqref{eq:lsnap_bilin}, and~\eqref{eq:lsnap_xn}. At 0~K, the Xu--Needleman bracket $1.5 < L_{\mathrm{snap}} < 1.6\;\mathrm{nm}$ encloses the analytical prediction $1.53\;\mathrm{nm} \equiv \ell_{cz}$ within $0.1\;\mathrm{nm}$. For the Bilinear law, snap-back initiates between $2.6$ and $2.7\;\mathrm{nm}$---just below the sharp-corner value $2.74\;\mathrm{nm}$ because the $10\%$ $C^1$ corner fillet slightly steepens the post-peak softening slope. Across all completed Xu--Needleman and 300~K Riks jobs, dissipated damage energy $G_{\mathrm{dmd}} = \mathrm{ALLDMD}/A$ recovers $G_c$ within $\le 0.8\%$; the largest discrepancy occurs for 0~K Bilinear $L = 5\;\mathrm{nm}$ ($G_{\mathrm{dmd}} = 2.098\;\mathrm{J/m^2}$, $-1.4\%$). The single non-converged job, \texttt{bar0K\_L40nm\_bilin} ($L \approx 15\,L_{\mathrm{snap}}^{\mathrm{Bilin}}$), stalled at the Bilinear corner and is omitted; Bilinear runs are complete over $1\text{--}20\;\mathrm{nm}$ and Xu--Needleman over $1\text{--}40\;\mathrm{nm}$.
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figs/fig02_abaqus_snapback_transition.pdf}
-\caption{Abaqus/Standard 2023 Riks equilibrium paths illustrating the onset of snap-back recoil as bar length $L$ crosses $L_{\text{snap}}$ for Xu--Needleman (solid) and Bilinear (dashed) laws at (a)~$0\;\text{K}$ and (b)~$300\;\text{K}$.}
-\label{fig:abaqus_snap}
+\includegraphics[width=0.98\textwidth]{figs/fig03_abaqus_snapback.pdf}
+\caption{Abaqus/Standard 2023 Riks paths across snap-back transitions: (a) 0~K tight brackets ($1.5\text{--}1.6\;\mathrm{nm}$ XN; $2.6\text{--}2.7\;\mathrm{nm}$ Bilinear) and $L = 5\;\mathrm{nm}$; (b) 300~K transitions ($L = 2\text{--}5\;\mathrm{nm}$).}
+\label{fig:abaqus_snapback}
 \end{figure}
 
-\begin{table}[H]
+\begin{table}[htbp]
 \centering
-\caption{Comparison of simulated and analytical snap-back threshold lengths $L_{\text{snap}}$ (lateral PBC).}
-\label{tab:lsnap}
+\caption{Comparison of simulated snap-back transition intervals and analytical predictions $L_{\mathrm{snap}}$ (lateral PBC).}
+\label{tab:lsnap_comp}
 \small
-\begin{tabular}{@{}lccc@{}}
+\begin{tabular}{lccc}
 \toprule
-Model / Temperature & Simulated bracket (nm) & Analytical $L_{\text{snap}}$ (nm) & Relation to $\ell_{cz} = M G_c / t_0^2$ \\
+Model / Temperature & Simulated transition interval (nm) & Analytical $L_{\mathrm{snap}}$ (nm) & Relation to $\ell_{cz} = M G_c / t_0^2$ \\
 \midrule
-LAMMPS MS ($0\;\text{K}$) & $1.06 < L_{\text{snap}} < 1.57$ & $1.12$ & $0.73\,\ell_{cz}$ \\
-Abaqus Xu--Needleman ($0\;\text{K}$) & $1.0 < L_{\text{snap}} < 2.0$ & $1.53$ & $1.00\,\ell_{cz}$ (exact identity) \\
-Abaqus Bilinear ($0\;\text{K}$) & $2.0 < L_{\text{snap}} < 3.0$ & $2.74$ & $1.79\,\ell_{cz}$ \\
-Abaqus Xu--Needleman ($300\;\text{K}$, $10\;\text{m/s}$) & $2.0 < L_{\text{snap}} < 3.0$ & $2.19$ & $1.00\,\ell_{cz}$ (exact identity) \\
-Abaqus Bilinear ($300\;\text{K}$, $10\;\text{m/s}$) & $3.0 < L_{\text{snap}} < 5.0$ & $3.89$ & $1.77\,\ell_{cz}$ \\
+LAMMPS MS (0~K)                     & $1.06 < L_{\mathrm{snap}} < 1.23$ & 1.12 & $0.73\,\ell_{cz}$ \\
+Abaqus Xu--Needleman (0~K)          & $1.50 < L_{\mathrm{snap}} < 1.60$ & 1.53 & $1.00\,\ell_{cz}$ (exact identity) \\
+Abaqus Bilinear (0~K, 10\% fillet)  & $2.60 < L_{\mathrm{snap}} < 2.70$ & 2.74$^\dagger$ & $1.79\,\ell_{cz}$ \\
+Abaqus Xu--Needleman (300~K, 10~m/s)& $2.00 < L_{\mathrm{snap}} < 3.00$ & 2.19 & $1.00\,\ell_{cz}$ (exact identity) \\
+Abaqus Bilinear (300~K, 10~m/s)     & $3.00 < L_{\mathrm{snap}} < 5.00$ & 3.89 & $1.77\,\ell_{cz}$ \\
 \bottomrule
+\multicolumn{4}{l}{\footnotesize $^\dagger$Sharp-corner analytical formula (Eq.~\ref{eq:lsnap_bilin}); the $10\%$ $C^1$ corner fillet slightly lowers the numerical onset.}
 \end{tabular}
 \end{table}
 
-\section{Atomistic vs.\ Continuum Bar Fracture ($L = 2\text{--}40\;\text{nm}$)}
-Figures~\ref{fig:md_vs_fe} and~\ref{fig:scaling_rate} and Table~\ref{tab:md_fe_comp} benchmark LAMMPS bars directly against Abaqus Xu--Needleman predictions. Three physical findings govern the multiscale comparison:
+\section{Atomistic vs.\ Continuum Bar Fracture ($L = 2\text{--}40\;\mathrm{nm}$)}
+Figures~\ref{fig:bars_comp} and~\ref{fig:anharmonic} and Table~\ref{tab:bar_benchmark} benchmark LAMMPS bars directly against Abaqus Xu--Needleman and Bilinear models across $L = 2\text{--}40\;\mathrm{nm}$. Four physical findings emerge:
 
-\begin{enumerate}[leftmargin=1.5em, itemsep=3pt]
-\item \textbf{Peak strength agreement:} Continuum FE matches atomistic peak traction within $-1.0\%$ to $-3.3\%$ at $0\;\text{K}$ and $+2.5\%$ to $+5.6\%$ at $300\;\text{K}$. The slight positive FE offset at $300\;\text{K}$ reflects the lower nominal strain rate $\dot{\varepsilon} = v / L$ in longer MD bars ($5\text{--}40\;\text{nm}$) compared to the $1\;\text{nm}$ CZM extraction cell at identical grip velocity, permitting additional thermally activated softening.
-\item \textbf{Bulk anharmonicity and $u_{\text{peak}}$ underestimation:} Abaqus systematically underestimates $u_{\text{peak}}$ by $22\text{--}25.5\%$ at $0\;\text{K}$ and $27.8\text{--}32.5\%$ at $300\;\text{K}$. Because peak cleavage stresses ($\sim 15\text{--}16\;\text{GPa}$) drive bulk Cu grains to $\varepsilon \approx 12\text{--}13\%$ tensile strain, the EAM lattice exhibits pronounced nonlinear softening: the slope of $u_{\text{peak}}(L)$ in Figure~\ref{fig:scaling_rate}(a) reveals an effective bulk secant modulus $M_{\text{sec}} = 136.6\;\text{GPa}$ at $0\;\text{K}$ ($-23.1\%$ below small-strain $M_0 = 177.7\;\text{GPa}$) and $M_{\text{sec}} = 120.5\;\text{GPa}$ at $300\;\text{K}$ ($-29.6\%$ below $M_{300} = 171.2\;\text{GPa}$), quantitatively accounting for the $u_{\text{peak}}$ gap.
-\item \textbf{Post-snap-back surface step at $0\;\text{K}$ ($\Delta E_{\text{end}} = 2.376\;\text{J/m}^2$):} While the $L=2\;\text{nm}$ MD bar cleaves cleanly along a single $(310)$ plane (8 atoms on each fracture face, recovering $\Delta E_{\text{end}} = 2.127\;\text{J/m}^2 = W_{\text{sep}}$), all longer bars ($L = 5, 10, 20, 40\;\text{nm}$) undergo abrupt snap-back that leaves exactly 4 atoms from Grain~2 (half a $(310)$ plane) adhered to the lower face. This atomic step introduces a reproducible $+0.249\;\text{J/m}^2$ excess surface energy, explaining the constant $\Delta E_{\text{end}} = 2.376\;\text{J/m}^2$ for $L \ge 5\;\text{nm}$.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figs/fig04_lammps_vs_abaqus_bars.pdf}
+\caption{Traction--displacement comparison between LAMMPS (solid) and Abaqus Riks (dashed: Xu--Needleman; dotted: Bilinear at $L = 5, 10, 20\;\mathrm{nm}$) for bicrystal bars up to $L = 40\;\mathrm{nm}$ at (a) 0~K and (b) 300~K (10~m/s; $L = 5\;\mathrm{nm}$ shows 5-seed mean $\pm$ SD).}
+\label{fig:bars_comp}
+\end{figure}
+
+\begin{enumerate}
+\item \textbf{Peak traction agreement and CZM law comparison:} Both Xu--Needleman and Bilinear FE models reproduce 0~K MD peak tractions within $-1.0\%$ to $-3.9\%$ ($t_{\mathrm{FE}} = 15.60\text{--}15.71$ vs.\ $15.86\text{--}16.24\;\mathrm{GPa}$). Because $\delta_0 = 0.029\;\mathrm{nm} < \delta_c^{\mathrm{XN}} = 0.050\;\mathrm{nm}$, Bilinear bars are slightly stiffer up to peak ($u_{\mathrm{FE}}$ lower by $0.021\text{--}0.022\;\mathrm{nm}$ than XN). At 300~K, FE overpredicts MD peak tractions by $+2.5\%$ to $+5.6\%$ because longer MD bars ($5\text{--}40\;\mathrm{nm}$) experience lower nominal strain rates $\dot{\varepsilon} = v/L$ than the 1~nm extraction cell at identical grip velocity.
+\item \textbf{Independent proof of bulk anharmonicity and \texttt{NLGEOM=YES} decomposition:} Baseline linear-elastic FE (\texttt{NLGEOM=NO}) underestimates $u_{\mathrm{peak}}$ by $22.1\text{--}25.5\%$ at 0~K (XN; $26.4\text{--}29.1\%$ Bilinear) and by $27.8\text{--}32.5\%$ (10~m/s) and $23.0\%$ (1~m/s) at 300~K. To avoid circular reasoning from the bar slope alone, Figure~\ref{fig:anharmonic}(a) tests an interface-free $[310]$ single crystal up to $\varepsilon_{zz} = 14\%$: at $\sigma_{zz} = 16.23\;\mathrm{GPa}$ ($\varepsilon_{zz} = 11.9\%$, 0~K), the bulk EAM lattice softens to $M_{\mathrm{sec}}^{\mathrm{bulk}} = 136.8\;\mathrm{GPa}$ ($-23.0\%$ below $M_0 = 177.7\;\mathrm{GPa}$), matching the bicrystal bar slope ($136.6\;\mathrm{GPa}$) within $0.1\%$. At 300~K ($\varepsilon_{zz} = 12\text{--}13\%$), $M_{\mathrm{sec}}^{\mathrm{bulk}}$ drops to $113\text{--}119\;\mathrm{GPa}$ ($-31\%$ to $-34\%$ below $M_{300}$). Combining the $23.0\%$ bulk modulus softening with the $3.3\%$ peak-traction offset gives $1 - (15.70/16.23)(136.8/177.7) = 25.5\%$, closing the 0~K $u_{\mathrm{peak}}$ gap algebraically. Activating finite-strain kinematics (\texttt{NLGEOM=YES}, Figure~\ref{fig:anharmonic}(b)) increases $u_{\mathrm{FE}}$ by $+4.1\%$ at $L = 5\;\mathrm{nm}$ ($0.490 \to 0.510\;\mathrm{nm}$) and $+3.9\%$ at $L = 20\;\mathrm{nm}$ ($1.817 \to 1.888\;\mathrm{nm}$), confirming that geometric nonlinearity explains $\approx 4\%$ while material EAM anharmonicity governs the remaining $\approx 21\%$. Replacing linear elasticity with a finite-strain hyperelastic bulk law in Abaqus is expected to eliminate this displacement bias, though this extension was not implemented here.
+\item \textbf{Post-snap-back atomic mechanisms (OVITO):} Figure~\ref{fig:ovito} illustrates the four governing atomic mechanisms verified by \texttt{fracture\_diagnostics.py}. At 0~K, $L = 2\;\mathrm{nm}$ cleaves cleanly along a full $(310)$ plane ($\Delta E_{\mathrm{end}} = 2.127\;\mathrm{J/m^2} = W_{\mathrm{sep}}$), whereas every bar with $L = 5, 10, 20, 40\;\mathrm{nm}$ experiences abrupt snap-back that leaves exactly 4 atoms from Grain~2 (half a $(310)$ plane) adhered to Grain~1 (Figure~\ref{fig:ovito}(b)), adding a reproducible $+0.249\;\mathrm{J/m^2}$ step energy ($\Delta E_{\mathrm{end}} = 2.376\;\mathrm{J/m^2}$). At 300~K, atomic bridging sustains the softening tail (Figure~\ref{fig:ovito}(c)), and expanding the lateral section to $4\times 4$ enables localized crack-embryo nucleation (Figure~\ref{fig:ovito}(d)).
 \end{enumerate}
 
-\begin{figure}[H]
+\begin{figure}[htbp]
 \centering
-\includegraphics[width=0.97\textwidth]{figs/fig03_lammps_vs_abaqus_bars.pdf}
-\caption{Direct traction--displacement comparison between LAMMPS (solid) and Abaqus/Standard 2023 Xu--Needleman Riks (dashed) for bicrystal bars up to $L = 40\;\text{nm}$ at (a)~$0\;\text{K}$ and (b)~$300\;\text{K}$ ($10\;\text{m/s}$; $L=5\;\text{nm}$ shows 5-seed mean $\pm$ SD band).}
-\label{fig:md_vs_fe}
+\includegraphics[width=0.98\textwidth]{figs/fig05_anharmonicity_and_rate.pdf}
+\caption{(a) Independent uniaxial tension of a defect-free $[310]$ Cu crystal up to $\varepsilon_{zz} = 14\%$ proving EAM bulk anharmonic softening ($M_{\mathrm{sec}} = 136.8\;\mathrm{GPa}$ at 0~K; $113\text{--}119\;\mathrm{GPa}$ at 300~K); (b) $u_{\mathrm{peak}}(L)$ scaling comparing LAMMPS against Abaqus \texttt{NLGEOM=NO} and \texttt{NLGEOM=YES} ($+4\%$).}
+\label{fig:anharmonic}
 \end{figure}
 
-\begin{figure}[H]
+\begin{table}[htbp]
 \centering
-\includegraphics[width=0.96\textwidth]{figs/fig04_scaling_and_rate.pdf}
-\caption{(a)~Scaling of $u_{\text{peak}}(L)$ contrasting nonlinear EAM bulk softening ($M_{\text{sec}}$) against linear FE elasticity ($M_0$); (b)~rate sensitivity ($1$ vs.\ $10\;\text{m/s}$) and 5-seed thermal scatter at $L=5\;\text{nm}$, $300\;\text{K}$.}
-\label{fig:scaling_rate}
-\end{figure}
-
-\begin{table}[H]
-\centering
-\caption{Quantitative benchmark of LAMMPS vs.\ Abaqus Xu--Needleman (PBC) peak traction, peak displacement, and FE snap-back recoil. At $300\;\text{K}$, $L=5\;\text{nm}$ ($10\;\text{m/s}$), MD values report the 5-seed mean $\pm$ SD.}
-\label{tab:md_fe_comp}
-\small
-\begin{tabular}{@{}lccccccc@{}}
+\caption{Benchmark of LAMMPS vs.\ Abaqus (PBC) peak traction, peak displacement, and FE snap-back recoil ($\Delta u_{\mathrm{recoil}} = u_{\mathrm{peak}} - u_{\min,\mathrm{post}}$). At 300~K ($L=5\;\mathrm{nm}$, 10~m/s), MD values are 5-seed mean $\pm$ SD.}
+\label{tab:bar_benchmark}
+\footnotesize
+\begin{tabular}{llccccccc}
 \toprule
-Case ($T$, $v$, $L$) & $t_{\text{MD}}$ (GPa) & $t_{\text{FE}}$ (GPa) & $\Delta t$ (\%) & $u_{\text{MD}}$ (nm) & $u_{\text{FE}}$ (nm) & $\Delta u$ (\%) & FE Recoil (nm) \\
+Case ($T$, $v$, $L$) & FE Law & $t_{\mathrm{MD}}$ (GPa) & $t_{\mathrm{FE}}$ (GPa) & $\Delta t$ (\%) & $u_{\mathrm{MD}}$ (nm) & $u_{\mathrm{FE}}$ (nm) & $\Delta u$ (\%) & Recoil (nm) \\
 \midrule
-$0\;\text{K}$, $L=2\;\text{nm}$ & $15.86$ & $15.70$ & $-0.96$ & $0.292$ & $0.228$ & $-22.1$ & $0.006$ \\
-$0\;\text{K}$, $L=5\;\text{nm}$ & $16.23$ & $15.70$ & $-3.27$ & $0.654$ & $0.490$ & $-25.1$ & $0.205$ \\
-$0\;\text{K}$, $L=10\;\text{nm}$ & $16.24$ & $15.70$ & $-3.28$ & $1.252$ & $0.934$ & $-25.4$ & $0.604$ \\
-$0\;\text{K}$, $L=20\;\text{nm}$ & $16.24$ & $15.71$ & $-3.27$ & $2.440$ & $1.817$ & $-25.5$ & $1.447$ \\
-$0\;\text{K}$, $L=40\;\text{nm}$ & $16.23$ & $15.70$ & $-3.24$ & $4.810$ & $3.584$ & $-25.5$ & $3.173$ \\
+0~K, $L=2\;\mathrm{nm}$  & XN / Bilin    & 15.86 & 15.70 / 15.70 & $-1.0 / -1.0$ & 0.292 & 0.228 / 0.207 & $-22.1 / -29.1$ & 0.006 / 0.000 \\
+0~K, $L=5\;\mathrm{nm}$  & XN / Bilin    & 16.23 & 15.70 / 15.60 & $-3.3 / -3.9$ & 0.654 & 0.490 / 0.468 & $-25.1 / -28.4$ & 0.205 / 0.196 \\
+0~K, $L=5\;\mathrm{nm}$  & XN (NLGEOM)   & 16.23 & 15.71         & $-3.2$        & 0.654 & 0.510         & $-22.0$         & 0.225 \\
+0~K, $L=10\;\mathrm{nm}$ & XN / Bilin    & 16.24 & 15.70 / 15.66 & $-3.3 / -3.6$ & 1.252 & 0.934 / 0.912 & $-25.4 / -27.2$ & 0.604 / 0.639 \\
+0~K, $L=20\;\mathrm{nm}$ & XN / Bilin    & 16.24 & 15.71 / 15.70 & $-3.3 / -3.3$ & 2.440 & 1.817 / 1.797 & $-25.5 / -26.4$ & 1.447 / 1.522 \\
+0~K, $L=20\;\mathrm{nm}$ & XN (NLGEOM)   & 16.24 & 15.70         & $-3.3$        & 2.440 & 1.888         & $-22.6$         & 1.515 \\
+0~K, $L=40\;\mathrm{nm}$ & XN            & 16.23 & 15.70         & $-3.2$        & 4.810 & 3.584         & $-25.5$         & 3.173 \\
 \midrule
-$300\;\text{K}$, $10\;\text{m/s}$, $L=5\;\text{nm}$ & $15.23\pm 0.28$ & $15.89$ & $+4.33$ & $0.772\pm 0.033$ & $0.535$ & $-30.7$ & $0.142$ \\
-$300\;\text{K}$, $10\;\text{m/s}$, $L=10\;\text{nm}$ & $15.27$ & $15.92$ & $+4.24$ & $1.447$ & $1.006$ & $-30.5$ & $0.546$ \\
-$300\;\text{K}$, $10\;\text{m/s}$, $L=20\;\text{nm}$ & $15.51$ & $15.89$ & $+2.45$ & $2.867$ & $1.936$ & $-32.5$ & $1.411$ \\
-$300\;\text{K}$, $10\;\text{m/s}$, $L=40\;\text{nm}$ & $15.20$ & $15.91$ & $+4.67$ & $5.257$ & $3.795$ & $-27.8$ & $3.208$ \\
-$300\;\text{K}$, $1\;\text{m/s}$, $L=5\;\text{nm}$ & $14.23$ & $15.03$ & $+5.60$ & $0.669$ & $0.515$ & $-23.0$ & $0.128$ \\
+300~K, 10~m/s, 5~nm  & XN & $15.23 \pm 0.28$ & 15.89 & $+4.3$ & $0.772 \pm 0.033$ & 0.535 & $-30.7$ & 0.142 \\
+300~K, 10~m/s, 10~nm & XN & 15.27 & 15.92 & $+4.2$ & 1.447 & 1.006 & $-30.5$ & 0.546 \\
+300~K, 10~m/s, 20~nm & XN & 15.51 & 15.89 & $+2.5$ & 2.867 & 1.936 & $-32.5$ & 1.411 \\
+300~K, 10~m/s, 40~nm & XN & 15.20 & 15.91 & $+4.7$ & 5.257 & 3.795 & $-27.8$ & 3.208 \\
+300~K, 1~m/s, 5~nm   & XN & 14.23 & 15.03 & $+5.6$ & 0.669 & 0.515 & $-23.0$ & 0.128 \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figs/fig06_ovito_mechanisms.pdf}
+\caption{OVITO atomic snapshots (red: Grain~1; blue: Grain~2): (a) equilibrated 0~K $\Sigma 5(310)[001]$ kite units; (b) 0~K bar ($L=5\;\mathrm{nm}$) post-snap-back 4-atom step; (c) 300~K (10~m/s, $u=0.50\;\mathrm{nm}$) atomic bridges sustaining the softening tail; (d) 300~K $4\times 4$ section ($u=0.67\;\mathrm{nm}$) showing localized crack-embryo nucleation.}
+\label{fig:ovito}
+\end{figure}

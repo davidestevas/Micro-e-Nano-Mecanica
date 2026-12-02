@@ -1,0 +1,2392 @@
+LAMMPS (23 Jun 2022 - Update 1)
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+box tilt large
+read_data data.bulk310_0K
+Reading data file ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.431397) with tilt (0 0 0)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  160 atoms
+  read_data CPU = 0.002 seconds
+pair_style eam/alloy
+pair_coeff * * ../00_potentials/Cu_mishin1.eam.alloy Cu
+Reading eam/alloy potential file ../00_potentials/Cu_mishin1.eam.alloy with DATE: 2007-10-12
+thermo_style custom step atoms pe pzz pxz lz
+run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Neighbor list info ...
+  update every 1 steps, delay 10 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.50679
+  ghost atom cutoff = 7.50679
+  binsize = 3.753395, bins = 4 4 4
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton/tri
+      stencil: half/bin/3d/tri
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         0         160  -566.43493      0.075645849   -1.6852821e-11  11.431397    
+Loop time of 1.602e-06 on 1 procs for 0 steps with 160 atoms
+
+249.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.602e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1713 ave        1713 max        1713 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+variable lz0 equal $(lz)
+variable lz0 equal 11.431396570700000481
+variable szz equal -pzz*1.0e-4
+variable sxz equal -pxz*1.0e-4
+print "# eps_zz sigma_zz_GPa M_sec_GPa sigma_xz_GPa" file bulk310_anharmonic_0K.dat screen no
+print "0.0000 $(v_szz:%.6f) 177.7306 $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+variable k loop 28
+label loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.488553553553499498
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.4885535535535 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.488554) with tilt (0 0 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         0         160  -566.40726     -9359.4065     -1215.6912      11.488554    
+         3         160  -566.40881     -8849.5824      9.8722108e-06  11.488554    
+Loop time of 0.00300804 on 1 procs for 3 steps with 160 atoms
+
+99.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -566.407260630376  -566.408807788159  -566.408807788166
+  Force two-norm initial, final = 1.4337413 1.2149951e-08
+  Force max component initial, final = 1.4337413 1.164292e-08
+  Final line search alpha, max atom move = 1 1.164292e-08
+  Iterations, force evaluations = 3 5
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0027569  | 0.0027569  | 0.0027569  |   0.0 | 91.65
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 5.6653e-05 | 5.6653e-05 | 5.6653e-05 |   0.0 |  1.88
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001945  |            |       |  6.47
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1713 ave        1713 max        1713 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         3         160  -566.40881     -8849.5824      9.8722103e-06  11.488554    
+Loop time of 1.397e-06 on 1 procs for 0 steps with 160 atoms
+
+71.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.397e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1713 ave        1713 max        1713 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.545710536407000291
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.545710536407 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.545711) with tilt (0 -0.024683489 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         3         160  -566.3293      -18092.62      -1146.824       11.545711    
+         6         160  -566.3307      -17631.116      2.2512726e-06  11.545711    
+Loop time of 0.0029288 on 1 procs for 3 steps with 160 atoms
+
+98.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -566.329296384719  -566.330697779598  -566.330697779582
+  Force two-norm initial, final = 1.3525218 4.2019161e-09
+  Force max component initial, final = 1.3525218 2.6550677e-09
+  Final line search alpha, max atom move = 1 2.6550677e-09
+  Iterations, force evaluations = 3 5
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0027001  | 0.0027001  | 0.0027001  |   0.0 | 92.19
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 4.9647e-05 | 4.9647e-05 | 4.9647e-05 |   0.0 |  1.70
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.000179   |            |       |  6.11
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1713 ave        1713 max        1713 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         6         160  -566.3307      -17631.116      2.2512489e-06  11.545711    
+Loop time of 1.295e-06 on 1 procs for 0 steps with 160 atoms
+
+77.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.295e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1713 ave        1713 max        1713 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.602867519260499307
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.6028675192605 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.602868) with tilt (0 -0.048383579 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         6         160  -566.19975     -26756.284     -1080.0347      11.602868    
+         8         160  -566.20101     -26340.496      8.0014492e-08  11.602868    
+Loop time of 0.00250464 on 1 procs for 2 steps with 160 atoms
+
+92.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -566.199750285473  -566.201014481761  -566.201014481757
+  Force two-norm initial, final = 1.273753 3.097758e-09
+  Force max component initial, final = 1.273753 3.596585e-10
+  Final line search alpha, max atom move = 1 3.596585e-10
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0023215  | 0.0023215  | 0.0023215  |   0.0 | 92.69
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.864e-05  | 3.864e-05  | 3.864e-05  |   0.0 |  1.54
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001445  |            |       |  5.77
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         8         160  -566.20101     -26340.496      8.0015849e-08  11.602868    
+Loop time of 1.364e-06 on 1 procs for 0 steps with 160 atoms
+
+146.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.364e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.6600245021140001
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.660024502114 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.660025) with tilt (0 -0.071084832 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+         8         160  -566.01907     -35341.532     -1013.9946      11.660025    
+        10         160  -566.02021     -34969.648      3.4253514e-06  11.660025    
+Loop time of 0.00224115 on 1 procs for 2 steps with 160 atoms
+
+99.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -566.019071995254  -566.020205123418  -566.020205123443
+  Force two-norm initial, final = 1.1958677 4.9990685e-09
+  Force max component initial, final = 1.1958677 4.0397328e-09
+  Final line search alpha, max atom move = 1 4.0397328e-09
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0020786  | 0.0020786  | 0.0020786  |   0.0 | 92.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.6259e-05 | 3.6259e-05 | 3.6259e-05 |   0.0 |  1.62
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001263  |            |       |  5.64
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        10         160  -566.02021     -34969.648      3.4254284e-06  11.660025    
+Loop time of 1.208e-06 on 1 procs for 0 steps with 160 atoms
+
+82.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.208e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.717181484967499117
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.7171814849675 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.717181) with tilt (0 -0.092756872 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        10         160  -565.78777     -43835.421     -947.38979      11.717181    
+        12         160  -565.78878     -43506.274      9.0953299e-06  11.717181    
+Loop time of 0.00207164 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -565.787770910726  -565.788776985134  -565.788776985146
+  Force two-norm initial, final = 1.1173165 1.108637e-08
+  Force max component initial, final = 1.1173165 1.0726696e-08
+  Final line search alpha, max atom move = 1 1.0726696e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0019235  | 0.0019235  | 0.0019235  |   0.0 | 92.85
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.3756e-05 | 3.3756e-05 | 3.3756e-05 |   0.0 |  1.63
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001144  |            |       |  5.52
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        12         160  -565.78878     -43506.274      9.0953154e-06  11.717181    
+Loop time of 1.19e-06 on 1 procs for 0 steps with 160 atoms
+
+168.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.19e-06   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.774338467821001686
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.774338467821 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.774338) with tilt (0 -0.11335078 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        12         160  -565.50644     -52221.189     -879.0699       11.774338    
+        14         160  -565.50732     -51934.015      1.4082323e-05  11.774338    
+Loop time of 0.002018 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -565.506440422618  -565.507322000607  -565.507322000623
+  Force two-norm initial, final = 1.0367425 1.6820606e-08
+  Force max component initial, final = 1.0367425 1.6608171e-08
+  Final line search alpha, max atom move = 1 1.6608171e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0018602  | 0.0018602  | 0.0018602  |   0.0 | 92.18
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 4.6751e-05 | 4.6751e-05 | 4.6751e-05 |   0.0 |  2.32
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001111  |            |       |  5.50
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        14         160  -565.50732     -51934.015      1.4082337e-05  11.774338    
+Loop time of 1.179e-06 on 1 procs for 0 steps with 160 atoms
+
+84.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.179e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.831495450674498926
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.8314954506745 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.831495) with tilt (0 -0.13279787 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        14         160  -565.17578     -60478.827     -808.17922      11.831495    
+        16         160  -565.17654     -60232.94       1.6855631e-05  11.831495    
+Loop time of 0.0019476 on 1 procs for 2 steps with 160 atoms
+
+99.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -565.175780339409   -565.17653943042  -565.176539430462
+  Force two-norm initial, final = 0.95313669 2.0039956e-08
+  Force max component initial, final = 0.95313669 1.9878908e-08
+  Final line search alpha, max atom move = 1 1.9878908e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0017997  | 0.0017997  | 0.0017997  |   0.0 | 92.40
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2165e-05 | 3.2165e-05 | 3.2165e-05 |   0.0 |  1.65
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001158  |            |       |  5.94
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        16         160  -565.17654     -60232.94       1.6855627e-05  11.831495    
+Loop time of 1.831e-06 on 1 procs for 0 steps with 160 atoms
+
+163.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.831e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11200 ave       11200 max       11200 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11200
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.888652433528001495
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.888652433528 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.888652) with tilt (0 -0.15101097 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        16         160  -564.79662     -68585.896     -734.24813      11.888652    
+        18         160  -564.79725     -68380.35       1.7524996e-05  11.888652    
+Loop time of 0.00194428 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -564.796615596317  -564.797254678998  -564.797254679036
+  Force two-norm initial, final = 0.8659451 2.0808638e-08
+  Force max component initial, final = 0.8659451 2.0668332e-08
+  Final line search alpha, max atom move = 1 2.0668332e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0018025  | 0.0018025  | 0.0018025  |   0.0 | 92.71
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2359e-05 | 3.2359e-05 | 3.2359e-05 |   0.0 |  1.66
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001094  |            |       |  5.63
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        18         160  -564.79725     -68380.35       1.7525015e-05  11.888652    
+Loop time of 1.249e-06 on 1 procs for 0 steps with 160 atoms
+
+160.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.249e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 11.945809416381500512
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 11.9458094163815 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 11.945809) with tilt (0 -0.16788791 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        18         160  -564.36991     -76518.521     -657.23192      11.945809    
+        20         160  -564.37043     -76351.805      1.673919e-05   11.945809    
+Loop time of 0.0021203 on 1 procs for 2 steps with 160 atoms
+
+97.4% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -564.369909698099  -564.370432682634  -564.370432682675
+  Force two-norm initial, final = 0.77511502 1.9874534e-08
+  Force max component initial, final = 0.77511502 1.9741581e-08
+  Final line search alpha, max atom move = 1 1.9741581e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0019155  | 0.0019155  | 0.0019155  |   0.0 | 90.34
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 5.6577e-05 | 5.6577e-05 | 5.6577e-05 |   0.0 |  2.67
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001482  |            |       |  6.99
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        20         160  -564.37043     -76351.805      1.673911e-05   11.945809    
+Loop time of 1.173e-06 on 1 procs for 0 steps with 160 atoms
+
+170.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.173e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.002966399235001305
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.002966399235 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.002966) with tilt (0 -0.18331676 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        20         160  -563.89677     -84252.456     -577.49599      12.002966    
+        22         160  -563.89718     -84122.266      1.5505701e-05  12.002966    
+Loop time of 0.002081 on 1 procs for 2 steps with 160 atoms
+
+97.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+      -563.89677185593  -563.897184837288  -563.897184837327
+  Force two-norm initial, final = 0.68107742 1.8416701e-08
+  Force max component initial, final = 0.68107742 1.828685e-08
+  Final line search alpha, max atom move = 1 1.828685e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.001928   | 0.001928   | 0.001928   |   0.0 | 92.65
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.3354e-05 | 3.3354e-05 | 3.3354e-05 |   0.0 |  1.60
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001197  |            |       |  5.75
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        22         160  -563.89718     -84122.266      1.5505696e-05  12.002966    
+Loop time of 1.166e-06 on 1 procs for 0 steps with 160 atoms
+
+171.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.166e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.060123382088500321
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.0601233820885 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.060123) with tilt (0 -0.19718214 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        22         160  -563.37846     -91764.127     -495.75479      12.060123    
+        24         160  -563.37877     -91667.261      1.4244908e-05  12.060123    
+Loop time of 0.00200357 on 1 procs for 2 steps with 160 atoms
+
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -563.378457382378   -563.37876907053   -563.37876907057
+  Force two-norm initial, final = 0.58467487 1.6927745e-08
+  Force max component initial, final = 0.58467487 1.6799917e-08
+  Final line search alpha, max atom move = 1 1.6799917e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.001855   | 0.001855   | 0.001855   |   0.0 | 92.59
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2785e-05 | 3.2785e-05 | 3.2785e-05 |   0.0 |  1.64
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001158  |            |       |  5.78
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        24         160  -563.37877     -91667.261      1.4244843e-05  12.060123    
+Loop time of 1.245e-06 on 1 procs for 0 steps with 160 atoms
+
+160.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.245e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.117280364942001114
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.117280364942 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.11728) with tilt (0 -0.20937184 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        24         160  -562.81636     -99031.574     -412.97929      12.11728     
+        26         160  -562.81658     -98963.951      1.3331526e-05  12.11728     
+Loop time of 0.00212779 on 1 procs for 2 steps with 160 atoms
+
+98.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -562.816361522335  -562.816583294841  -562.816583294869
+  Force two-norm initial, final = 0.48705251 1.584621e-08
+  Force max component initial, final = 0.48705251 1.5722709e-08
+  Final line search alpha, max atom move = 1 1.5722709e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0019626  | 0.0019626  | 0.0019626  |   0.0 | 92.24
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.3552e-05 | 3.3552e-05 | 3.3552e-05 |   0.0 |  1.58
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001317  |            |       |  6.19
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        26         160  -562.81658     -98963.951      1.3331527e-05  12.11728     
+Loop time of 1.138e-06 on 1 procs for 0 steps with 160 atoms
+
+87.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.138e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.174437347795500131
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.1744373477955 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.174437) with tilt (0 -0.21978327 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        26         160  -562.21201     -106035.23     -330.28959      12.174437    
+        28         160  -562.21215     -105992.03      1.2440156e-05  12.174437    
+Loop time of 0.00193955 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -562.212007437915  -562.212153026923  -562.212153026954
+  Force two-norm initial, final = 0.38953133 1.4791084e-08
+  Force max component initial, final = 0.38953133 1.467146e-08
+  Final line search alpha, max atom move = 1 1.467146e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0017983  | 0.0017983  | 0.0017983  |   0.0 | 92.72
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2186e-05 | 3.2186e-05 | 3.2186e-05 |   0.0 |  1.66
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001091  |            |       |  5.62
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        28         160  -562.21215     -105992.03      1.2440133e-05  12.174437    
+Loop time of 1.374e-06 on 1 procs for 0 steps with 160 atoms
+
+72.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.374e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.231594330649000923
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.231594330649 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.231594) with tilt (0 -0.22832916 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        28         160  -561.56703     -112758.51     -248.85014      12.231594    
+        30         160  -561.56711     -112734.39      1.0983227e-05  12.231594    
+Loop time of 0.00217778 on 1 procs for 2 steps with 160 atoms
+
+94.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -561.567029468159  -561.567114351077  -561.567114351103
+  Force two-norm initial, final = 0.29348466 1.3075601e-08
+  Force max component initial, final = 0.29348466 1.2953211e-08
+  Final line search alpha, max atom move = 1 1.2953211e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0019638  | 0.0019638  | 0.0019638  |   0.0 | 90.17
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 4.9209e-05 | 4.9209e-05 | 4.9209e-05 |   0.0 |  2.26
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001648  |            |       |  7.57
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        30         160  -561.56711     -112734.39      1.0983224e-05  12.231594    
+Loop time of 1.23e-06 on 1 procs for 0 steps with 160 atoms
+
+162.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.23e-06   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.28875131350249994
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.2887513135025 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.288751) with tilt (0 -0.23494217 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        30         160  -560.88315     -119188.21     -169.7825       12.288751    
+        32         160  -560.88319     -119177.58      8.479909e-06   12.288751    
+Loop time of 0.00195365 on 1 procs for 2 steps with 160 atoms
+
+99.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -560.883153007017  -560.883193608254  -560.883193608269
+  Force two-norm initial, final = 0.2002352 1.0143812e-08
+  Force max component initial, final = 0.2002352 1.0000891e-08
+  Final line search alpha, max atom move = 1 1.0000891e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0018055  | 0.0018055  | 0.0018055  |   0.0 | 92.42
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2369e-05 | 3.2369e-05 | 3.2369e-05 |   0.0 |  1.66
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001158  |            |       |  5.93
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        32         160  -560.88319     -119177.58      8.4800351e-06  12.288751    
+Loop time of 1.251e-06 on 1 procs for 0 steps with 160 atoms
+
+159.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.251e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.345908296356000733
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.345908296356 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.345908) with tilt (0 -0.23957829 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        32         160  -560.16217     -125314.65     -94.102371      12.345908    
+        34         160  -560.16219     -125312         4.3584118e-06  12.345908    
+Loop time of 0.0017927 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -560.162172372286  -560.162185191186  -560.162185191191
+  Force two-norm initial, final = 0.11098086 5.387322e-09
+  Force max component initial, final = 0.11098086 5.1401497e-09
+  Final line search alpha, max atom move = 1 5.1401497e-09
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0016635  | 0.0016635  | 0.0016635  |   0.0 | 92.79
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.916e-05  | 2.916e-05  | 2.916e-05  |   0.0 |  1.63
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001001  |            |       |  5.58
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        34         160  -560.16219     -125312         4.3583413e-06  12.345908    
+Loop time of 1.02e-06 on 1 procs for 0 steps with 160 atoms
+
+98.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.02e-06   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.403065279209499749
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.4030652792095 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.403065) with tilt (0 -0.24221918 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        34         160  -559.40593     -131131.79     -22.688088      12.403065    
+        36         160  -559.40593     -131131.92      4.2534574e-07  12.403065    
+Loop time of 0.0017486 on 1 procs for 2 steps with 160 atoms
+
+99.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -559.405927879222  -559.405928645018  -559.405928645022
+  Force two-norm initial, final = 0.026757492 1.6136203e-09
+  Force max component initial, final = 0.026757492 5.0163704e-10
+  Final line search alpha, max atom move = 1 5.0163704e-10
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0016101  | 0.0016101  | 0.0016101  |   0.0 | 92.08
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.0289e-05 | 3.0289e-05 | 3.0289e-05 |   0.0 |  1.73
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001082  |            |       |  6.19
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        36         160  -559.40593     -131131.92      4.2536629e-07  12.403065    
+Loop time of 1.008e-06 on 1 procs for 0 steps with 160 atoms
+
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.008e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.460222262063002319
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.460222262063 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.460222) with tilt (0 -0.24287351 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        36         160  -558.61628     -136637.15      43.723435      12.460222    
+        38         160  -558.61629     -136635.44      1.96002e-06    12.460222    
+Loop time of 0.00171119 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+      -558.61628302917  -558.616285951107  -558.616285951116
+  Force two-norm initial, final = 0.051565803 2.7332103e-09
+  Force max component initial, final = 0.051565803 2.3115752e-09
+  Final line search alpha, max atom move = 1 2.3115752e-09
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015895  | 0.0015895  | 0.0015895  |   0.0 | 92.89
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.7561e-05 | 2.7561e-05 | 2.7561e-05 |   0.0 |  1.61
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.41e-05   |            |       |  5.50
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        38         160  -558.61629     -136635.44      1.960169e-06   12.460222    
+Loop time of 1.048e-06 on 1 procs for 0 steps with 160 atoms
+
+95.4% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.048e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1633 ave        1633 max        1633 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.517379244916499559
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.5173792449165 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.517379) with tilt (0 -0.24157804 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        38         160  -557.7951      -141831.72      104.51594      12.517379    
+        40         160  -557.79512     -141824.31      1.3246483e-05  12.517379    
+Loop time of 0.00166733 on 1 procs for 2 steps with 160 atoms
+
+99.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -557.795102335101  -557.795119478113  -557.795119478135
+  Force two-norm initial, final = 0.12326223 1.5683879e-08
+  Force max component initial, final = 0.12326223 1.5622412e-08
+  Final line search alpha, max atom move = 1 1.5622412e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015497  | 0.0015497  | 0.0015497  |   0.0 | 92.94
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.6508e-05 | 2.6508e-05 | 2.6508e-05 |   0.0 |  1.59
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.113e-05  |            |       |  5.47
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        40         160  -557.79512     -141824.31      1.3246396e-05  12.517379    
+Loop time of 1.045e-06 on 1 procs for 0 steps with 160 atoms
+
+95.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.045e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.574536227770002128
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.57453622777 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.574536) with tilt (0 -0.23839854 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        40         160  -556.94423     -146719.89      159.15766      12.574536    
+        42         160  -556.94427     -146703.86      3.5408667e-05  12.574536    
+Loop time of 0.00221961 on 1 procs for 2 steps with 160 atoms
+
+91.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -556.944229904706  -556.944270689796  -556.944270689857
+  Force two-norm initial, final = 0.18770466 4.1780525e-08
+  Force max component initial, final = 0.18770466 4.1759673e-08
+  Final line search alpha, max atom move = 1 4.1759673e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0020623  | 0.0020623  | 0.0020623  |   0.0 | 92.91
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 3.2188e-05 | 3.2188e-05 | 3.2188e-05 |   0.0 |  1.45
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001251  |            |       |  5.64
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        42         160  -556.94427     -146703.86      3.5408512e-05  12.574536    
+Loop time of 1.034e-06 on 1 procs for 0 steps with 160 atoms
+
+96.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.034e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.631693210623501145
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.6316932106235 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.631693) with tilt (0 -0.2334314 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        42         160  -556.06547     -151309.43      207.15969      12.631693    
+        44         160  -556.06554     -151282.88      6.7051606e-05  12.631693    
+Loop time of 0.00163285 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -556.065468565937  -556.065539380837  -556.065539380959
+  Force two-norm initial, final = 0.24431648 7.908816e-08
+  Force max component initial, final = 0.24431648 7.9078184e-08
+  Final line search alpha, max atom move = 1 7.9078184e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015147  | 0.0015147  | 0.0015147  |   0.0 | 92.77
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.6847e-05 | 2.6847e-05 | 2.6847e-05 |   0.0 |  1.64
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.126e-05  |            |       |  5.59
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        44         160  -556.06554     -151282.88      6.7051643e-05  12.631693    
+Loop time of 1.054e-06 on 1 procs for 0 steps with 160 atoms
+
+189.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.054e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.688850193477001937
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.688850193477 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.68885) with tilt (0 -0.22680576 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        44         160  -555.16056     -155608.8       249.21217      12.68885     
+        46         160  -555.16067     -155570.3       8.9683756e-05  12.68885     
+Loop time of 0.00169166 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -555.160563556698  -555.160668538422  -555.160668538557
+  Force two-norm initial, final = 0.29391162 1.0577647e-07
+  Force max component initial, final = 0.29391162 1.0576971e-07
+  Final line search alpha, max atom move = 1 1.0576971e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015595  | 0.0015595  | 0.0015595  |   0.0 | 92.19
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.8621e-05 | 2.8621e-05 | 2.8621e-05 |   0.0 |  1.69
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001036  |            |       |  6.12
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        46         160  -555.16067     -155570.3       8.9683659e-05  12.68885     
+Loop time of 9.74e-07 on 1 procs for 0 steps with 160 atoms
+
+102.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.74e-07   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.746007176330500954
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.7460071763305 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.746007) with tilt (0 -0.21864121 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        46         160  -554.23123     -159619.84      288.90617      12.746007    
+        48         160  -554.23137     -159567.52      0.00010763037  12.746007    
+Loop time of 0.00162845 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -554.231226732126  -554.231371271669  -554.231371271838
+  Force two-norm initial, final = 0.34072525 1.2694038e-07
+  Force max component initial, final = 0.34072525 1.2693527e-07
+  Final line search alpha, max atom move = 1 1.2693527e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015102  | 0.0015102  | 0.0015102  |   0.0 | 92.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.6577e-05 | 2.6577e-05 | 2.6577e-05 |   0.0 |  1.63
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.163e-05  |            |       |  5.63
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        48         160  -554.23137     -159567.52      0.00010763018  12.746007    
+Loop time of 1.004e-06 on 1 procs for 0 steps with 160 atoms
+
+99.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.004e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.803164159184001747
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.803164159184 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.803164) with tilt (0 -0.20894514 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        48         160  -553.27917     -163343.29      327.11457      12.803164    
+        50         160  -553.27936     -163275.21      0.00011850078  12.803164    
+Loop time of 0.00168876 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -553.279167532463  -553.279357381659  -553.279357381833
+  Force two-norm initial, final = 0.38578683 1.3975965e-07
+  Force max component initial, final = 0.38578683 1.3975544e-07
+  Final line search alpha, max atom move = 1 1.3975544e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.00156    | 0.00156    | 0.00156    |   0.0 | 92.38
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.7514e-05 | 2.7514e-05 | 2.7514e-05 |   0.0 |  1.63
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001012  |            |       |  6.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        50         160  -553.27936     -163275.21      0.00011850073  12.803164    
+Loop time of 9.78e-07 on 1 procs for 0 steps with 160 atoms
+
+102.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.78e-07   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.860321142037500763
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.8603211420375 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.860321) with tilt (0 -0.19769776 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        50         160  -552.30609     -166780.99      363.98393      12.860321    
+        52         160  -552.30633     -166695.24      0.00011967605  12.860321    
+Loop time of 0.00162575 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -552.306088488698  -552.306329338819  -552.306329339005
+  Force two-norm initial, final = 0.42926919 1.4114529e-07
+  Force max component initial, final = 0.42926919 1.4114151e-07
+  Final line search alpha, max atom move = 1 1.4114151e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015089  | 0.0015089  | 0.0015089  |   0.0 | 92.81
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.6383e-05 | 2.6383e-05 | 2.6383e-05 |   0.0 |  1.62
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.044e-05  |            |       |  5.56
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        52         160  -552.30633     -166695.24      0.00011967601  12.860321    
+Loop time of 9.18e-07 on 1 procs for 0 steps with 160 atoms
+
+108.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.18e-07   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.91747812489099978
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.917478124891 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.917478) with tilt (0 -0.18487495 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        52         160  -551.31368     -169936.41      399.59795      12.917478    
+        54         160  -551.31397     -169831.12      0.00010968627  12.917478    
+Loop time of 0.00188182 on 1 procs for 2 steps with 160 atoms
+
+95.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -551.313676527454  -551.313973993648  -551.313973993814
+  Force two-norm initial, final = 0.47127105 1.2936368e-07
+  Force max component initial, final = 0.47127105 1.2935993e-07
+  Final line search alpha, max atom move = 1 1.2935993e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.001748   | 0.001748   | 0.001748   |   0.0 | 92.89
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.9523e-05 | 2.9523e-05 | 2.9523e-05 |   0.0 |  1.57
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 0.0001043  |            |       |  5.54
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          11040 ave       11040 max       11040 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 11040
+Ave neighs/atom = 69
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        54         160  -551.31397     -169831.12      0.00010968636  12.917478    
+Loop time of 1.457e-06 on 1 procs for 0 steps with 160 atoms
+
+137.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.457e-06  |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          10720 ave       10720 max       10720 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 10720
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 12.974635107744500573
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 12.9746351077445 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 12.974635) with tilt (0 -0.17045022 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        54         160  -550.30359     -172815.16      433.96404      12.974635    
+        56         160  -550.30395     -172688.52      9.048258e-05   12.974635    
+Loop time of 0.00161749 on 1 procs for 2 steps with 160 atoms
+
+100.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -550.303591920107  -550.303951451595  -550.303951451745
+  Force two-norm initial, final = 0.51180114 1.0671594e-07
+  Force max component initial, final = 0.51180114 1.0671181e-07
+  Final line search alpha, max atom move = 1 1.0671181e-07
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0014987  | 0.0014987  | 0.0014987  |   0.0 | 92.66
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.6661e-05 | 2.6661e-05 | 2.6661e-05 |   0.0 |  1.65
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.212e-05  |            |       |  5.69
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          10720 ave       10720 max       10720 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 10720
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        56         160  -550.30395     -172688.52      9.0482782e-05  12.974635    
+Loop time of 1.02e-06 on 1 procs for 0 steps with 160 atoms
+
+98.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.02e-06   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          10720 ave       10720 max       10720 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 10720
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+  variable eps equal v_k*0.005
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 13.031792090598001366
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 13.031792090598 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.431397 14.4597 13.031792) with tilt (0 -0.15439744 0)
+  fix rxz all box/relax xz 0.0 vmax 0.002
+  minimize 1.0e-12 1.0e-12 3000 10000
+WARNING: Using 'neigh_modify every 1 delay 0 check yes' setting during minimization (src/min.cpp:187)
+Per MPI rank memory allocation (min/avg/max) = 4.51 | 4.51 | 4.51 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        56         160  -549.27745     -175425.62      467.00052      13.031792    
+        58         160  -549.27788     -175275.95      6.3794387e-05  13.031792    
+Loop time of 0.0016701 on 1 procs for 2 steps with 160 atoms
+
+100.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = energy tolerance
+  Energy initial, next-to-last, final = 
+     -549.277453635689  -549.277880334714  -549.277880334829
+  Force two-norm initial, final = 0.55076315 7.5242071e-08
+  Force max component initial, final = 0.55076315 7.5236741e-08
+  Final line search alpha, max atom move = 1 7.5236741e-08
+  Iterations, force evaluations = 2 4
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0.0015505  | 0.0015505  | 0.0015505  |   0.0 | 92.84
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 2.7377e-05 | 2.7377e-05 | 2.7377e-05 |   0.0 |  1.64
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.223e-05  |            |       |  5.52
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          10720 ave       10720 max       10720 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 10720
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+  unfix rxz
+  run 0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.385 | 3.385 | 3.385 Mbytes
+   Step        Atoms        PotEng          Pzz            Pxz             Lz      
+        58         160  -549.27788     -175275.95      6.3794557e-05  13.031792    
+Loop time of 9.97e-07 on 1 procs for 0 steps with 160 atoms
+
+100.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 9.97e-07   |            |       |100.00
+
+Nlocal:            160 ave         160 max         160 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           1561 ave        1561 max        1561 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          10720 ave       10720 max       10720 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 10720
+Ave neighs/atom = 67
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable msec equal v_szz/v_eps
+  print "$(v_eps:%.4f) $(v_szz:%.6f) $(v_msec:%.4f) $(v_sxz:%.6f)" append bulk310_anharmonic_0K.dat screen no
+  next k
+jump SELF loop0
+Total wall time: 0:00:00

@@ -1,0 +1,1169 @@
+LAMMPS (23 Jun 2022 - Update 1)
+units metal
+dimension 3
+boundary p p p
+atom_style atomic
+box tilt large
+read_data data.bulk310_300K
+Reading data file ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 22.96995) with tilt (0 0 0)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  320 atoms
+  read_data CPU = 0.002 seconds
+pair_style eam/alloy
+pair_coeff * * ../00_potentials/Cu_mishin1.eam.alloy Cu
+Reading eam/alloy potential file ../00_potentials/Cu_mishin1.eam.alloy with DATE: 2007-10-12
+thermo_style custom step atoms temp pzz pxz lz
+timestep 0.001
+velocity all create 600.0 492845 mom yes rot yes dist gaussian
+fix fnpt all npt temp 300.0 300.0 0.1 xz 0.0 0.0 1.0
+run 8000
+Neighbor list info ...
+  update every 1 steps, delay 10 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.50679
+  ghost atom cutoff = 7.50679
+  binsize = 3.753395, bins = 4 4 7
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/newton/tri
+      stencil: half/bin/3d/tri
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+         0         320   600           -12800.338      162.29828      22.96995     
+      8000         320   302.6352       264.9766      -505.75345      22.96995     
+Loop time of 5.00081 on 1 procs for 8000 steps with 320 atoms
+
+Performance: 138.218 ns/day, 0.174 hours/ns, 1599.741 timesteps/s
+98.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 4.8119     | 4.8119     | 4.8119     |   0.0 | 96.22
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.065951   | 0.065951   | 0.065951   |   0.0 |  1.32
+Output  | 1.5006e-05 | 1.5006e-05 | 1.5006e-05 |   0.0 |  0.00
+Modify  | 0.10521    | 0.10521    | 0.10521    |   0.0 |  2.10
+Other   |            | 0.01768    |            |       |  0.35
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2351 ave        2351 max        2351 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22400 ave       22400 max       22400 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22400
+Ave neighs/atom = 70
+Neighbor list builds = 0
+Dangerous builds = 0
+reset_timestep 0
+variable lz0 equal $(lz)
+variable lz0 equal 22.969950082200000452
+variable szz equal -pzz*1.0e-4
+print "# eps_zz sigma_zz_GPa M_sec_GPa" file bulk310_anharmonic_300K.dat screen no
+fix av0 all ave/time 1 4000 4000 v_szz
+run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+         0         320   302.6352       264.9766      -505.75345      22.96995     
+      4000         320   296.71842     -845.07537      1809.353       22.96995     
+Loop time of 2.53668 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 136.241 ns/day, 0.176 hours/ns, 1576.861 timesteps/s
+98.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.4282     | 2.4282     | 2.4282     |   0.0 | 95.72
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.0335     | 0.0335     | 0.0335     |   0.0 |  1.32
+Output  | 1.0978e-05 | 1.0978e-05 | 1.0978e-05 |   0.0 |  0.00
+Modify  | 0.06631    | 0.06631    | 0.06631    |   0.0 |  2.61
+Other   |            | 0.008658   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2309 ave        2309 max        2309 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22597 ave       22597 max       22597 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22597
+Ave neighs/atom = 70.615625
+Neighbor list builds = 0
+Dangerous builds = 0
+print "0.0000 $(f_av0:%.6f) 171.1879" append bulk310_anharmonic_300K.dat screen no
+unfix av0
+variable k loop 14
+label loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 23.199649583022001309
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 23.199649583022 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 23.19965) with tilt (0 -0.036368159 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+      4000         320   296.71842     -19389.84      -519.54381      23.19965     
+      8000         320   293.59973     -15447.057     -1759.6562      23.19965     
+Loop time of 3.17337 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 108.906 ns/day, 0.220 hours/ns, 1260.488 timesteps/s
+88.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.0633     | 3.0633     | 3.0633     |   0.0 | 96.53
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.037949   | 0.037949   | 0.037949   |   0.0 |  1.20
+Output  | 1.244e-05  | 1.244e-05  | 1.244e-05  |   0.0 |  0.00
+Modify  | 0.061812   | 0.061812   | 0.061812   |   0.0 |  1.95
+Other   |            | 0.01034    |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2257 ave        2257 max        2257 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22479 ave       22479 max       22479 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22479
+Ave neighs/atom = 70.246875
+Neighbor list builds = 0
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+      8000         320   293.59973     -15447.057     -1759.6562      23.19965     
+     12000         320   302.80169     -17595.894     -1697.4375      23.19965     
+Loop time of 2.56721 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 134.621 ns/day, 0.178 hours/ns, 1558.114 timesteps/s
+99.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.4579     | 2.4579     | 2.4579     |   0.0 | 95.74
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.033027   | 0.033027   | 0.033027   |   0.0 |  1.29
+Output  | 1.0386e-05 | 1.0386e-05 | 1.0386e-05 |   0.0 |  0.00
+Modify  | 0.066606   | 0.066606   | 0.066606   |   0.0 |  2.59
+Other   |            | 0.009614   |            |       |  0.37
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2243 ave        2243 max        2243 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22515 ave       22515 max       22515 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22515
+Ave neighs/atom = 70.359375
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 23.429349083844002166
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 23.429349083844 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 23.429349) with tilt (0 -0.047143357 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     12000         320   302.80169     -35260.93      -3541.2747      23.429349    
+     16000         320   284.54988     -32374.883      1.2749198      23.429349    
+Loop time of 2.61747 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 132.036 ns/day, 0.182 hours/ns, 1528.195 timesteps/s
+98.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.5206     | 2.5206     | 2.5206     |   0.0 | 96.30
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.033089   | 0.033089   | 0.033089   |   0.0 |  1.26
+Output  | 1.439e-05  | 1.439e-05  | 1.439e-05  |   0.0 |  0.00
+Modify  | 0.054202   | 0.054202   | 0.054202   |   0.0 |  2.07
+Other   |            | 0.009535   |            |       |  0.36
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2249 ave        2249 max        2249 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22443 ave       22443 max       22443 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22443
+Ave neighs/atom = 70.134375
+Neighbor list builds = 0
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     16000         320   284.54988     -32374.883      1.2749198      23.429349    
+     20000         320   295.33071     -33302.088     -2158.8082      23.429349    
+Loop time of 2.66646 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 129.610 ns/day, 0.185 hours/ns, 1500.119 timesteps/s
+98.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.5521     | 2.5521     | 2.5521     |   0.0 | 95.71
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.033989   | 0.033989   | 0.033989   |   0.0 |  1.27
+Output  | 1.0646e-05 | 1.0646e-05 | 1.0646e-05 |   0.0 |  0.00
+Modify  | 0.071303   | 0.071303   | 0.071303   |   0.0 |  2.67
+Other   |            | 0.009086   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2241 ave        2241 max        2241 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22454 ave       22454 max       22454 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22454
+Ave neighs/atom = 70.16875
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 23.659048584665999471
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 23.659048584666 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 23.659049) with tilt (0 -0.093721962 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     20000         320   295.33071     -50130.38      -3720.112       23.659049    
+     24000         320   299.56881     -47389.266      1725.3525      23.659049    
+Loop time of 2.63265 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 131.275 ns/day, 0.183 hours/ns, 1519.381 timesteps/s
+99.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.5317     | 2.5317     | 2.5317     |   0.0 | 96.16
+Neigh   | 0.0046244  | 0.0046244  | 0.0046244  |   0.0 |  0.18
+Comm    | 0.033983   | 0.033983   | 0.033983   |   0.0 |  1.29
+Output  | 1.3435e-05 | 1.3435e-05 | 1.3435e-05 |   0.0 |  0.00
+Modify  | 0.053595   | 0.053595   | 0.053595   |   0.0 |  2.04
+Other   |            | 0.008776   |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2221 ave        2221 max        2221 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22328 ave       22328 max       22328 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22328
+Ave neighs/atom = 69.775
+Neighbor list builds = 5
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     24000         320   299.56881     -47389.266      1725.3525      23.659049    
+     28000         320   272.80865     -49331.008     -1807.2565      23.659049    
+Loop time of 2.89497 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 119.379 ns/day, 0.201 hours/ns, 1381.706 timesteps/s
+92.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7793     | 2.7793     | 2.7793     |   0.0 | 96.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.034832   | 0.034832   | 0.034832   |   0.0 |  1.20
+Output  | 1.2975e-05 | 1.2975e-05 | 1.2975e-05 |   0.0 |  0.00
+Modify  | 0.071685   | 0.071685   | 0.071685   |   0.0 |  2.48
+Other   |            | 0.009171   |            |       |  0.32
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2241 ave        2241 max        2241 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22374 ave       22374 max       22374 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22374
+Ave neighs/atom = 69.91875
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 23.888748085488000328
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 23.888748085488 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 23.888748) with tilt (0 -0.15480288 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     28000         320   272.80865     -65183.403     -3112.6782      23.888748    
+     32000         320   295.69703     -62154.627      1977.644       23.888748    
+Loop time of 2.7191 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 127.101 ns/day, 0.189 hours/ns, 1471.076 timesteps/s
+98.9% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6135     | 2.6135     | 2.6135     |   0.0 | 96.11
+Neigh   | 0.0046659  | 0.0046659  | 0.0046659  |   0.0 |  0.17
+Comm    | 0.035097   | 0.035097   | 0.035097   |   0.0 |  1.29
+Output  | 1.3462e-05 | 1.3462e-05 | 1.3462e-05 |   0.0 |  0.00
+Modify  | 0.056521   | 0.056521   | 0.056521   |   0.0 |  2.08
+Other   |            | 0.009349   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2239 ave        2239 max        2239 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22283 ave       22283 max       22283 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22283
+Ave neighs/atom = 69.634375
+Neighbor list builds = 5
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     32000         320   295.69703     -62154.627      1977.644       23.888748    
+     36000         320   271.35415     -63544.627     -2191.8072      23.888748    
+Loop time of 2.75438 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 125.473 ns/day, 0.191 hours/ns, 1452.232 timesteps/s
+98.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6358     | 2.6358     | 2.6358     |   0.0 | 95.70
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.035522   | 0.035522   | 0.035522   |   0.0 |  1.29
+Output  | 1.0816e-05 | 1.0816e-05 | 1.0816e-05 |   0.0 |  0.00
+Modify  | 0.073614   | 0.073614   | 0.073614   |   0.0 |  2.67
+Other   |            | 0.009398   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2247 ave        2247 max        2247 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22307 ave       22307 max       22307 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22307
+Ave neighs/atom = 69.709375
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 24.118447586310001185
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 24.11844758631 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 24.118448) with tilt (0 -0.25128034 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     36000         320   271.35415     -78429.831     -3234.1172      24.118448    
+     40000         320   274.10141     -78855.399     -1818.0011      24.118448    
+Loop time of 2.71638 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 127.228 ns/day, 0.189 hours/ns, 1472.547 timesteps/s
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6152     | 2.6152     | 2.6152     |   0.0 | 96.27
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.03565    | 0.03565    | 0.03565    |   0.0 |  1.31
+Output  | 1.3831e-05 | 1.3831e-05 | 1.3831e-05 |   0.0 |  0.00
+Modify  | 0.056439   | 0.056439   | 0.056439   |   0.0 |  2.08
+Other   |            | 0.009103   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2243 ave        2243 max        2243 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22248 ave       22248 max       22248 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22248
+Ave neighs/atom = 69.525
+Neighbor list builds = 0
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     40000         320   274.10141     -78855.399     -1818.0011      24.118448    
+     44000         320   317.16268     -77162.426      450.97513      24.118448    
+Loop time of 2.737 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 126.270 ns/day, 0.190 hours/ns, 1461.454 timesteps/s
+98.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6199     | 2.6199     | 2.6199     |   0.0 | 95.72
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.035048   | 0.035048   | 0.035048   |   0.0 |  1.28
+Output  | 9.613e-06  | 9.613e-06  | 9.613e-06  |   0.0 |  0.00
+Modify  | 0.072599   | 0.072599   | 0.072599   |   0.0 |  2.65
+Other   |            | 0.009409   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2237 ave        2237 max        2237 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22223 ave       22223 max       22223 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22223
+Ave neighs/atom = 69.446875
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 24.348147087132002042
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 24.348147087132 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 24.348147) with tilt (0 -0.40585716 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     44000         320   317.16268     -91196.179     -421.67678      24.348147    
+     48000         320   327.00005     -89674.5        750.06337      24.348147    
+Loop time of 2.73708 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 126.266 ns/day, 0.190 hours/ns, 1461.414 timesteps/s
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6336     | 2.6336     | 2.6336     |   0.0 | 96.22
+Neigh   | 0.0018651  | 0.0018651  | 0.0018651  |   0.0 |  0.07
+Comm    | 0.035494   | 0.035494   | 0.035494   |   0.0 |  1.30
+Output  | 1.362e-05  | 1.362e-05  | 1.362e-05  |   0.0 |  0.00
+Modify  | 0.056946   | 0.056946   | 0.056946   |   0.0 |  2.08
+Other   |            | 0.009116   |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2249 ave        2249 max        2249 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22194 ave       22194 max       22194 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22194
+Ave neighs/atom = 69.35625
+Neighbor list builds = 2
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     48000         320   327.00005     -89674.5        750.06337      24.348147    
+     52000         320   306.62483     -89819.346     -2740.2836      24.348147    
+Loop time of 2.96818 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 116.435 ns/day, 0.206 hours/ns, 1347.626 timesteps/s
+97.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.8334     | 2.8334     | 2.8334     |   0.0 | 95.46
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.038419   | 0.038419   | 0.038419   |   0.0 |  1.29
+Output  | 1.0169e-05 | 1.0169e-05 | 1.0169e-05 |   0.0 |  0.00
+Modify  | 0.085817   | 0.085817   | 0.085817   |   0.0 |  2.89
+Other   |            | 0.01049    |            |       |  0.35
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2237 ave        2237 max        2237 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22211 ave       22211 max       22211 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22211
+Ave neighs/atom = 69.409375
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 24.577846587954002899
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 24.577846587954 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 24.577847) with tilt (0 -0.33145045 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     52000         320   306.62483     -102632.58     -3230.0374      24.577847    
+     56000         320   291.00712     -99644.654     -1172.7396      24.577847    
+Loop time of 2.76413 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 125.030 ns/day, 0.192 hours/ns, 1447.112 timesteps/s
+99.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6514     | 2.6514     | 2.6514     |   0.0 | 95.92
+Neigh   | 0.010024   | 0.010024   | 0.010024   |   0.0 |  0.36
+Comm    | 0.035922   | 0.035922   | 0.035922   |   0.0 |  1.30
+Output  | 1.5651e-05 | 1.5651e-05 | 1.5651e-05 |   0.0 |  0.00
+Modify  | 0.057422   | 0.057422   | 0.057422   |   0.0 |  2.08
+Other   |            | 0.009341   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2235 ave        2235 max        2235 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22174 ave       22174 max       22174 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22174
+Ave neighs/atom = 69.29375
+Neighbor list builds = 10
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     56000         320   291.00712     -99644.654     -1172.7396      24.577847    
+     60000         320   315.85299     -100127.87      1152.2451      24.577847    
+Loop time of 2.77552 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 124.517 ns/day, 0.193 hours/ns, 1441.173 timesteps/s
+99.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6555     | 2.6555     | 2.6555     |   0.0 | 95.68
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.036128   | 0.036128   | 0.036128   |   0.0 |  1.30
+Output  | 1.0076e-05 | 1.0076e-05 | 1.0076e-05 |   0.0 |  0.00
+Modify  | 0.074578   | 0.074578   | 0.074578   |   0.0 |  2.69
+Other   |            | 0.0093     |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2233 ave        2233 max        2233 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22205 ave       22205 max       22205 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22205
+Ave neighs/atom = 69.390625
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 24.807546088776003756
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 24.807546088776 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 24.807546) with tilt (0 -0.5338121 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     60000         320   315.85299     -112149.5       710.2634       24.807546    
+     64000         320   313.63421     -110255.93      2342.9672      24.807546    
+Loop time of 2.82462 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 122.353 ns/day, 0.196 hours/ns, 1416.121 timesteps/s
+98.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7195     | 2.7195     | 2.7195     |   0.0 | 96.28
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.036226   | 0.036226   | 0.036226   |   0.0 |  1.28
+Output  | 1.4757e-05 | 1.4757e-05 | 1.4757e-05 |   0.0 |  0.00
+Modify  | 0.059381   | 0.059381   | 0.059381   |   0.0 |  2.10
+Other   |            | 0.009462   |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2229 ave        2229 max        2229 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22152 ave       22152 max       22152 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22152
+Ave neighs/atom = 69.225
+Neighbor list builds = 0
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     64000         320   313.63421     -110255.93      2342.9672      24.807546    
+     68000         320   296.96285     -111710.98     -1750.9272      24.807546    
+Loop time of 2.7929 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 123.742 ns/day, 0.194 hours/ns, 1432.203 timesteps/s
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6628     | 2.6628     | 2.6628     |   0.0 | 95.34
+Neigh   | 0.010913   | 0.010913   | 0.010913   |   0.0 |  0.39
+Comm    | 0.036307   | 0.036307   | 0.036307   |   0.0 |  1.30
+Output  | 1.1121e-05 | 1.1121e-05 | 1.1121e-05 |   0.0 |  0.00
+Modify  | 0.073689   | 0.073689   | 0.073689   |   0.0 |  2.64
+Other   |            | 0.009148   |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2203 ave        2203 max        2203 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22178 ave       22178 max       22178 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22178
+Ave neighs/atom = 69.30625
+Neighbor list builds = 11
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 25.037245589598001061
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 25.037245589598 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 25.037246) with tilt (0 -0.37441906 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     68000         320   296.96285     -122421.36     -1808.3454      25.037246    
+     72000         320   285.99073     -120275.18     -1027.4982      25.037246    
+Loop time of 2.97043 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 116.347 ns/day, 0.206 hours/ns, 1346.608 timesteps/s
+98.4% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.8546     | 2.8546     | 2.8546     |   0.0 | 96.10
+Neigh   | 0.0042695  | 0.0042695  | 0.0042695  |   0.0 |  0.14
+Comm    | 0.038193   | 0.038193   | 0.038193   |   0.0 |  1.29
+Output  | 1.2819e-05 | 1.2819e-05 | 1.2819e-05 |   0.0 |  0.00
+Modify  | 0.063243   | 0.063243   | 0.063243   |   0.0 |  2.13
+Other   |            | 0.01015    |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2195 ave        2195 max        2195 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22084 ave       22084 max       22084 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22084
+Ave neighs/atom = 69.0125
+Neighbor list builds = 4
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     72000         320   285.99073     -120275.18     -1027.4982      25.037246    
+     76000         320   300.56982     -120292.18      831.79761      25.037246    
+Loop time of 2.82978 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 122.129 ns/day, 0.197 hours/ns, 1413.535 timesteps/s
+99.0% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7072     | 2.7072     | 2.7072     |   0.0 | 95.67
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.036578   | 0.036578   | 0.036578   |   0.0 |  1.29
+Output  | 1.0581e-05 | 1.0581e-05 | 1.0581e-05 |   0.0 |  0.00
+Modify  | 0.076417   | 0.076417   | 0.076417   |   0.0 |  2.70
+Other   |            | 0.009536   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2209 ave        2209 max        2209 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22091 ave       22091 max       22091 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22091
+Ave neighs/atom = 69.034375
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 25.266945090420001918
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 25.26694509042 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 25.266945) with tilt (0 -0.53173955 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     76000         320   300.56982     -130218.35      836.8102       25.266945    
+     80000         320   301.42335     -125591.35      991.00648      25.266945    
+Loop time of 3.14447 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 109.907 ns/day, 0.218 hours/ns, 1272.074 timesteps/s
+90.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.0183     | 3.0183     | 3.0183     |   0.0 | 95.99
+Neigh   | 0.002289   | 0.002289   | 0.002289   |   0.0 |  0.07
+Comm    | 0.041229   | 0.041229   | 0.041229   |   0.0 |  1.31
+Output  | 1.3607e-05 | 1.3607e-05 | 1.3607e-05 |   0.0 |  0.00
+Modify  | 0.072683   | 0.072683   | 0.072683   |   0.0 |  2.31
+Other   |            | 0.009928   |            |       |  0.32
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2203 ave        2203 max        2203 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22019 ave       22019 max       22019 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22019
+Ave neighs/atom = 68.809375
+Neighbor list builds = 2
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     80000         320   301.42335     -125591.35      991.00648      25.266945    
+     84000         320   280.71393     -129635.12      1673.2904      25.266945    
+Loop time of 2.81482 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 122.779 ns/day, 0.195 hours/ns, 1421.049 timesteps/s
+99.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6933     | 2.6933     | 2.6933     |   0.0 | 95.68
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.036311   | 0.036311   | 0.036311   |   0.0 |  1.29
+Output  | 1.074e-05  | 1.074e-05  | 1.074e-05  |   0.0 |  0.00
+Modify  | 0.075652   | 0.075652   | 0.075652   |   0.0 |  2.69
+Other   |            | 0.009527   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2195 ave        2195 max        2195 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          22042 ave       22042 max       22042 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 22042
+Ave neighs/atom = 68.88125
+Neighbor list builds = 0
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 25.496644591242002775
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 25.496644591242 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 25.496645) with tilt (0 -0.62218115 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     84000         320   280.71393     -138645.65      1803.3615      25.496645    
+     88000         320   293.39239     -136709.92     -277.96075      25.496645    
+Loop time of 2.78834 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 123.945 ns/day, 0.194 hours/ns, 1434.547 timesteps/s
+99.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.678      | 2.678      | 2.678      |   0.0 | 96.04
+Neigh   | 0.0061141  | 0.0061141  | 0.0061141  |   0.0 |  0.22
+Comm    | 0.035808   | 0.035808   | 0.035808   |   0.0 |  1.28
+Output  | 1.4657e-05 | 1.4657e-05 | 1.4657e-05 |   0.0 |  0.00
+Modify  | 0.059095   | 0.059095   | 0.059095   |   0.0 |  2.12
+Other   |            | 0.00926    |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2159 ave        2159 max        2159 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21920 ave       21920 max       21920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21920
+Ave neighs/atom = 68.5
+Neighbor list builds = 6
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     88000         320   293.39239     -136709.92     -277.96075      25.496645    
+     92000         320   296.51072     -134428.56      1764.1247      25.496645    
+Loop time of 2.83228 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 122.022 ns/day, 0.197 hours/ns, 1412.290 timesteps/s
+98.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7058     | 2.7058     | 2.7058     |   0.0 | 95.54
+Neigh   | 0.0020064  | 0.0020064  | 0.0020064  |   0.0 |  0.07
+Comm    | 0.036467   | 0.036467   | 0.036467   |   0.0 |  1.29
+Output  | 1.3209e-05 | 1.3209e-05 | 1.3209e-05 |   0.0 |  0.00
+Modify  | 0.078146   | 0.078146   | 0.078146   |   0.0 |  2.76
+Other   |            | 0.009809   |            |       |  0.35
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2169 ave        2169 max        2169 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21893 ave       21893 max       21893 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21893
+Ave neighs/atom = 68.415625
+Neighbor list builds = 2
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 25.726344092064003632
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 25.726344092064 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 25.726344) with tilt (0 -0.46938175 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     92000         320   296.51072     -142659.55      2023.5233      25.726344    
+     96000         320   305.56961     -142359.67     -1206.8581      25.726344    
+Loop time of 3.31459 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 104.266 ns/day, 0.230 hours/ns, 1206.785 timesteps/s
+92.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 3.1741     | 3.1741     | 3.1741     |   0.0 | 95.76
+Neigh   | 0.0073016  | 0.0073016  | 0.0073016  |   0.0 |  0.22
+Comm    | 0.04358    | 0.04358    | 0.04358    |   0.0 |  1.31
+Output  | 1.4297e-05 | 1.4297e-05 | 1.4297e-05 |   0.0 |  0.00
+Modify  | 0.074858   | 0.074858   | 0.074858   |   0.0 |  2.26
+Other   |            | 0.01478    |            |       |  0.45
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2175 ave        2175 max        2175 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21704 ave       21704 max       21704 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21704
+Ave neighs/atom = 67.825
+Neighbor list builds = 7
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+     96000         320   305.56961     -142359.67     -1206.8581      25.726344    
+    100000         320   299.40421     -142149.22      1335.7787      25.726344    
+Loop time of 2.85725 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 120.956 ns/day, 0.198 hours/ns, 1399.949 timesteps/s
+98.5% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7284     | 2.7284     | 2.7284     |   0.0 | 95.49
+Neigh   | 0.0040231  | 0.0040231  | 0.0040231  |   0.0 |  0.14
+Comm    | 0.036598   | 0.036598   | 0.036598   |   0.0 |  1.28
+Output  | 1.108e-05  | 1.108e-05  | 1.108e-05  |   0.0 |  0.00
+Modify  | 0.078272   | 0.078272   | 0.078272   |   0.0 |  2.74
+Other   |            | 0.009911   |            |       |  0.35
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2151 ave        2151 max        2151 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21668 ave       21668 max       21668 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21668
+Ave neighs/atom = 67.7125
+Neighbor list builds = 4
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 25.956043592885997384
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 25.956043592886 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 25.956044) with tilt (0 -0.46941913 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+    100000         320   299.40421     -149533.06      1689.6137      25.956044    
+    104000         320   286.81149     -146436.06     -2949.781       25.956044    
+Loop time of 2.78167 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 124.242 ns/day, 0.193 hours/ns, 1437.986 timesteps/s
+99.2% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.6671     | 2.6671     | 2.6671     |   0.0 | 95.88
+Neigh   | 0.0094726  | 0.0094726  | 0.0094726  |   0.0 |  0.34
+Comm    | 0.036156   | 0.036156   | 0.036156   |   0.0 |  1.30
+Output  | 1.3923e-05 | 1.3923e-05 | 1.3923e-05 |   0.0 |  0.00
+Modify  | 0.059595   | 0.059595   | 0.059595   |   0.0 |  2.14
+Other   |            | 0.0093     |            |       |  0.33
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2157 ave        2157 max        2157 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21449 ave       21449 max       21449 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21449
+Ave neighs/atom = 67.028125
+Neighbor list builds = 9
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+    104000         320   286.81149     -146436.06     -2949.781       25.956044    
+    108000         320   305.65874     -144425.26     -1716.1893      25.956044    
+Loop time of 2.85764 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 120.939 ns/day, 0.198 hours/ns, 1399.757 timesteps/s
+98.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7189     | 2.7189     | 2.7189     |   0.0 | 95.15
+Neigh   | 0.012522   | 0.012522   | 0.012522   |   0.0 |  0.44
+Comm    | 0.037297   | 0.037297   | 0.037297   |   0.0 |  1.31
+Output  | 1.0647e-05 | 1.0647e-05 | 1.0647e-05 |   0.0 |  0.00
+Modify  | 0.079127   | 0.079127   | 0.079127   |   0.0 |  2.77
+Other   |            | 0.009736   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2165 ave        2165 max        2165 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21468 ave       21468 max       21468 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21468
+Ave neighs/atom = 67.0875
+Neighbor list builds = 12
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+  variable eps equal v_k*0.01
+  variable lz_t equal $(v_lz0*(1.0+v_eps))
+  variable lz_t equal 26.185743093708001794
+  change_box all z final 0.0 ${lz_t} remap units box
+  change_box all z final 0.0 26.185743093708 remap units box
+Changing box ...
+  triclinic box = (0 0 0) to (11.484975 14.527472 26.185743) with tilt (0 -0.27430947 0)
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+    108000         320   305.65874     -151224.01     -1012.5975      26.185743    
+    112000         320   294.48281     -148570.51      2040.5999      26.185743    
+Loop time of 2.89688 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 119.301 ns/day, 0.201 hours/ns, 1380.797 timesteps/s
+97.8% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7785     | 2.7785     | 2.7785     |   0.0 | 95.91
+Neigh   | 0.0063738  | 0.0063738  | 0.0063738  |   0.0 |  0.22
+Comm    | 0.039043   | 0.039043   | 0.039043   |   0.0 |  1.35
+Output  | 1.4536e-05 | 1.4536e-05 | 1.4536e-05 |   0.0 |  0.00
+Modify  | 0.062993   | 0.062993   | 0.062993   |   0.0 |  2.17
+Other   |            | 0.009925   |            |       |  0.34
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2152 ave        2152 max        2152 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21268 ave       21268 max       21268 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21268
+Ave neighs/atom = 66.4625
+Neighbor list builds = 6
+Dangerous builds = 0
+  fix av all ave/time 1 4000 4000 v_szz
+  run 4000
+Per MPI rank memory allocation (min/avg/max) = 3.401 | 3.401 | 3.401 Mbytes
+   Step        Atoms         Temp           Pzz            Pxz             Lz      
+    112000         320   294.48281     -148570.51      2040.5999      26.185743    
+    116000         320   301.35986     -150632.71      2204.0846      26.185743    
+Loop time of 2.93743 on 1 procs for 4000 steps with 320 atoms
+
+Performance: 117.654 ns/day, 0.204 hours/ns, 1361.733 timesteps/s
+98.1% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 2.7899     | 2.7899     | 2.7899     |   0.0 | 94.98
+Neigh   | 0.017375   | 0.017375   | 0.017375   |   0.0 |  0.59
+Comm    | 0.038513   | 0.038513   | 0.038513   |   0.0 |  1.31
+Output  | 1.041e-05  | 1.041e-05  | 1.041e-05  |   0.0 |  0.00
+Modify  | 0.081422   | 0.081422   | 0.081422   |   0.0 |  2.77
+Other   |            | 0.01024    |            |       |  0.35
+
+Nlocal:            320 ave         320 max         320 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           2149 ave        2149 max        2149 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          21275 ave       21275 max       21275 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 21275
+Ave neighs/atom = 66.484375
+Neighbor list builds = 17
+Dangerous builds = 0
+  variable sm equal f_av
+  variable msec equal v_sm/v_eps
+  print "$(v_eps:%.4f) $(v_sm:%.6f) $(v_msec:%.4f)" append bulk310_anharmonic_300K.dat screen no
+  unfix av
+  next k
+jump SELF loop300
+Total wall time: 0:01:27
