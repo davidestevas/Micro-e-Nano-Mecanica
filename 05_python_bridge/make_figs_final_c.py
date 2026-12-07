@@ -6,10 +6,13 @@ import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 BLK, BAR, BR, ABQ, FIG = ROOT/"01_lammps_bulk", ROOT/"04_lammps_bars", ROOT/"05_python_bridge", ROOT/"06_abaqus_bars", ROOT/"08_report/figs"
 
+elast = json.loads((BR/"cu_elastic_summary.json").read_text())
 bars0 = json.loads((BR/"bars_0K_summary.json").read_text())
 bars300 = json.loads((BR/"bars_300K_summary.json").read_text())
 mdv = json.loads((BR/"md_verifications_summary.json").read_text())["seeds_300K_L5nm_10ms"]
 gci = json.loads((BR/"gci_r2_summary.json").read_text())
+stats = json.loads((BR/"all_computed_stats.json").read_text())
+M0, M300 = elast["T_0K"]["M_free_shear_310_GPa"], elast["T_300K"]["M_free_shear_310_GPa"]
 
 def load_abq(jn):
     d = np.loadtxt(ABQ/f"{jn}_curve.csv", delimiter=",", skiprows=1)
@@ -17,17 +20,19 @@ def load_abq(jn):
 
 plt.rcParams.update({"font.size": 11, "axes.titlesize": 11.2, "axes.labelsize": 11, "legend.fontsize": 8.4, "axes.grid": True, "grid.alpha": 0.28})
 
-# --- FIG 5: (a) Pure [310] bulk anharmonicity + (b) u_peak(L) scaling with NLGEOM=YES ---
+# --- FIG 5: Pure [310] bulk anharmonicity + u_peak(L) scaling (100% from JSON) ---
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.4))
 b0 = np.loadtxt(BLK/"bulk310_anharmonic_0K.dat", comments="#")
 b3 = np.loadtxt(BLK/"bulk310_anharmonic_300K.dat", comments="#")
+bk = stats["bulk_310"]
 ee = np.linspace(0, 0.14, 100)
-ax1.plot(ee*100, 177.73*ee, "k--", lw=1.6, label=r"Linear FE 0 K ($M_0=177.7$ GPa)")
-ax1.plot(b0[:,0]*100, b0[:,1], "ko-", lw=2.0, ms=4.0, markevery=2, label=r"Pure [310] EAM 0 K ($M_{\mathrm{sec}}=136.8$ GPa)")
-ax1.plot(ee*100, 171.19*ee, "C3--", lw=1.6, label=r"Linear FE 300 K ($M_{300}=171.2$ GPa)")
-ax1.plot(b3[:,0]*100, b3[:,1], "C3s-", lw=2.0, ms=4.5, label=r"Pure [310] EAM 300 K ($M_{\mathrm{sec}}=113$ GPa)")
-ax1.axhline(16.23, color="k", ls=":", lw=1.1, alpha=0.6)
-ax1.text(0.5, 16.6, r"0 K bar $t_{\mathrm{peak}}=16.23$ GPa ($\varepsilon=11.9\%$)", fontsize=8.8)
+ax1.plot(ee*100, M0*ee, "k--", lw=1.6, label=rf"Linear FE 0 K ($M_0={M0:.1f}$ GPa)")
+ax1.plot(b0[:,0]*100, b0[:,1], "ko-", lw=2.0, ms=4.0, markevery=2, label=rf"Pure [310] EAM 0 K ($M_{{\mathrm{{sec}}}}={bk['Msec_0K_GPa']:.1f}$ GPa)")
+ax1.plot(ee*100, M300*ee, "C3--", lw=1.6, label=rf"Linear FE 300 K ($M_{{300}}={M300:.1f}$ GPa)")
+ax1.plot(b3[:,0]*100, b3[:,1], "C3s-", lw=2.0, ms=4.5, label=rf"Pure [310] EAM 300 K ($M_{{\mathrm{{sec}}}}={bk['Msec_300K_13pct_GPa']:.1f}$ GPa)")
+t_bar0 = bars0["L5nm"]["t_peak_GPa"]
+ax1.axhline(t_bar0, color="k", ls=":", lw=1.1, alpha=0.6)
+ax1.text(0.5, t_bar0+0.4, rf"0 K bar $t_{{\mathrm{{peak}}}}={t_bar0:.2f}$ GPa ($\varepsilon={bk['eps_0K_at_tbar']*100:.1f}\%$)", fontsize=8.8)
 ax1.set(xlim=(0, 14.3), ylim=(0, 24.5), xlabel=r"Bulk tensile strain $\varepsilon_{zz}$ (%)",
         ylabel=r"Normal stress $\sigma_{zz}$ (GPa)", title="(a) Independent bulk [310] anharmonicity test")
 ax1.legend(loc="upper left")
@@ -35,13 +40,15 @@ ax1.legend(loc="upper left")
 L0 = np.array([2, 5, 10, 20, 40], float)
 u0m = [bars0[f"L{int(L)}nm"]["u_peak_A"]*0.1 for L in L0]
 u0f = [load_abq(f"bar0K_L{int(L)}nm_xn")[0][np.argmax(load_abq(f"bar0K_L{int(L)}nm_xn")[1])] for L in L0]
+slope0 = np.polyfit(L0[1:], u0m[1:], 1)[0]
+M_slope0 = t_bar0 / slope0
 Lnl = np.array([5, 20], float)
 unl = [load_abq(f"bar0K_L{int(L)}nm_xn_nlgeom")[0][np.argmax(load_abq(f"bar0K_L{int(L)}nm_xn_nlgeom")[1])] for L in Lnl]
 L3 = np.array([5, 10, 20, 40], float)
 u3m = [mdv["u_pk_mean_nm"]] + [bars300[f"L{int(L)}nm_v10ms"]["u_peak_A"]*0.1 for L in [10, 20, 40]]
 u3f = [load_abq(f"bar300K_L{int(L)}nm_xn")[0][np.argmax(load_abq(f"bar300K_L{int(L)}nm_xn")[1])] for L in L3]
 
-ax2.plot(L0, u0m, "ko-", lw=2.0, ms=5.5, label=r"LAMMPS 0 K (slope $\Rightarrow 136.6$ GPa)")
+ax2.plot(L0, u0m, "ko-", lw=2.0, ms=5.5, label=rf"LAMMPS 0 K (slope $\Rightarrow {M_slope0:.1f}$ GPa)")
 ax2.plot(L0, u0f, "k--s", lw=1.6, ms=5.0, mfc="w", label=r"Abaqus 0 K XN (NLGEOM=NO)")
 ax2.plot(Lnl, unl, "C2^", ms=7.5, ls="none", label=r"Abaqus 0 K XN (NLGEOM=YES, $+4\%$)")
 ax2.errorbar(L3, u3m, yerr=[mdv["u_pk_std_nm"],0,0,0], fmt="C3o-", lw=2.0, ms=5.5, capsize=3, label=r"LAMMPS 300 K ($10$ m/s)")
@@ -76,4 +83,4 @@ ax2.set(xlabel="Mesh size $h$ (nm)", ylabel=r"Peak displacement $u_{\mathrm{peak
         title=r"(b) Uniform refinement ($h = 0.50 \to 0.25 \to 0.125$ nm)")
 ax2.legend(loc="center right")
 fig.tight_layout(); fig.savefig(FIG/"fig07_gci_mesh_convergence.pdf", bbox_inches="tight"); plt.close(fig)
-print("OK: fig05 e fig07 geradas.")
+print("OK: fig05 e fig07 atualizadas sem numeros hardcoded.")

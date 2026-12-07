@@ -30,30 +30,36 @@ Free faces  & 0.95902~nm & 0.96478~nm & 0.96620~nm & 2.02 & 0.96666 & 0.060 & 1.
 \end{tabular}
 \end{table}
 
-\section{Stochastic Scatter, Timestep, and Lateral Cross-Section Dependence}
-Table~\ref{tab:md_verif} compiles the atomistic verification suite at $L = 5\;\mathrm{nm}$. Across five thermal seeds at 300~K (10~m/s), the $1\times 1$ cell yields $t_{\mathrm{peak}} = 15.23 \pm 0.28\;\mathrm{GPa}$ ($\mathrm{CV} = 1.8\%$) and $u_{\mathrm{peak}} = 0.772 \pm 0.033\;\mathrm{nm}$ ($\mathrm{CV} = 4.3\%$). Comparing three paired seeds at $\Delta t = 0.5\;\mathrm{fs}$ against the same three seeds at $\Delta t = 1.0\;\mathrm{fs}$ yields $t_{\mathrm{peak}} = 15.54 \pm 0.19$ vs.\ $15.16 \pm 0.37\;\mathrm{GPa}$ ($+2.5\%$, overlapping error bars) and identical initial elastic slope ($dT_n/du = 27.5\text{--}27.9\;\mathrm{GPa/nm}$), while the three-seed mean $u_{\mathrm{peak}}$ shifts by $+11.3\%$ ($0.841 \pm 0.031$ vs.\ $0.756 \pm 0.036\;\mathrm{nm}$). Thus, despite $10^{-8}$ bulk NVE drift ($p = 1.96$), the thermally activated fracture instant under rapid Nos\'e--Hoover loading retains mild timestep sensitivity that increases—rather than shrinks—the MD--FE displacement gap.
+\section{Stochastic Scatter, Timestep Convergence, and Lateral Cross-Section Dependence}
+Table~\ref{tab:md_verif} compiles the atomistic verification suite at $L = 5\;\mathrm{nm}$. Across five thermal seeds at 300~K (10~m/s, $\Delta t = 1.0\;\mathrm{fs}$), the $1\times 1$ cell yields $t_{\mathrm{peak}} = 15.23 \pm 0.28\;\mathrm{GPa}$ ($\mathrm{CV} = 1.8\%$) and $u_{\mathrm{peak}} = 0.772 \pm 0.033\;\mathrm{nm}$ ($\mathrm{CV} = 4.3\%$).
+
+A paired three-seed timestep refinement ($\Delta t = 1.0, 0.5, 0.25\;\mathrm{fs}$ with identical $20\;\mathrm{ps}$ equilibration and $0.05\;\mathrm{ps}$ output intervals) reveals a significant non-artifactual shift between $1.0$ and $0.5\;\mathrm{fs}$: although initial elastic slopes remain invariant ($27.5\text{--}27.9\;\mathrm{GPa/nm}$), $u_{\mathrm{peak}}$ increases by $+11.3\%$ ($\approx 3\sigma$, from $0.756 \pm 0.036$ to $0.841 \pm 0.031\;\mathrm{nm}$). Halving the timestep further to $\Delta t = 0.25\;\mathrm{fs}$ yields $t_{\mathrm{peak}} = 15.40 \pm 0.20\;\mathrm{GPa}$ and $u_{\mathrm{peak}} = 0.822 \pm 0.062\;\mathrm{nm}$ ($-2.3\%$ vs.\ $0.5\;\mathrm{fs}$, within $1\sigma$), confirming timestep convergence for $\Delta t \le 0.5\;\mathrm{fs}$. Thus, while bulk NVE energy drift at $1.0\;\mathrm{fs}$ is negligible ($10^{-8}$, $p = 1.96$), $\Delta t = 1.0\;\mathrm{fs}$ underestimates 300~K fracture displacement by $\approx 8\text{--}10\%$ under rapid Nos\'e--Hoover pulling, widening the converged FE--MD $u_{\mathrm{peak}}$ gap at $L = 5\;\mathrm{nm}$ from $-30.7\%$ to $-34.9\%$ ($\Delta t = 0.25\;\mathrm{fs}$) / $-36.4\%$ ($0.5\;\mathrm{fs}$).
 
 Lateral cross-section scaling reveals a fundamental difference between 0~K and 300~K (Table~\ref{tab:md_verif}). At 0~K, doubling lateral dimensions ($2\times 2$: $2.29\times 2.89\;\mathrm{nm}$, 4480 atoms) leaves $t_{\mathrm{peak}}$ and $u_{\mathrm{peak}}$ invariant within $-0.7\%$ and $-1.5\%$. At 300~K, however, $t_{\mathrm{peak}}$ drops monotonically with interface area: $-6.8\%$ ($\approx 3.7\sigma$) on $2\times 2$ ($2.30\times 2.91\;\mathrm{nm}$) and $-12.2\%$ ($\approx 6.6\sigma$) on $4\times 4$ ($4.59\times 5.81\;\mathrm{nm}$, single runs with seed 492845). Whereas $1\times 1$ PBC enforce nearly uniform cleavage, wider lateral domains allow thermally activated localized nucleation of a crack embryo at weaker atomic sites (Figure~\ref{fig:ovito}(d)), directly echoing the site-driven early atomistic failure reported by Coffman et al.~\cite{coffman2008}. Consequently, the 300~K CZM parameters in Table~\ref{tab:czm_params} are strictly valid for the $1.15\times 1.45\;\mathrm{nm}$ cross-section and act as an upper bound for wider finite-temperature interfaces.
 
 \begin{table}[htbp]
 \centering
-\caption{Atomistic verification at $L = 5\;\mathrm{nm}$: 5-seed statistics, 3-seed paired $\Delta t$ comparison, and lateral cross-section scaling ($2\times 2$ and $4\times 4$ are single runs with seed 492845).}
+\caption{Atomistic verification at $L = 5\;\mathrm{nm}$: 5-seed statistics, paired 3-seed $\Delta t$ convergence ($1.0 \to 0.5 \to 0.25\;\mathrm{fs}$), and lateral cross-section scaling ($2\times 2$ and $4\times 4$ are single runs with seed 492845).}
 \label{tab:md_verif}
 \footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccc}
 \toprule
 Verification Case & Area ($\mathrm{nm^2}$) & $N_{\mathrm{atoms}}$ & $t_{\mathrm{peak}}$ (GPa) & $u_{\mathrm{peak}}$ (nm) & Deviation vs.\ Ref. \\
 \midrule
-300~K, 10~m/s, $1\times 1$ ($N=5$ seeds) & 1.67 & 1\,120 & $15.23 \pm 0.28$ & $0.772 \pm 0.033$ & Reference ($\mathrm{CV}=1.8\% / 4.3\%$) \\
-300~K, 10~m/s, $1\times 1$ ($\Delta t=1.0\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.16 \pm 0.37$ & $0.756 \pm 0.036$ & Paired $\Delta t$ reference \\
-300~K, 10~m/s, $1\times 1$ ($\Delta t=0.5\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.54 \pm 0.19$ & $0.841 \pm 0.031$ & $+2.5\%$ / $+11.3\%$ (vs.\ 3-seed $1\;\mathrm{fs}$) \\
+300~K, 10~m/s, $1\times 1$ ($N=5$ seeds, $1.0\;\mathrm{fs}$) & 1.67 & 1\,120 & $15.23 \pm 0.28$ & $0.772 \pm 0.033$ & Reference ($\mathrm{CV}=1.8\% / 4.3\%$) \\
+300~K, 10~m/s, $1\times 1$ ($\Delta t=1.0\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.16 \pm 0.37$ & $0.756 \pm 0.036$ & Paired $\Delta t$ baseline \\
+300~K, 10~m/s, $1\times 1$ ($\Delta t=0.5\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.54 \pm 0.19$ & $0.841 \pm 0.031$ & $+2.5\%$ / $+11.3\%$ (vs.\ $1.0\;\mathrm{fs}$) \\
+300~K, 10~m/s, $1\times 1$ ($\Delta t=0.25\;\mathrm{fs}$, $N=3$) & 1.67 & 1\,120 & $15.40 \pm 0.20$ & $0.822 \pm 0.062$ & $-0.9\%$ / $-2.3\%$ (vs.\ $0.5\;\mathrm{fs}$, conv.) \\
 300~K, 10~m/s, $2\times 2$ (1 run) & 6.67 & 4\,480 & 14.20 & 0.666 & $-6.8\%$ / $-13.7\%$ \\
 300~K, 10~m/s, $4\times 4$ (1 run) & 26.70 & 17\,920 & 13.38 & 0.576 & $-12.2\%$ / $-25.3\%$ \\
 \midrule
 0~K, $1\times 1$ (MS) & 1.65 & 1\,120 & 16.23 & 0.654 & Reference (0~K) \\
 0~K, $2\times 2$ (MS) & 6.61 & 4\,480 & 16.12 & 0.644 & $-0.7\%$ / $-1.5\%$ \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table}
 
 \section{Extension to Micrometer-Scale Continuum Interfaces}
@@ -64,4 +70,4 @@ Inserting nanometer-scale atomistic parameters ($t_0 \approx 15.7\;\mathrm{GPa}$
 \end{equation}
 where $C = C_{3333}^{[310]}/d = 3.304 \times 10^{21}\;\mathrm{N/m^3}$ and $\gamma = W_{\mathrm{sep}}/2 = 1.063\;\mathrm{J/m^2}$, yielding $\bar{\sigma}_c \approx 118.5 / \sqrt{N}\;\mathrm{GPa}$.
 
-For micrometer continuum elements ($\bar{d} = 1\text{--}10\;\mu\mathrm{m}$), the plane count is $N \approx 1.7\times 10^4\text{--}1.7\times 10^5$ (whereas $N \sim 10^2\text{--}10^3$ spans only $6\text{--}60\;\mathrm{nm}$). Equation~\eqref{eq:nguyen_ortiz} therefore predicts $\bar{\sigma}_c \approx 0.29\text{--}0.90\;\mathrm{GPa}$ at the $1\text{--}10\;\mu\mathrm{m}$ scale. Comparing this against the micrometer continuum benchmark (Project~A3: $G_c = 2.0\;\mathrm{J/m^2}$—nearly identical to our $W_{\mathrm{sep}} = 2.13\;\mathrm{J/m^2}$—but $\bar{\sigma}_c = 50\;\mathrm{MPa}$) reveals an order-of-magnitude gap: elastic coarse-graining of a pristine boundary alone cannot reduce strength to $50\;\mathrm{MPa}$. Rather, engineering cohesive strengths of $\sim 50\;\mathrm{MPa}$ arise from pre-existing structural defects, voids, impurities, and weakest-link crack nucleation—a mechanism already foreshadowed at the nanoscale by the $-12.2\%$ weakening in our $4\times 4$ 300~K interface and by Coffman et al.~\cite{coffman2008}.
+For micrometer continuum elements ($\bar{d} = 1\text{--}10\;\mu\mathrm{m}$), the plane count is $N \approx 1.7\times 10^4\text{--}1.7\times 10^5$ (whereas $N \sim 10^2\text{--}10^3$ spans only $6\text{--}60\;\mathrm{nm}$). Equation~\eqref{eq:nguyen_ortiz} therefore predicts $\bar{\sigma}_c \approx 0.29\text{--}0.90\;\mathrm{GPa}$ at the $1\text{--}10\;\mu\mathrm{m}$ scale. Likewise, an indicative power-law fit to our three 300~K lateral areas ($1\times 1$, $2\times 2$, $4\times 4$) gives $t_{\mathrm{peak}} \propto A^{-0.047}$, extrapolating to $\approx 8.2\;\mathrm{GPa}$ at $A = 1\;\mu\mathrm{m}^2$. As an order-of-magnitude continuum reference, the micrometer glass--epoxy benchmark (Project~A3, a polymer--glass interface rather than Cu) shares a nearly identical fracture energy ($G_c = 2.0\;\mathrm{J/m^2}$ vs.\ $W_{\mathrm{sep}} = 2.13\;\mathrm{J/m^2}$) but a cohesive strength of only $\bar{\sigma}_c = 50\;\mathrm{MPa}$. Together, these estimates indicate that neither elastic coarse-graining of a pristine boundary nor nanoscale thermal area weakening alone reduces cohesive strength to $\sim 50\;\mathrm{MPa}$; engineering cohesive strengths at that level reflect pre-existing microstructural defects, voids, impurities, and weakest-link crack nucleation, as already foreshadowed at the nanoscale by our $4\times 4$ 300~K simulation and by Coffman et al.~\cite{coffman2008}.
