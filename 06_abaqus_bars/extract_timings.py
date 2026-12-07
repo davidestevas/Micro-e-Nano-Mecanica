@@ -1,15 +1,21 @@
 import os, re, glob, csv
 
+num = r"([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)"
 rows = []
-for dat in sorted(glob.glob("*.dat")):
-    f = open(dat, "r"); txt = f.read(); f.close()
-    w = re.findall(r"WALLCLOCK TIME\s*\(SEC\)\s*=\s*([0-9.]+)", txt)
-    c = re.findall(r"TOTAL CPU TIME\s*\(SEC\)\s*=\s*([0-9.]+)", txt)
-    job = os.path.splitext(os.path.basename(dat))[0]
-    rows.append([job, float(w[-1]) if w else -1.0, float(c[-1]) if c else -1.0])
+for msg in sorted(glob.glob("*.msg")):
+    txt = open(msg, "r").read()
+    if "JOB TIME SUMMARY" not in txt:
+        continue
+    blk = txt.split("JOB TIME SUMMARY")[-1]
+    w = re.search(r"WALLCLOCK TIME\s*\(SEC\)\s*=\s*" + num, blk)
+    c = re.search(r"TOTAL CPU TIME\s*\(SEC\)\s*=\s*" + num, blk)
+    if w and c:
+        job = os.path.splitext(os.path.basename(msg))[0]
+        rows.append([job, float(w.group(1)), float(c.group(1))])
 
-f = open("abaqus_timings.csv", "wb")
+f = open("abaqus_timings_new.csv", "wb")
 wr = csv.writer(f); wr.writerow(["job", "wallclock_s", "cpu_s"]); wr.writerows(rows); f.close()
-sw = sum(r[1] for r in rows if r[1] > 0)
-sc = sum(r[2] for r in rows if r[2] > 0)
-print("OK timings: %d jobs | sum wallclock = %.1f s (%.2f min) | sum CPU = %.1f s" % (len(rows), sw, sw/60.0, sc))
+sw = sum(r[1] for r in rows); sc = sum(r[2] for r in rows)
+for r in rows:
+    print("  %-24s | wall=%6.1f s | cpu=%6.1f s" % (r[0], r[1], r[2]))
+print("TOTAL (%d completed standard.exe jobs): wall=%.1f s (%.2f min) | cpu=%.1f s (%.2f min)" % (len(rows), sw, sw/60.0, sc, sc/60.0))

@@ -1,0 +1,15 @@
+job,wallclock_s,cpu_s
+bar0K_L1p4nm_xn,22.0,20.0
+bar0K_L1p5nm_xn,26.0,25.0
+bar0K_L1p6nm_xn,26.0,24.0
+bar0K_L20nm_xn_nlgeom,126.0,118.0
+bar0K_L2p6nm_bilin,31.0,30.0
+bar0K_L2p7nm_bilin,31.0,29.0
+bar0K_L2p8nm_bilin,31.0,29.0
+bar0K_L5nm_xn_nlgeom,70.0,68.0
+bar300K_L2p1nm_xn,43.0,35.0
+bar300K_L2p2nm_xn,54.0,50.0
+bar300K_L2p3nm_xn,62.0,48.0
+bar300K_L3p7nm_bilin,48.0,44.0
+bar300K_L3p8nm_bilin,37.0,35.0
+bar300K_L3p9nm_bilin,39.0,38.0
