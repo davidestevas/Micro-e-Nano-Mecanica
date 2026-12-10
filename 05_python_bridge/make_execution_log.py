@@ -9,10 +9,23 @@ def lmp_cmd(fld, name):
         return f"lmp_serial -in in.{s} -log {name}"
     if s in ("gb_eq_300K", "gb_eq_300K_v2"):
         return f"lmp_serial -in in.cu_{s} -log {name}"
-    m = re.match(r"pull0K_Hmob(\d+)", s)
-    if m: return f"lmp_serial -var Hmob {int(m.group(1))} -in in.cu_pull_0K -log {name}"
-    if s == "pull300K_v10ms": return f"lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var tag v10ms -in in.cu_pull_300K -log {name}"
-    if s == "pull300K_v1ms":  return f"lmp_serial -var vel 0.01 -var nsteps 1000000 -var ave_n 500 -var tag v1ms -in in.cu_pull_300K -log {name}"
+    if s == "gb_eq_300K_s2":
+        return f"lmp_serial -var seed 918273 -var tag s2 -in in.cu_gb_eq_300K_seed -log {name}"
+    if s == "gb_eq_300K_s3":
+        return f"lmp_serial -var seed 135791 -var tag s3 -in in.cu_gb_eq_300K_seed -log {name}"
+    m = re.match(r"pull0K_Hmob(\d+(?:p\d+)?)$", s)
+    if m:
+        raw = m.group(1)
+        zmob = float(raw.replace("p", ".")) / 2.0
+        return f"lmp_serial -var zmob {zmob:g} -var tag Hmob{raw} -in in.cu_pull_0K -log {name}"
+    if s == "pull300K_v10ms":
+        return f"lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var tag v10ms -in in.cu_pull_300K -log {name}"
+    if s == "pull300K_v10ms_s2":
+        return f"lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var tag v10ms_s2 -in in.cu_pull_300K_seed -log {name}"
+    if s == "pull300K_v10ms_s3":
+        return f"lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var tag v10ms_s3 -in in.cu_pull_300K_seed -log {name}"
+    if s == "pull300K_v1ms":
+        return f"lmp_serial -var vel 0.01 -var nsteps 1000000 -var ave_n 500 -var tag v1ms -in in.cu_pull_300K -log {name}"
     map0 = {
         "bar0K_L2nm":  "-var Lnm 2 -var du 0.02 -var nsteps 400 -var dskip 50 -in in.bar_0K_pull",
         "bar0K_L5nm":  "-var Lnm 5 -var du 0.02 -var nsteps 550 -var dskip 50 -in in.bar_0K_pull",
@@ -22,57 +35,106 @@ def lmp_cmd(fld, name):
         "bar0K_L20nm_cont": "-var Lnm 20 -var u0 24.0 -var dE0 22.0653 -var du 0.05 -var nsteps 120 -var dskip 20 -in in.bar_0K_cont",
         "bar0K_L40nm_cont": "-var Lnm 40 -var u0 42.0 -var dE0 34.9780 -var du 0.10 -var nsteps 150 -var dskip 25 -in in.bar_0K_cont",
         "bar0K_L5nm_2x2":   "-var Lnm 5 -var du 0.02 -var nsteps 550 -var dskip 50 -in in.bar_0K_pull_2x2",
-        "bar300K_L5nm_v10ms":    "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms -in in.bar_300K_pull",
-        "bar300K_L5nm_v10ms_s2": "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 918273 -var tag L5nm_v10ms_s2 -in in.bar_300K_pull",
-        "bar300K_L5nm_v10ms_s3": "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 135791 -var tag L5nm_v10ms_s3 -in in.bar_300K_pull",
-        "bar300K_L5nm_v10ms_s4": "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 246802 -var tag L5nm_v10ms_s4 -in in.bar_300K_pull",
-        "bar300K_L5nm_v10ms_s5": "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 774411 -var tag L5nm_v10ms_s5 -in in.bar_300K_pull",
-        "bar300K_L5nm_v1ms":     "-var Lnm 5 -var vel 0.01 -var nsteps 1200000 -var ave_n 500 -var seed 492845 -var tag L5nm_v1ms -in in.bar_300K_pull",
-        "bar300K_L5nm_v10ms_2x2":"-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_2x2 -in in.bar_300K_pull_2x2",
-        "bar300K_L5nm_v10ms_4x4":"-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_4x4 -in in.bar_300K_pull_4x4",
-        "bar300K_L5nm_v10ms_dt0p5":"-var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 492845 -var tag L5nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5",
-        "bar300K_L10nm_v10ms":   "-var Lnm 10 -var vel 0.10 -var nsteps 180000 -var ave_n 50 -var seed 492845 -var tag L10nm_v10ms -in in.bar_300K_pull",
-        "bar300K_L20nm_v10ms":   "-var Lnm 20 -var vel 0.10 -var nsteps 280000 -var ave_n 100 -var seed 492845 -var tag L20nm_v10ms -in in.bar_300K_pull",
-        "bar300K_L20nm_cont":    "-var Lnm 20 -var nsteps 105000 -var ave_n 100 -in in.bar_300K_cont",
-        "bar300K_L40nm_v10ms":   "-var Lnm 40 -var vel 0.10 -var nsteps 480000 -var ave_n 150 -var seed 492845 -var tag L40nm_v10ms -in in.bar_300K_pull",
-        "bar300K_L40nm_cont":    "-var Lnm 40 -var nsteps 150000 -var ave_n 150 -in in.bar_300K_cont",
+        "bar300K_L2nm_v10ms":       "-var Lnm 2 -var vel 0.10 -var nsteps 80000 -var ave_n 50 -var seed 492845 -var tag L2nm_v10ms -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms":       "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms_s2":    "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 918273 -var tag L5nm_v10ms_s2 -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms_s3":    "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 135791 -var tag L5nm_v10ms_s3 -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms_s4":    "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 246802 -var tag L5nm_v10ms_s4 -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms_s5":    "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 774411 -var tag L5nm_v10ms_s5 -in in.bar_300K_pull",
+        "bar300K_L5nm_v1ms":        "-var Lnm 5 -var vel 0.01 -var nsteps 1200000 -var ave_n 500 -var seed 492845 -var tag L5nm_v1ms -in in.bar_300K_pull",
+        "bar300K_L5nm_v10ms_2x2":   "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_2x2 -in in.bar_300K_pull_2x2",
+        "bar300K_L5nm_v10ms_4x4":   "-var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_4x4 -in in.bar_300K_pull_4x4",
+        "bar300K_L5nm_v10ms_dt0p5":    "-var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 492845 -var tag L5nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5",
+        "bar300K_L5nm_v10ms_dt0p5_s2": "-var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 918273 -var tag L5nm_v10ms_dt0p5_s2 -in in.bar_300K_pull_dt0p5",
+        "bar300K_L5nm_v10ms_dt0p5_s3": "-var Lnm 5 -var vel 0.10 -var nsteps 240000 -var ave_n 100 -var seed 135791 -var tag L5nm_v10ms_dt0p5_s3 -in in.bar_300K_pull_dt0p5",
+        "bar300K_L5nm_v10ms_dt0p25":    "-var Lnm 5 -var vel 0.10 -var nsteps 420000 -var ave_n 200 -var seed 492845 -var tag L5nm_v10ms_dt0p25 -in in.bar_300K_pull_dt0p25",
+        "bar300K_L5nm_v10ms_dt0p25_s2": "-var Lnm 5 -var vel 0.10 -var nsteps 420000 -var ave_n 200 -var seed 918273 -var tag L5nm_v10ms_dt0p25_s2 -in in.bar_300K_pull_dt0p25",
+        "bar300K_L5nm_v10ms_dt0p25_s3": "-var Lnm 5 -var vel 0.10 -var nsteps 420000 -var ave_n 200 -var seed 135791 -var tag L5nm_v10ms_dt0p25_s3 -in in.bar_300K_pull_dt0p25",
+        "bar300K_L10nm_v10ms":      "-var Lnm 10 -var vel 0.10 -var nsteps 180000 -var ave_n 50 -var seed 492845 -var tag L10nm_v10ms -in in.bar_300K_pull",
+        "bar300K_L20nm_v10ms":      "-var Lnm 20 -var vel 0.10 -var nsteps 280000 -var ave_n 100 -var seed 492845 -var tag L20nm_v10ms -in in.bar_300K_pull",
+        "bar300K_L20nm_cont":       "-var Lnm 20 -var nsteps 105000 -var ave_n 100 -in in.bar_300K_cont",
+        "bar300K_L40nm_v10ms":      "-var Lnm 40 -var vel 0.10 -var nsteps 480000 -var ave_n 150 -var seed 492845 -var tag L40nm_v10ms -in in.bar_300K_pull",
+        "bar300K_L40nm_cont":       "-var Lnm 40 -var nsteps 150000 -var ave_n 150 -in in.bar_300K_cont",
     }
     return f"lmp_serial {map0.get(s, s)} -log {name}"
 
 lmp_rows, lmp_ver = [], "LAMMPS"
 for fld in ["01_lammps_bulk", "02_lammps_gb_310", "03_lammps_czm_pull", "04_lammps_bars"]:
-    for lg in sorted((ROOT/fld).glob("log.*")):
+    for lg in sorted((ROOT / fld).glob("log.*")):
+        if lg.name == "log.pull0K_":
+            continue
         txt = lg.read_text(errors="ignore")
         mw = re.findall(r"Total wall time:\s*([0-9:]+)", txt)
         mv = re.search(r"LAMMPS \(([^)]+)\)", txt)
-        if mv: lmp_ver = mv.group(1)
+        if mv:
+            lmp_ver = mv.group(1)
         lmp_rows.append((fld, lg.name, lmp_cmd(fld, lg.name), mw[-1] if mw else "N/A"))
 
 superseded = {"gci_pbc_M1", "gci_pbc_M3", "gci_free_M1", "gci_free_M2", "gci_free_M3"}
-abq_rows = []
-with (ROOT/"06_abaqus_bars/abaqus_timings.csv").open() as f:
+abq_base = []
+with (ROOT / "06_abaqus_bars/abaqus_timings.csv").open() as f:
     for r in csv.DictReader(f):
         j, st = r["job"], r["status"]
-        if j in superseded: st += " (substituido por gci_*_r2_M*)"
-        elif j in ("gci_free_r2_M1", "gci_free_r2_M2"): st += " (GCI usa pico; pos-pico fora de G_dmd)"
-        elif j == "bar0K_L40nm_bilin": st = "INCOMPLETE (nao convergiu no pico)"
-        abq_rows.append((j, f"abaqus job={j} interactive ask_delete=OFF", st, float(r["cpu_sec"]), float(r["wallclock_sec"])))
+        if j in superseded:
+            st += " (substituido por gci_*_r2_M*)"
+        elif j in ("gci_free_r2_M1", "gci_free_r2_M2"):
+            st += " (GCI usa pico; pos-pico fora de G_dmd)"
+        elif j == "bar0K_L40nm_bilin":
+            st = "INCOMPLETE (nao convergiu no pico)"
+        abq_base.append((j, f"abaqus job={j} input={j}.inp interactive ask_delete=OFF", st, float(r["cpu_sec"]), float(r["wallclock_sec"])))
+
+abq_new = []
+new_csv = ROOT / "06_abaqus_bars/abaqus_timings_new.csv"
+if new_csv.exists():
+    with new_csv.open() as f:
+        for r in csv.DictReader(f):
+            j = r["job"]
+            if "nlgeom" in j:
+                note = "COMPLETED (NLGEOM=YES sensitivity, .msg)"
+            elif j.startswith("bar0K_"):
+                note = "COMPLETED (0 K tight L_snap bracket, .msg)"
+            else:
+                note = "COMPLETED (300 K tight L_snap bracket, .msg)"
+            abq_new.append((j, f"abaqus job={j} input={j}.inp interactive ask_delete=OFF", note, float(r["cpu_s"]), float(r["wallclock_s"])))
+
+py_rows = [
+    ("05_python_bridge/analyze_czm_300K.py", "Maquina A", "Calibracao CZM 300 K (1 e 10 m/s) -> czm_300K_params.json"),
+    ("05_python_bridge/fracture_diagnostics.py", "Maquina A", "Contagem atomos transferidos, gaps 3D finais e exportacao OVITO -> fracture_diagnostics_summary.json"),
+    ("05_python_bridge/compute_stats.py", "Maquina A", "Estatisticas centralizadas (bulk [310], 3 sementes CZM/dt, pooled dt<=0.5 fs, area, fillet L_snap) -> all_computed_stats.json"),
+    ("05_python_bridge/make_figs_final_a.py", "Maquina A", "Gera fig01_system_and_sdeg.pdf e fig06_ovito_mechanisms.pdf"),
+    ("05_python_bridge/make_figs_final_b.py", "Maquina A", "Gera fig02_czm_laws.pdf, fig03_abaqus_snapback.pdf e fig04_lammps_vs_abaqus_bars.pdf"),
+    ("05_python_bridge/make_figs_final_c.py", "Maquina A", "Gera fig05_anharmonicity_and_rate.pdf e fig07_gci_mesh_convergence.pdf"),
+    ("06_abaqus_bars/make_extra_abaqus.py", "Maquina B", "Gera .inp de NLGEOM=YES (L=5,20 nm) e brackets 0 K (1.4-1.6 XN; 2.6-2.8 Bilin)"),
+    ("06_abaqus_bars/make_bracket_300K.py", "Maquina B", "Gera .inp de brackets 300 K (2.1-2.3 XN; 3.7-3.9 Bilin)"),
+    ("06_abaqus_bars/extract_new_history.py", "Maquina B", "Extrai curvas Riks completas (RP U3 + LPF) para os 8 jobs 0 K/NLGEOM"),
+    ("06_abaqus_bars/extract_bracket_300K.py", "Maquina B", "Extrai curvas Riks completas (RP U3 + LPF) para os 6 jobs bracket 300 K"),
+    ("06_abaqus_bars/extract_extra_abaqus.py", "Maquina B", "Exporta contorno SDEG da malha M3 livre -> sdeg_free_M3.json"),
+    ("06_abaqus_bars/extract_timings.py", "Maquina B", "Extrai JOB TIME SUMMARY (.msg, notacao cientifica) -> abaqus_timings_new.csv"),
+    ("05_python_bridge/make_execution_log.py", "Maquina A", "Regenera este ficheiro EXECUTION_LOG.md a partir dos logs reais"),
+]
 
 L = [
     "# Registo de Execucao (Execution Log) - Projeto C1 Cu Sigma5(310)[001]", "",
     "## 1. Maquinas e Software", "",
-    "| Componente | Maquina A (LAMMPS + Python) | Maquina B (Abaqus/Standard) |",
+    "| Componente | Maquina A (LAMMPS + Python + OVITO) | Maquina B (Abaqus/Standard) |",
     "| :--- | :--- | :--- |",
     "| Sistema | MacBook Air (macOS 14.8.9, x86_64) | Desktop Windows 64-bit |",
     "| CPU / RAM | Intel Core i5 1.6 GHz / 8 GB | Intel Core i7-3667U 2.00 GHz / 8 GB |",
-    f"| Software | LAMMPS ({lmp_ver}, `lmp_serial`); Python 3 | Abaqus/Standard 2023 (FlexNet IST) |", "",
+    f"| Software | LAMMPS ({lmp_ver}, `lmp_serial`); Python 3; OVITO | Abaqus/Standard 2023 (FlexNet IST) |", "",
     "## 2. Simulacoes LAMMPS (Maquina A)", "",
     "| Pasta | Log | Comando | Wallclock |", "| :--- | :--- | :--- | :---: |"
 ] + [f"| `{a}` | `{b}` | `{c}` | `{w}` |" for a, b, c, w in lmp_rows] + [
     "", "## 3. Simulacoes Abaqus/Standard 2023 (Maquina B)", "",
+    "### 3.1 Conjunto base e GCI (`abaqus_timings.csv`, 39 jobs — tempos iniciais de `pre.exe` no `.dat`)", "",
     "| Job | Comando | Estado / Nota | CPU (s) | Wallclock (s) |", "| :--- | :--- | :--- | :---: | :---: |"
-] + [f"| `{j}` | `{cmd}` | {st} | {c:.1f} | {w:.1f} |" for j, cmd, st, c, w in abq_rows] + [
-    "", f"**Total Abaqus ({len(abq_rows)} jobs):** CPU = {sum(c for _,_,_,c,_ in abq_rows if c>0)/60:.1f} min | Wallclock = {sum(w for _,_,_,_,w in abq_rows if w>0)/60:.1f} min.", ""
-]
-(ROOT/"EXECUTION_LOG.md").write_text("\n".join(L))
-print(f"OK: EXECUTION_LOG.md ({len(lmp_rows)} LAMMPS + {len(abq_rows)} Abaqus)")
+] + [f"| `{j}` | `{cmd}` | {st} | {c:.1f} | {w:.1f} |" for j, cmd, st, c, w in abq_base] + [
+    "", "### 3.2 Verificacoes avancadas (`abaqus_timings_new.csv`, 14 jobs — tempos reais de `standard.exe` lidos do `.msg`)", "",
+    "| Job | Comando | Estado / Nota | CPU (s) | Wallclock (s) |", "| :--- | :--- | :--- | :---: | :---: |"
+] + [f"| `{j}` | `{cmd}` | {st} | {c:.1f} | {w:.1f} |" for j, cmd, st, c, w in abq_new] + [
+    "", f"**Total Abaqus verificacoes ({len(abq_new)} jobs `.msg`):** CPU = {sum(c for _,_,_,c,_ in abq_new):.1f} s ({sum(c for _,_,_,c,_ in abq_new)/60:.2f} min) | Wallclock = {sum(w for _,_,_,_,w in abq_new):.1f} s ({sum(w for _,_,_,_,w in abq_new)/60:.2f} min).",
+    "", "## 4. Scripts de Analise, Verificacao e Figuras (Python)", "",
+    "| Script | Maquina | Funcao / Saida |", "| :--- | :---: | :--- |"
+] + [f"| `{s}` | {m} | {d} |" for s, m, d in py_rows] + [""]
+
+(ROOT / "EXECUTION_LOG.md").write_text("\n".join(L))
+print(f"OK: EXECUTION_LOG.md regenerado ({len(lmp_rows)} LAMMPS + {len(abq_base)} Abaqus base + {len(abq_new)} Abaqus .msg + {len(py_rows)} Python)")

@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "06_abaqus_bars"))
 import make_bar_inp as mb
 
+trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
+
 def mavg(y, w=15):
     p = w // 2
     return np.convolve(np.pad(y, (p, p), mode="edge"), np.ones(w)/w, mode="valid")[:len(y)]
@@ -34,10 +36,10 @@ for tag in ["v10ms", "v10ms_s2", "v10ms_s3"]:
     ts = mavg(a[:, 2], 15)
     d = (a[:, 1] - ts * Lm / M300) * 0.1
     t0s.append(float(ts.max()))
-    gcs.append(float(np.trapezoid(ts, d) if hasattr(np, "trapezoid") else np.trapz(ts, d)))
+    gcs.append(float(trapz(ts, d)))
 t0s, gcs = np.array(t0s), np.array(gcs)
 
-# 3. 5-seed L=5 nm 300 K + paired 3-seed dt = 1.0 vs 0.5 (and 0.25 if present)
+# 3. 5-seed L=5 nm 300 K + paired 3-seed dt = 1.0, 0.5, 0.25 fs + pooled dt <= 0.5 fs
 def bar300_peak(fname, col_u=1, col_t=2, w=15):
     a = np.loadtxt(ROOT / f"04_lammps_bars/{fname}", comments="#")
     s = mavg(a[:, col_t], w); ip = int(np.argmax(s))
@@ -57,7 +59,22 @@ for lbl, tags in [("dt1p0", ["L5nm_v10ms", "L5nm_v10ms_s2", "L5nm_v10ms_s3"]),
                          "u_mean": round(float(us_a.mean()), 4), "u_sd": round(float(us_a.std(ddof=1)), 4),
                          "t_vals": [round(x, 3) for x in ts_l], "u_vals": [round(x, 4) for x in us_l]}
 
-# 4. 300 K bar peak tractions vs 3-seed mean t0 and vs seed-1 FE
+u_pool = np.array(dt_stats["dt0p5"]["u_vals"] + dt_stats["dt0p25"]["u_vals"])
+t_pool = np.array(dt_stats["dt0p5"]["t_vals"] + dt_stats["dt0p25"]["t_vals"])
+se_05_025 = float(np.sqrt(dt_stats["dt0p5"]["u_sd"]**2 / 3.0 + dt_stats["dt0p25"]["u_sd"]**2 / 3.0))
+se_pool_vs_5s = float(np.sqrt(u_pool.var(ddof=1) / len(u_pool) + s5_u.var(ddof=1) / len(s5_u)))
+dt_pooled = {
+    "n_total": int(len(u_pool)),
+    "n_per_dt": 3,
+    "t_mean": round(float(t_pool.mean()), 3),
+    "t_sd": round(float(t_pool.std(ddof=1)), 3),
+    "u_mean": round(float(u_pool.mean()), 4),
+    "u_sd": round(float(u_pool.std(ddof=1)), 4),
+    "sigma_0p5_vs_0p25": round(abs(dt_stats["dt0p5"]["u_mean"] - dt_stats["dt0p25"]["u_mean"]) / se_05_025, 2),
+    "sigma_pooled_vs_5seed_1fs": round((float(u_pool.mean()) - float(s5_u.mean())) / se_pool_vs_5s, 2),
+}
+
+# 4. 300 K bar peak tractions vs 3-seed mean t0
 t0_mean = float(t0s.mean())
 t_bars300 = {"L5nm": float(s5_t.mean())}
 for L in [10, 20, 40]:
@@ -102,6 +119,7 @@ out = {
     "czm_300K_10ms_3seeds": {"t0_mean": round(float(t0s.mean()), 3), "t0_sd": round(float(t0s.std(ddof=1)), 3),
                              "Gc_mean": round(float(gcs.mean()), 3), "Gc_sd": round(float(gcs.std(ddof=1)), 3)},
     "dt_paired_3seeds": dt_stats,
+    "dt_pooled_le_0p5": dt_pooled,
     "dev_300K_vs_3seed_mean": dev_300K_vs_mean,
     "area_scaling_300K": {"t_vals": [round(float(x), 3) for x in t_area], "exponent": round(float(beta), 4), "t_1um2_GPa": round(t_1um2, 2)},
     "filleted_bilinear_Lsnap_nm": fillet_lsnap,

@@ -61,6 +61,16 @@
       ]
     }
   },
+  "dt_pooled_le_0p5": {
+    "n_total": 6,
+    "n_per_dt": 3,
+    "t_mean": 15.472,
+    "t_sd": 0.19,
+    "u_mean": 0.8314,
+    "u_sd": 0.0449,
+    "sigma_0p5_vs_0p25": 0.48,
+    "sigma_pooled_vs_5seed_1fs": 2.52
+  },
   "dev_300K_vs_3seed_mean": {
     "L5nm": {
       "t_md": 15.228,
