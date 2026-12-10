@@ -1,4 +1,4 @@
-# Multiscale Fracture of $\mathrm{Cu}\;\Sigma 5(310)[001]$ Bicrystals (Project C1)
+# Multiscale Fracture of Cu Σ5(310)[001] Bicrystals (Project C1)
 
 [![Course](https://img.shields.io/badge/IST-Micro%20%26%20Nano%20Mechanics-009DE0)]()
 [![Atomistics](https://img.shields.io/badge/LAMMPS-Mishin%20EAM%202001-2E7D32)]()
@@ -11,7 +11,7 @@ Projeto de **Micro e Nano Mecânica** — Mestrado em Engenharia Mecânica, Inst
 
 ## 1. Visão Geral e Objetivo Científico
 
-Este repositório implementa e verifica uma cadeia multiescala **atomístico $\to$ contínuo** para a fratura intergranular em **Modo I** de bicristais de cobre ($\mathrm{Cu}$) com fronteira de grão simétrica de inclinação $\Sigma 5(310)[001]$ a **0 K** e **300 K**.
+Este repositório implementa e verifica uma cadeia multiescala **atomístico → contínuo** para a fratura intergranular em **Modo I** de bicristais de cobre (Cu) com fronteira de grão simétrica de inclinação Σ5(310)[001] a **0 K** e **300 K**.
 
 O estudo responde à questão central do Projeto C1: *em que medida uma lei coesiva tração–separação extraída à escala nanométrica reproduz a fratura de barras bicristalinas completas em Elementos Finitos (FE), onde falha a aproximação contínua linear e como escalam os parâmetros para interfaces micrométricas?*
 
@@ -39,35 +39,35 @@ O estudo responde à questão central do Projeto C1: *em que medida uma lei coes
 
 ## 2. Principais Resultados Quantitativos
 
-### 2.1 Calibração do Bulk, Interface $\Sigma 5(310)[001]$ e Leis Coesivas (CZM)
+### 2.1 Calibração do Bulk, Interface Σ5(310)[001] e Leis Coesivas (CZM)
 
 | Grandeza | 0 K (MS) | 300 K (MD) | Notas / Verificação |
 | :--- | :---: | :---: | :--- |
-| Parâmetro de rede $a$ ($\text{\AA}$) | $3.6149$ | $3.6319$ | Expansão térmica $+0.47\%$ (NPT) |
-| $C_{11},\;C_{12},\;C_{44}$ ($\text{GPa}$) | $169.92,\;122.63,\;76.21$ | $163.89\pm0.29,\;120.15\pm0.24,\;71.68\pm0.20$ | Razão de Zener $A = 3.28$ |
-| Módulo restrito $M_{[310]}$ / Young $E_{[310]}$ ($\text{GPa}$) | $177.73$ / $81.47$ | $171.19$ / $75.72$ | Forte anisotropia cúbica (PBC vs. faces livres) |
-| Energias interfaciais ($\text{J/m}^2$) | $\gamma_s=1.5156$, $\gamma_{\mathrm{GB}}=0.9048$ | — | $W_{\mathrm{sep}} = 2\gamma_s - \gamma_{\mathrm{GB}} = 2.1265\;\text{J/m}^2$ |
-| Lei CZM: $t_0$ ($\text{GPa}$) / $G_c$ ($\text{J/m}^2$) | $15.70$ / $2.127$ | $15.30\pm0.53$ / $3.05\pm0.31$ (10 m/s, $N=3$) | 0 K fecha $W_{\mathrm{sep}}$ a $0.015\%$; 300 K 1 m/s: $15.03$ / $3.063$ |
-| Conservação NVE ($\Delta t = 1.0 \to 0.5\;\text{fs}$) | — | Drift $7.3\times 10^{-8} \to 1.5\times 10^{-8}$ | Razão $H = 6.9\times 10^{-9}$; ordem Verlet $p = 1.96$ |
+| Parâmetro de rede *a* (Å) | 3.6149 | 3.6319 | Expansão térmica +0.47% (NPT) |
+| *C*<sub>11</sub>, *C*<sub>12</sub>, *C*<sub>44</sub> (GPa) | 169.92, 122.63, 76.21 | 163.89 ± 0.29, 120.15 ± 0.24, 71.68 ± 0.20 | Razão de Zener *A* = 3.28 |
+| Módulo restrito *M*<sub>[310]</sub> / Young *E*<sub>[310]</sub> (GPa) | 177.73 / 81.47 | 171.19 / 75.72 | Forte anisotropia cúbica (PBC vs. faces livres) |
+| Energias interfaciais (J/m²) | γ<sub>s</sub> = 1.5156, γ<sub>GB</sub> = 0.9048 | — | *W*<sub>sep</sub> = 2γ<sub>s</sub> − γ<sub>GB</sub> = 2.1265 J/m² |
+| Lei CZM: *t*<sub>0</sub> (GPa) / *G*<sub>c</sub> (J/m²) | 15.70 / 2.127 | 15.30 ± 0.53 / 3.05 ± 0.31 (10 m/s, *N* = 3) | 0 K fecha *W*<sub>sep</sub> a 0.015%; 300 K 1 m/s: 15.03 / 3.063 |
+| Conservação NVE (Δ*t* = 1.0 → 0.5 fs) | — | Drift 7.3 × 10<sup>−8</sup> → 1.5 × 10<sup>−8</sup> | Razão *H* = 6.9 × 10<sup>−9</sup>; ordem Verlet *p* = 1.96 |
 
-### 2.2 Limiares de Instabilidade *Snap-Back* ($L_{\mathrm{snap}}$, PBC Lateral)
+### 2.2 Limiares de Instabilidade *Snap-Back* (*L*<sub>snap</sub>, PBC Lateral)
 
-| Modelo / Temperatura | Intervalo Simulado (nm) | Previsão Analítica (nm) | Relação com $\ell_{cz} = M G_c / t_0^2$ |
+| Modelo / Temperatura | Intervalo Simulado (nm) | Previsão Analítica (nm) | Relação com ℓ<sub>cz</sub> = *M* *G*<sub>c</sub> / *t*<sub>0</sub>² |
 | :--- | :---: | :---: | :--- |
-| LAMMPS MS (0 K) | $1.06 < L_{\mathrm{snap}} < 1.23$ | $1.12$ | $0.73\,\ell_{cz}$ |
-| Abaqus Xu–Needleman (0 K) | $1.50 < L_{\mathrm{snap}} < 1.60$ | $1.53$ | $1.00\,\ell_{cz}$ (identidade exata) |
-| Abaqus Bilinear (0 K, *fillet* 10%) | $2.60 < L_{\mathrm{snap}} < 2.70$ | $2.71$ (canto vivo: $2.74$) | $1.77\,\ell_{cz}$ (concordância $0.3\%$) |
-| LAMMPS MD (300 K, 10 m/s) | $2.04 < L_{\mathrm{snap}} < 5.09$ | $\sim 2.2$ (pontes atómicas) | Gradual em $2.04\;\text{nm}$; abrupto em $5.09\;\text{nm}$ |
-| Abaqus Xu–Needleman (300 K, 10 m/s) | $2.10 < L_{\mathrm{snap}} < 2.20$ | $2.19$ | $1.00\,\ell_{cz}$ (identidade exata) |
-| Abaqus Bilinear (300 K, 10 m/s, *fillet* 15%) | $3.70 < L_{\mathrm{snap}} < 3.80$ | $3.81$ (canto vivo: $3.89$) | $1.74\,\ell_{cz}$ (concordância $0.3\%$) |
+| LAMMPS MS (0 K) | 1.06 < *L*<sub>snap</sub> < 1.23 | 1.12 | 0.73 ℓ<sub>cz</sub> |
+| Abaqus Xu–Needleman (0 K) | 1.50 < *L*<sub>snap</sub> < 1.60 | 1.53 | 1.00 ℓ<sub>cz</sub> (identidade exata) |
+| Abaqus Bilinear (0 K, *fillet* 10%) | 2.60 < *L*<sub>snap</sub> < 2.70 | 2.71 (canto vivo: 2.74) | 1.77 ℓ<sub>cz</sub> (concordância 0.3%) |
+| LAMMPS MD (300 K, 10 m/s) | 2.04 < *L*<sub>snap</sub> < 5.09 | ~2.2 (pontes atómicas) | Gradual em 2.04 nm; abrupto em 5.09 nm |
+| Abaqus Xu–Needleman (300 K, 10 m/s) | 2.10 < *L*<sub>snap</sub> < 2.20 | 2.19 | 1.00 ℓ<sub>cz</sub> (identidade exata) |
+| Abaqus Bilinear (300 K, 10 m/s, *fillet* 15%) | 3.70 < *L*<sub>snap</sub> < 3.80 | 3.81 (canto vivo: 3.89) | 1.74 ℓ<sub>cz</sub> (concordância 0.3%) |
 
-### 2.3 Benchmark Barras ($L = 2\text{--}40\;\text{nm}$), Verificação e Ponte para a Escala Micrométrica
+### 2.3 Benchmark Barras (*L* = 2–40 nm), Verificação e Ponte para a Escala Micrométrica
 
-- **Tensão de pico ($t_{\mathrm{peak}}$):** Abaqus (XN e Bilinear) reproduz o LAMMPS dentro de **$-1.0\%$ a $-3.9\%$ a 0 K** e dentro de **$-1.4\%$ a $+0.6\%$ a 300 K** face à média das 3 sementes ($15.30\;\text{GPa}$); calibrando apenas à semente 1 ($15.91\;\text{GPa}$) o desvio é $+2.5\%$ a $+5.6\%$.
-- **Decomposição do desvio em $u_{\mathrm{peak}}$ (0 K):** O FE linear (`NLGEOM=NO`) subestima $u_{\mathrm{peak}}$ em $22.1\text{--}25.5\%$ (XN). O ensaio independente de um monocristal puro $[310]$ mostra amolecimento secante para $M_{\mathrm{sec}} = 136.76\;\text{GPa}$ a $\sigma_{zz} = 16.23\;\text{GPa}$ ($\varepsilon = 11.87\%$, $-23.05\%$ face a $M_0$), decompondo multiplicativamente o desvio de $25.5\%$ em **$3.3\%$ de resistência $\oplus$ $23.0\%$ de não-linearidade do bulk** ($\approx 4$ pontos percentuais cinemáticos via `NLGEOM=YES` e $\approx 19$ pontos de anarmonicidade material EAM).
-- **Convergência de malha FE (GCI, $r = 2.0$, $L = 5\;\text{nm}$, 0 K):** $\mathrm{GCI}_{21} = 0.033\%$ ($p = 1.55$, PBC) e $\mathrm{GCI}_{21} = 0.060\%$ ($p = 2.02$, faces livres).
-- **Passo de tempo a 300 K ($L = 5\;\text{nm}$, 3 sementes emparelhadas):** $u_{\mathrm{peak}}$ sobe de $0.756\pm0.036\;\text{nm}$ ($\Delta t = 1.0\;\text{fs}$) para $0.841\pm0.031\;\text{nm}$ ($0.5\;\text{fs}$) e converge em $0.822\pm0.062\;\text{nm}$ ($0.25\;\text{fs}$; diferença $0.48\sigma$). A amostra agrupada $\Delta t \le 0.5\;\text{fs}$ ($0.831\pm0.045\;\text{nm}$, $n = 6$) difere $2.52\sigma$ das 5 sementes a $1.0\;\text{fs}$ ($0.772\pm0.033\;\text{nm}$), alargando o desvio FE–MD em $L = 5\;\text{nm}$ para $-35.6\%$.
-- **Efeito de área lateral e renormalização de Nguyen–Ortiz:** A 300 K ($L = 5\;\text{nm}$), expandir a secção ($1\times 1 \to 2\times 2 \to 4\times 4$) reduz $t_{\mathrm{peak}}$ em $-6.8\%$ e $-12.2\%$ ($t \propto A^{-0.047}$, nucleação localizada de embrião de fenda). A renormalização elástica para $1\text{--}10\;\mu\text{m}$ ($N \approx 1.7\times 10^4\text{--}1.7\times 10^5$ planos $(310)$) preserva $G_c = 2.13\;\text{J/m}^2$ e prevê $\bar{\sigma}_c \approx 118.5/\sqrt{N}\;\text{GPa} = 0.29\text{--}0.90\;\text{GPa}$, evidenciando que resistências de engenharia de $\sim 50\;\text{MPa}$ (como na referência vidro–epóxi do Projeto A3) resultam de defeitos microestruturais pré-existentes.
+- **Tensão de pico (*t*<sub>peak</sub>):** Abaqus (XN e Bilinear) reproduz o LAMMPS dentro de **−1.0% a −3.9% a 0 K** e dentro de **−1.4% a +0.6% a 300 K** face à média das 3 sementes (15.30 GPa); calibrando apenas à semente 1 (15.91 GPa) o desvio é +2.5% a +5.6%.
+- **Decomposição do desvio em *u*<sub>peak</sub> (0 K):** O FE linear (`NLGEOM=NO`) subestima *u*<sub>peak</sub> em 22.1–25.5% (XN). O ensaio independente de um monocristal puro [310] mostra amolecimento secante para *M*<sub>sec</sub> = 136.76 GPa a σ<sub>zz</sub> = 16.23 GPa (ε = 11.87%, −23.05% face a *M*<sub>0</sub>), decompondo multiplicativamente o desvio de 25.5% em **3.3% de resistência ⊕ 23.0% de não-linearidade do bulk** (≈ 4 pontos percentuais cinemáticos via `NLGEOM=YES` e ≈ 19 pontos de anarmonicidade material EAM).
+- **Convergência de malha FE (GCI, *r* = 2.0, *L* = 5 nm, 0 K):** GCI<sub>21</sub> = 0.033% (*p* = 1.55, PBC) e GCI<sub>21</sub> = 0.060% (*p* = 2.02, faces livres).
+- **Passo de tempo a 300 K (*L* = 5 nm, 3 sementes emparelhadas):** *u*<sub>peak</sub> sobe de 0.756 ± 0.036 nm (Δ*t* = 1.0 fs) para 0.841 ± 0.031 nm (0.5 fs) e converge em 0.822 ± 0.062 nm (0.25 fs; diferença 0.48σ). A amostra agrupada Δ*t* ≤ 0.5 fs (0.831 ± 0.045 nm, *n* = 6) difere 2.52σ das 5 sementes a 1.0 fs (0.772 ± 0.033 nm), alargando o desvio FE–MD em *L* = 5 nm para −35.6%.
+- **Efeito de área lateral e renormalização de Nguyen–Ortiz:** A 300 K (*L* = 5 nm), expandir a secção (1×1 → 2×2 → 4×4) reduz *t*<sub>peak</sub> em −6.8% e −12.2% (*t* ∝ *A*<sup>−0.047</sup>, nucleação localizada de embrião de fenda). A renormalização elástica para 1–10 µm (*N* ≈ 1.7 × 10<sup>4</sup>–1.7 × 10<sup>5</sup> planos (310)) preserva *G*<sub>c</sub> = 2.13 J/m² e prevê uma tensão coesiva efetiva σ<sub>c,eff</sub> ≈ 118.5 / √*N* GPa = 0.29–0.90 GPa, evidenciando que resistências de engenharia de ~50 MPa (como na referência vidro–epóxi do Projeto A3) resultam de defeitos microestruturais pré-existentes.
 
 ---
 
@@ -110,8 +110,8 @@ O estudo responde à questão central do Projeto C1: *em que medida uma lei coes
 | Componente | Máquina A (LAMMPS + Python + OVITO) | Máquina B (Abaqus/Standard) |
 | :--- | :--- | :--- |
 | **Sistema Operativo** | macOS 14.8.9 (`x86_64`) | Windows 64-bit |
-| **Hardware** | Intel Core i5 1.6 GHz, 8 GB RAM | Intel Core i7-3667U 2.00 GHz, 8 GB RAM |
-| **Software Principal** | LAMMPS (`lmp_serial`), Python 3, OVITO | Abaqus/Standard 2023 |
+| **Hardware** | MacBook Air — Intel Core i5 1.6 GHz, 8 GB RAM | Desktop — Intel Core i7-3667U 2.00 GHz, 8 GB RAM |
+| **Software Principal** | LAMMPS (`lmp_serial`), Python 3, OVITO | Abaqus/Standard 2023 (licença FlexNet IST) |
 
 Instalação das dependências Python a partir da raiz do repositório:
 
