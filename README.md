@@ -110,8 +110,8 @@ O estudo responde à questão central do Projeto C1: *em que medida uma lei coes
 | Componente | Máquina A (LAMMPS + Python + OVITO) | Máquina B (Abaqus/Standard) |
 | :--- | :--- | :--- |
 | **Sistema Operativo** | macOS 14.8.9 (`x86_64`) | Windows 64-bit |
-| **Hardware** | MacBook Air — Intel Core i5 1.6 GHz, 8 GB RAM | Desktop — Intel Core i7-3667U 2.00 GHz, 8 GB RAM |
-| **Software Principal** | LAMMPS (`lmp_serial`), Python 3, OVITO | Abaqus/Standard 2023 (licença FlexNet IST) |
+| **Hardware** | Intel Core i5 1.6 GHz, 8 GB RAM | Intel Core i7-3667U 2.00 GHz, 8 GB RAM |
+| **Software Principal** | LAMMPS (`lmp_serial`), Python 3, OVITO | Abaqus/Standard 2023 |
 
 Instalação das dependências Python a partir da raiz do repositório:
 
