@@ -119,13 +119,24 @@ def extract_job(jobname):
     return (jobname, iend, t_pk, u_pk, recuo, ds_c[-1], tns_c[-1], G_dmd, G_vd, snap_str)
 
 if __name__ == "__main__":
+    # Uso: abaqus python extract_bar_odb.py job1 job2 ...
+    #      abaqus python extract_bar_odb.py --out=abaqus_summary_new.csv --list=jobs_300K_mean_and_tab.txt
+    out_csv = "abaqus_summary.csv"
+    jobs = []
+    for a in sys.argv[1:]:
+        if a.startswith("--out="):
+            out_csv = a.split("=", 1)[1]
+        elif a.startswith("--list="):
+            jobs += [l.strip() for l in open(a.split("=", 1)[1]) if l.strip()]
+        else:
+            jobs.append(a)
     rows = []
-    for j in sys.argv[1:]:
+    for j in jobs:
         r = extract_job(j)
         if r is not None:
             rows.append(r)
     if rows:
-        with open("abaqus_summary.csv", "w") as f:
+        with open(out_csv, "w") as f:
             f.write("job,pts,t_pk_GPa,u_pk_nm,recuo_nm,d_end_nm,Tn_end_GPa,G_dmd_Jm2,G_vd_Jm2,snap_back\n")
             for r in rows:
                 f.write("%s,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s\n" % r)

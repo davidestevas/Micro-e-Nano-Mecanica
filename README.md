@@ -183,6 +183,35 @@ python3 05_python_bridge/make_figs_final_c.py
 
 ---
 
+### Etapa 5 — Corridas da revisão final (verificações em falta)
+
+Fecham os *checks* comuns do enunciado (independência do passo de tempo e da semente) e a comparação do *snap-back* entre modelos.
+
+| Bloco | O quê | Onde | Custo estimado |
+| :--- | :--- | :--- | :--- |
+| A | Lei coesiva 300 K, 10 m/s, Δ*t* = 0.5 fs, 3 sementes | `03_lammps_czm_pull/in.cu_pull_300K_dt0p5` | ~35 min |
+| B | Barra *L* = 10 nm, 300 K, Δ*t* = 0.5 fs, 3 sementes | `04_lammps_bars/in.bar_300K_pull_dt0p5` | ~75 min |
+| C | Barras *L* = 2, 3, 4 nm, 300 K, Δ*t* = 0.5 fs (intervalo de *snap-back* do MD) | `in.bar_0K_relax` + `in.bar_300K_pull_dt0p5` | ~25 min |
+| D | Análise Python e novo `EXECUTION_LOG.md` (com tempos) | `analyze_czm_300K_seeds.py`, `analyze_bars_300K_dt0p5.py`, `make_tabulated_law.py` | < 1 min |
+| E | Abaqus: 300 K com a média das 3 sementes + 0 K com a lei tabelada do MD (25 jobs) | `06_abaqus_bars/run_novas_abaqus.ps1` | ~20 min |
+
+```bash
+# Máquina A (raiz do repositório)
+bash run_novas_corridas_C1.sh          # ou um bloco: bash run_novas_corridas_C1.sh A
+```
+```powershell
+# Máquina B (06_abaqus_bars/), depois de copiar czm_300K_seeds_summary.json e czm_tab_0K.json
+.\run_novas_abaqus.ps1
+```
+```bash
+# De volta à Máquina A: tempos de todos os scripts e registo final
+python3 05_python_bridge/run_python_timed.py --all
+python3 05_python_bridge/make_execution_log.py
+```
+Os valores que dependem destas corridas estão marcados a vermelho no relatório com `\VAL{...}` (procurar `VAL{` nos `.tex` antes de compilar a versão final).
+
+**Potencial:** `00_potentials/Cu_mishin1.eam.alloy` é o ficheiro da pasta `potentials/` da distribuição do LAMMPS (contribuído por G. Ziegenhain, 2007-10-12; Mishin *et al.*, PRB 63, 224106, 2001), sem alterações (MD5 `5a90c2602aacaf9a31283d7ea1f488a1`).
+
 ## 6. Rastreabilidade e Registo de Execução
 
 O ficheiro [`EXECUTION_LOG.md`](EXECUTION_LOG.md) é gerado automaticamente por `05_python_bridge/make_execution_log.py` a partir dos logs reais em disco e documenta:

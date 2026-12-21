@@ -20,9 +20,12 @@ __pycache__/
 *.res
 *.023
 *.msg
-06_abaqus_bars/*.dat
 06_abaqus_bars/*.log
 *.rpy*
 *.rec
 *.jnl
 *.zip
+
+# Os .msg e .dat do Abaqus sao texto pequeno e guardam os tempos reais (JOB TIME SUMMARY):
+# ficam no repositorio para rastreabilidade (o enunciado pede que os logs sejam guardados).
+!06_abaqus_bars/*.msg

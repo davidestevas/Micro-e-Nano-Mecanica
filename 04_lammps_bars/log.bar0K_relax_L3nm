@@ -1,0 +1,169 @@
+LAMMPS (23 Jun 2022 - Update 1)
+# Apenas a relaxacao 0 K da barra (parte 1 de in.bar_0K_pull): gera data.bar_L${Lnm}nm_0K_eq,
+# necessario para in.bar_300K_pull* em comprimentos novos (L = 3 e 4 nm) sem correr o ensaio 0 K completo.
+units           metal
+dimension       3
+boundary        p p s
+atom_style      atomic
+
+read_data       data.bar_L${Lnm}nm_init
+read_data       data.bar_L3nm_init
+Reading data file ...
+  orthogonal box = (0 0 -43.578491) to (11.431397 14.4597 43.578491)
+  1 by 1 by 1 MPI processor grid
+  reading atoms ...
+  816 atoms
+  read_data CPU = 0.006 seconds
+
+pair_style      eam/alloy
+pair_coeff      * * ../00_potentials/Cu_mishin1.eam.alloy Cu Cu
+Reading eam/alloy potential file ../00_potentials/Cu_mishin1.eam.alloy with DATE: 2007-10-12
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+group           lower type 1
+408 atoms in group lower
+group           upper type 2
+408 atoms in group upper
+
+variable        dx equal 2.0*5.715698285342089/10.0
+variable        rc equal 0.7*2.556138050115838
+displace_atoms  upper move ${dx} 0.0 0.0 units box
+displace_atoms  upper move 1.14313965706842 0.0 0.0 units box
+Displacing atoms ...
+delete_atoms    overlap ${rc} upper lower
+delete_atoms    overlap 1.78929663508109 upper lower
+System init for delete_atoms ...
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.50679
+  ghost atom cutoff = 7.50679
+  binsize = 3.753395, bins = 4 4 16
+  2 neighbor lists, perpetual/occasional/extra = 1 1 0
+  (1) command delete_atoms, occasional
+      attributes: full, newton on
+      pair build: full/bin/atomonly
+      stencil: full/bin/3d
+      bin: standard
+  (2) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Deleted 16 atoms, new total = 800
+
+variable        zmob equal ${Lnm}*5.0
+variable        zmob equal 3*5.0
+region          r_bot block INF INF INF INF INF -${zmob} units box
+region          r_bot block INF INF INF INF INF -15 units box
+region          r_top block INF INF INF INF  ${zmob} INF units box
+region          r_top block INF INF INF INF  15 INF units box
+
+group           bot_fix region r_bot
+192 atoms in group bot_fix
+group           top_fix region r_top
+192 atoms in group top_fix
+group           grips   union bot_fix top_fix
+384 atoms in group grips
+group           mobile  subtract all grips
+416 atoms in group mobile
+
+# 1. Relaxacao inicial da fronteira (Fx=Fy=Fz=0 no bloco superior)
+fix             f_bot  bot_fix setforce 0.0 0.0 0.0
+fix             f_top0 top_fix aveforce 0.0 0.0 0.0
+
+thermo          500
+thermo_style    custom step pe fmax
+
+min_style       cg
+minimize        0.0 1.0e-11 10000 100000
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.50679
+  ghost atom cutoff = 7.50679
+  binsize = 3.753395, bins = 4 4 16
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 4.611 | 4.611 | 4.611 Mbytes
+   Step         PotEng          Fmax     
+         0  -2788.3317      0.85167189   
+       337  -2791.1027      1.5093482e-12
+Loop time of 1.20218 on 1 procs for 337 steps with 800 atoms
+
+98.7% CPU use with 1 MPI tasks x no OpenMP threads
+
+Minimization stats:
+  Stopping criterion = force tolerance
+  Energy initial, next-to-last, final = 
+      -2788.3317105647   -2791.1026571834  -2791.10265718339
+  Force two-norm initial, final = 4.2665772 8.1003298e-12
+  Force max component initial, final = 0.85167189 1.5093482e-12
+  Final line search alpha, max atom move = 1 1.5093482e-12
+  Iterations, force evaluations = 337 671
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 1.1748     | 1.1748     | 1.1748     |   0.0 | 97.73
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0.011335   | 0.011335   | 0.011335   |   0.0 |  0.94
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0.0030656  | 0.0030656  | 0.0030656  |   0.0 |  0.26
+Other   |            | 0.01293    |            |       |  1.08
+
+Nlocal:            800 ave         800 max         800 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           3195 ave        3195 max        3195 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          52920 ave       52920 max       52920 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 52920
+Ave neighs/atom = 66.15
+Neighbor list builds = 0
+Dangerous builds = 0
+run             0
+WARNING: No fixes with time integration, atoms won't move (src/verlet.cpp:60)
+Per MPI rank memory allocation (min/avg/max) = 3.488 | 3.488 | 3.488 Mbytes
+   Step         PotEng          Fmax     
+       337  -2791.1027      1.5088486e-12
+Loop time of 1.509e-06 on 1 procs for 0 steps with 800 atoms
+
+66.3% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 0          | 0          | 0          |   0.0 |  0.00
+Neigh   | 0          | 0          | 0          |   0.0 |  0.00
+Comm    | 0          | 0          | 0          |   0.0 |  0.00
+Output  | 0          | 0          | 0          |   0.0 |  0.00
+Modify  | 0          | 0          | 0          |   0.0 |  0.00
+Other   |            | 1.509e-06  |            |       |100.00
+
+Nlocal:            800 ave         800 max         800 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           3195 ave        3195 max        3195 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          53192 ave       53192 max       53192 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 53192
+Ave neighs/atom = 66.49
+Neighbor list builds = 0
+Dangerous builds = 0
+
+unfix           f_top0
+write_data      data.bar_L${Lnm}nm_0K_eq
+write_data      data.bar_L3nm_0K_eq
+System init for write_data ...
+print           "DONE_RELAX_0K [L=${Lnm}nm]"
+DONE_RELAX_0K [L=3nm]
+Total wall time: 0:00:01

@@ -115,7 +115,7 @@ for L in [2, 5, 10, 20, 40]:
         ax1.plot(ub, tb, ":", color=cols[L], lw=1.7, label=r"FE Bilin ($5,10,20$ nm)" if L==5 else None)
 ax1.set(xlim=(0, 5.2), ylim=(-0.5, 17.5), xlabel="Total displacement $u$ (nm)", ylabel=r"Normal traction $T_n$ (GPa)",
         title="(a) 0 K bars: LAMMPS MS vs. Abaqus XN & Bilinear")
-ax1.legend(ncol=2, loc="lower right", fontsize=8.0)
+ax1.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=7.5, frameon=False)
 
 ax2.fill_between(ug, sm-ss, sm+ss, color="C0", alpha=0.22)
 ax2.plot(ug, sm, "-", color="C0", lw=2.0, label=r"MD $L=5$ nm (5-seed mean$\pm$SD)")
@@ -126,6 +126,7 @@ for L in [10, 20, 40]:
     ua, ta = load_abq(f"bar300K_L{L}nm_xn"); ax2.plot(ua, ta, "--", color=cols[L], lw=1.6, label=rf"FE XN $L={L}$ nm")
 ax2.set(xlim=(0, 6.0), ylim=(-2.5, 17.5), xlabel="Total displacement $u$ (nm)", ylabel=r"Normal traction $T_n$ (GPa)",
         title="(b) 300 K (10 m/s) bars: LAMMPS MD vs. Abaqus XN")
-ax2.legend(ncol=2, loc="lower right", fontsize=8.0)
+# legenda fora dos eixos: em (b) tapava as curvas de L = 5-10 nm
+ax2.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=7.5, frameon=False)
 fig.tight_layout(); fig.savefig(FIG/"fig04_lammps_vs_abaqus_bars.pdf", bbox_inches="tight"); plt.close(fig)
 print("OK: fig02, fig03, fig04 atualizadas sem numeros hardcoded.")

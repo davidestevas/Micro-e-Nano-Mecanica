@@ -1,0 +1,4 @@
+script,command,wallclock_s,status,machine,system,date
+05_python_bridge/analyze_czm_300K_seeds.py,python3 05_python_bridge/analyze_czm_300K_seeds.py,9.3,OK,Maquina A,Darwin 23.6.0 x86_64 | Python 3.11.7,2026-12-21T14:08:21
+05_python_bridge/analyze_bars_300K_dt0p5.py,python3 05_python_bridge/analyze_bars_300K_dt0p5.py,0.6,OK,Maquina A,Darwin 23.6.0 x86_64 | Python 3.11.7,2026-12-21T14:08:22
+05_python_bridge/make_tabulated_law.py,python3 05_python_bridge/make_tabulated_law.py,0.3,OK,Maquina A,Darwin 23.6.0 x86_64 | Python 3.11.7,2026-12-21T14:08:22
