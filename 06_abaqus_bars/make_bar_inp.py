@@ -1,5 +1,6 @@
 from __future__ import print_function, division
 import math
+import json
 
 def make_c1_bilinear_table(t0, Gc, Kn, frac_fillet=0.10):
     d0_nom = t0 / Kn
@@ -40,8 +41,14 @@ def build_z_half(L_half, h_fine=0.25, z_fine=2.0, h_coarse=1.0):
     z2 = [z_fine + rem * i / n2 for i in range(1, n2 + 1)]
     return z1 + z2
 
-def write_bar_inp(jobname, L_nm, law="bilin", temp_K=0, nx=4, ny=5, h_fine=0.25, z_fine=2.0, h_coarse=1.0, bc="pbc", riks_inc=300, arc_max=0.020, frac_fillet=0.10):
-    if temp_K == 0:
+def write_bar_inp(jobname, L_nm, law="bilin", temp_K=0, nx=4, ny=5, h_fine=0.25, z_fine=2.0, h_coarse=1.0, bc="pbc", riks_inc=300, arc_max=0.020, frac_fillet=0.10, params=None, tab_json="czm_tab_0K.json"):
+    # params (opcional): dict com Lx, Ly (nm), C11, C12, C44 (GPa), t0 (GPa), Gc (J/m^2 = GPa nm), Kn_bil (GPa/nm).
+    # Se for dado, substitui os valores fixos de temp_K (usado em make_300K_mean_and_tab.py).
+    if params is not None:
+        Lx, Ly = params["Lx"], params["Ly"]
+        C11, C12, C44 = params["C11"], params["C12"], params["C44"]
+        t0, Gc, Kn_bil = params["t0"], params["Gc"], params["Kn_bil"]
+    elif temp_K == 0:
         Lx, Ly = 1.143139657, 1.445970000
         C11, C12, C44 = 169.92, 122.63, 76.21
         t0, Gc, Kn_bil = 15.6991, 2.126821, 545.70
@@ -76,8 +83,9 @@ def write_bar_inp(jobname, L_nm, law="bilin", temp_K=0, nx=4, ny=5, h_fine=0.25,
 
     out = []
     out.append("*HEADING")
-    out.append("Cu Sigma5(310) 3D bar | L=%.3f nm | law=%s | T=%d | bc=%s | mesh=%dx%dx%d | units=nm-nN-GPa" % (
-        L_nm, law, temp_K, bc, nx, ny, 2 * nz_half))
+    T_lbl = params.get("label", "custom") if params is not None else str(temp_K)
+    out.append("Cu Sigma5(310) 3D bar | L=%.3f nm | law=%s | T=%s | bc=%s | mesh=%dx%dx%d | units=nm-nN-GPa" % (
+        L_nm, law, T_lbl, bc, nx, ny, 2 * nz_half))
 
     out.append("*NODE")
     for k in range(nk):
@@ -187,6 +195,17 @@ def write_bar_inp(jobname, L_nm, law="bilin", temp_K=0, nx=4, ny=5, h_fine=0.25,
             delta = d_init + s * (10.0 * dc - d_init)
             D_val = (1.0 - math.exp(-delta / dc)) if i < 120 else 0.99990000
             out.append("%.8f, %.8f" % (D_val, delta - d_init))
+    elif law == "tab":
+        # Lei tabelada a partir da curva MD (05_python_bridge/make_tabulated_law.py -> czm_tab_0K.json)
+        f = open(tab_json, "r"); tab = json.load(f); f.close()
+        Kn_tab, t_init = tab["Kn_GPa_per_nm"], tab["t_init_GPa"]
+        out.append("*ELASTIC, TYPE=TRACTION")
+        out.append("%.4f, %.4f, %.4f" % (Kn_tab, Kn_tab, Kn_tab))
+        out.append("*DAMAGE INITIATION, CRITERION=MAXS")
+        out.append("%.6f, %.6f, %.6f" % (t_init, t_init, t_init))
+        out.append("*DAMAGE EVOLUTION, TYPE=DISPLACEMENT, SOFTENING=TABULAR")
+        for D_val, dd in tab["table_D_vs_delta_minus_init_nm"]:
+            out.append("%.8f, %.8f" % (D_val, dd))
     else:
         raise ValueError("law invalido")
 

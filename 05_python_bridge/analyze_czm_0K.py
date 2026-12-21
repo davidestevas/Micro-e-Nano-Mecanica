@@ -5,7 +5,7 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.optimize import curve_fit
 
-trapz = getattr(np, "trapezoid", np.trapz)
+trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 ROOT = Path(__file__).resolve().parents[1]
 PULL_DIR = ROOT / "03_lammps_czm_pull"

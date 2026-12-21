@@ -41,3 +41,14 @@ for name, expected_t0, expected_Gc in [
     print("  Pico T_n  = %.4f GPa (alvo %.4f GPa, erro = %+.3f%%) em delta = %.4f nm" % (t_pk, expected_t0, 100.0 * (t_pk / expected_t0 - 1.0), u_pk))
     print("  Int T du  = %.5f J/m^2 (alvo %.5f J/m^2, erro = %+.3f%%)" % (G_int, expected_Gc, 100.0 * (G_int / expected_Gc - 1.0)))
     print("  Energias  : ALLWK=%.5f | ALLDMD=%.5f | ALLSE=%.5f | ALLVD=%.5f\n" % (allwk, alldmd, allse, allvd))
+
+# --- C3D8 rodado para [310]: deformacao uniaxial eps33 = 1e-3 (topo e base sem deslocamento lateral)
+# Resposta esperada: sigma33 / eps33 = C'_3333 = 188.84 GPa (Tabela 3.1; com sigma_xz livre seria M = 177.73 GPa)
+C3333_ref = 188.84
+odb = openOdb("verif_c3d8_ortho.odb", readOnly=True)
+fr = odb.steps["UNIAX_STRAIN"].frames[-1]
+s33 = [v.data[2] for v in fr.fieldOutputs["S"].values]
+odb.close()
+C_fe = (sum(s33) / len(s33)) / 1.0e-3
+print("=== VERIFICACAO: verif_c3d8_ortho ===")
+print("  sigma33/eps33 = %.3f GPa (alvo C'_3333 = %.2f GPa, erro = %+.3f%%)" % (C_fe, C3333_ref, 100.0 * (C_fe / C3333_ref - 1.0)))

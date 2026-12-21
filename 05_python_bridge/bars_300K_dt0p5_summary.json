@@ -1,0 +1,57 @@
+{
+  "drop_threshold_frac_of_peak": 0.1,
+  "seeds": {
+    "L5nm": {
+      "runs": [
+        {
+          "tag": "L5nm_v10ms_dt0p5",
+          "Lmob0_nm": 5.086474956603641,
+          "t_peak_GPa": 15.426660000000002,
+          "u_peak_nm": 0.823752,
+          "max_drop_GPa_per_line": 2.0009466666666675,
+          "u_at_max_drop_nm": 0.860253,
+          "abrupt_snapback": true
+        },
+        {
+          "tag": "L5nm_v10ms_dt0p5_s2",
+          "Lmob0_nm": 5.0864751417236205,
+          "t_peak_GPa": 15.431040000000001,
+          "u_peak_nm": 0.8227530000000001,
+          "max_drop_GPa_per_line": 1.723892666666667,
+          "u_at_max_drop_nm": 0.916752,
+          "abrupt_snapback": true
+        },
+        {
+          "tag": "L5nm_v10ms_dt0p5_s3",
+          "Lmob0_nm": 5.086201527417081,
+          "t_peak_GPa": 15.765006666666665,
+          "u_peak_nm": 0.8762530000000001,
+          "max_drop_GPa_per_line": 2.4437000000000006,
+          "u_at_max_drop_nm": 0.896253,
+          "abrupt_snapback": true
+        }
+      ],
+      "t_peak_GPa": {
+        "mean": 15.540902222222222,
+        "sd": 0.19409249757477492,
+        "n": 3
+      },
+      "u_peak_nm": {
+        "mean": 0.8409193333333334,
+        "sd": 0.030603929491706348,
+        "n": 3
+      }
+    }
+  },
+  "snapback_scan": [
+    {
+      "tag": "L5nm_v10ms_dt0p5",
+      "Lmob0_nm": 5.086474956603641,
+      "t_peak_GPa": 15.426660000000002,
+      "u_peak_nm": 0.823752,
+      "max_drop_GPa_per_line": 2.0009466666666675,
+      "u_at_max_drop_nm": 0.860253,
+      "abrupt_snapback": true
+    }
+  ]
+}

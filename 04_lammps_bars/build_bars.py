@@ -43,5 +43,8 @@ def build_bar(L_nm):
     print(f"Escrito {fname}: {len(atoms):4d} atomos | H_grain={H:6.2f} A | zmob={L_A/2.0:5.1f} A")
 
 if __name__ == "__main__":
-    for L_nm in [2, 5, 10, 20, 40]:
+    import sys
+    # Sem argumentos: barras originais. Com argumentos (ex.: python3 build_bars.py 3 4): so essas.
+    lengths = [int(a) for a in sys.argv[1:]] or [2, 5, 10, 20, 40]
+    for L_nm in lengths:
         build_bar(L_nm)

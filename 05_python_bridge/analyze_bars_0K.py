@@ -4,7 +4,7 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 
-trapz = getattr(np, "trapezoid", np.trapz)
+trapz = np.trapezoid if hasattr(np, "trapezoid") else np.trapz
 
 ROOT = Path(__file__).resolve().parents[1]
 BAR_DIR = ROOT / "04_lammps_bars"

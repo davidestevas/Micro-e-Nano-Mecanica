@@ -3,7 +3,7 @@ $ErrorActionPreference = "Continue"
 
 function Run-Abq($job) {
     for ($try = 1; $try -le 3; $try++) {
-        Write-Host "`n>>> [$job] tentativa$try..." -ForegroundColor Cyan
+        Write-Host "`n>>> [$job] tentativa $try..." -ForegroundColor Cyan
         abaqus job=$job interactive ask_delete=OFF | Out-Host
         if (Test-Path "$job.sta") {
             if ((Get-Content "$job.sta" -Tail 5 | Out-String) -match "COMPLETED SUCCESSFULLY") { return }
@@ -35,7 +35,7 @@ $allJobs = @(
     "gci_pbc_M1", "gci_pbc_M3",
     "gci_free_M1", "gci_free_M2", "gci_free_M3"
 )
-foreach ($j in $allJobs) { Run-Abq$j }
+foreach ($j in $allJobs) { Run-Abq $j }
 
 # 3. Extracao das curvas CSV e tabela resumo
 abaqus python extract_bar_odb.py @allJobs
