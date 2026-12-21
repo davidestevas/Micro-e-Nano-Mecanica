@@ -6,9 +6,9 @@
         {
           "tag": "L5nm_v10ms_dt0p5",
           "Lmob0_nm": 5.086474956603641,
-          "t_peak_GPa": 15.426660000000002,
+          "t_peak_GPa": 15.42666,
           "u_peak_nm": 0.823752,
-          "max_drop_GPa_per_line": 2.0009466666666675,
+          "max_drop_GPa_per_line": 2.000946666666667,
           "u_at_max_drop_nm": 0.860253,
           "abrupt_snapback": true
         },
@@ -26,14 +26,14 @@
           "Lmob0_nm": 5.086201527417081,
           "t_peak_GPa": 15.765006666666665,
           "u_peak_nm": 0.8762530000000001,
-          "max_drop_GPa_per_line": 2.4437000000000006,
+          "max_drop_GPa_per_line": 2.4437,
           "u_at_max_drop_nm": 0.896253,
           "abrupt_snapback": true
         }
       ],
       "t_peak_GPa": {
         "mean": 15.540902222222222,
-        "sd": 0.19409249757477492,
+        "sd": 0.19409249757477545,
         "n": 3
       },
       "u_peak_nm": {
@@ -41,17 +41,89 @@
         "sd": 0.030603929491706348,
         "n": 3
       }
+    },
+    "L10nm": {
+      "runs": [
+        {
+          "tag": "L10nm_v10ms_dt0p5",
+          "Lmob0_nm": 10.0855072395387,
+          "t_peak_GPa": 14.996906666666664,
+          "u_peak_nm": 1.34925,
+          "max_drop_GPa_per_line": 2.3700133333333344,
+          "u_at_max_drop_nm": 1.39925,
+          "abrupt_snapback": true
+        },
+        {
+          "tag": "L10nm_v10ms_dt0p5_s2",
+          "Lmob0_nm": 10.0851289085124,
+          "t_peak_GPa": 15.471580000000001,
+          "u_peak_nm": 1.51075,
+          "max_drop_GPa_per_line": 1.8107600000000001,
+          "u_at_max_drop_nm": 1.5722500000000001,
+          "abrupt_snapback": true
+        },
+        {
+          "tag": "L10nm_v10ms_dt0p5_s3",
+          "Lmob0_nm": 10.085119815619102,
+          "t_peak_GPa": 16.152486666666668,
+          "u_peak_nm": 1.61325,
+          "max_drop_GPa_per_line": 1.687674666666667,
+          "u_at_max_drop_nm": 1.6207500000000001,
+          "abrupt_snapback": true
+        }
+      ],
+      "t_peak_GPa": {
+        "mean": 15.540324444444444,
+        "sd": 0.5808490622196818,
+        "n": 3
+      },
+      "u_peak_nm": {
+        "mean": 1.4910833333333333,
+        "sd": 0.13309426484012502,
+        "n": 3
+      }
     }
   },
   "snapback_scan": [
     {
+      "tag": "L2nm_v10ms_dt0p5",
+      "Lmob0_nm": 2.04121564513238,
+      "t_peak_GPa": 15.667406666666665,
+      "u_peak_nm": 0.43525200000000003,
+      "max_drop_GPa_per_line": 0.9506273333333346,
+      "u_at_max_drop_nm": 0.451253,
+      "abrupt_snapback": false
+    },
+    {
+      "tag": "L3nm_v10ms_dt0p5",
+      "Lmob0_nm": 3.07559342230242,
+      "t_peak_GPa": 15.4336,
+      "u_peak_nm": 0.538753,
+      "max_drop_GPa_per_line": 1.674020000000001,
+      "u_at_max_drop_nm": 0.585753,
+      "abrupt_snapback": true
+    },
+    {
+      "tag": "L4nm_v10ms_dt0p5",
+      "Lmob0_nm": 4.052162580427111,
+      "t_peak_GPa": 15.517906666666667,
+      "u_peak_nm": 0.668753,
+      "max_drop_GPa_per_line": 2.124026666666666,
+      "u_at_max_drop_nm": 0.7492530000000001,
+      "abrupt_snapback": true
+    },
+    {
       "tag": "L5nm_v10ms_dt0p5",
       "Lmob0_nm": 5.086474956603641,
-      "t_peak_GPa": 15.426660000000002,
+      "t_peak_GPa": 15.42666,
       "u_peak_nm": 0.823752,
-      "max_drop_GPa_per_line": 2.0009466666666675,
+      "max_drop_GPa_per_line": 2.000946666666667,
       "u_at_max_drop_nm": 0.860253,
       "abrupt_snapback": true
     }
+  ],
+  "L_snap_bracket_nm": [
+    2.04121564513238,
+    3.07559342230242
   ]
 }

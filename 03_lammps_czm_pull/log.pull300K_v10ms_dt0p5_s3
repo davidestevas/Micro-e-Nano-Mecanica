@@ -1,0 +1,139 @@
+LAMMPS (23 Jun 2022 - Update 1)
+# Igual a in.cu_pull_300K_seed mas com dt = 0.5 fs (verificacao de convergencia em dt da lei coesiva a 300 K).
+# Usar ave_n e nsteps a dobrar face a dt = 1 fs para manter 0.05 ps por linha e o mesmo deslocamento final.
+# stag: v2 (semente 1), s2, s3 -> restart.gb310_300K_eq_${stag}
+units           metal
+dimension       3
+boundary        p p s
+atom_style      atomic
+
+read_restart    restart.gb310_300K_eq_${stag}
+read_restart    restart.gb310_300K_eq_s3
+Reading restart file ...
+  restart file = 23 Jun 2022, LAMMPS = 23 Jun 2022
+  restoring atom style atomic from restart
+  orthogonal box = (-0.026789235 -0.033886 -40.22888) to (11.458186 14.493586 39.965474)
+  1 by 1 by 1 MPI processor grid
+  pair style eam/alloy stores no restart info
+  1120 atoms
+  read_restart CPU = 0.003 seconds
+
+pair_style      eam/alloy
+pair_coeff      * * ../00_potentials/Cu_mishin1.eam.alloy Cu Cu
+Reading eam/alloy potential file ../00_potentials/Cu_mishin1.eam.alloy with DATE: 2007-10-12
+
+neighbor        2.0 bin
+neigh_modify    every 1 delay 0 check yes
+
+reset_timestep  0
+timestep        0.0005
+
+variable        A_area equal $(lx*ly)
+variable        A_area equal 166.8476533302251994
+variable        z_bmax equal $(bound(bot_fix,zmax))
+variable        z_bmax equal -5.1681487765923961319
+variable        z_tmin equal $(bound(top_fix,zmin))
+variable        z_tmin equal 4.9021337656420191919
+variable        Lmob0  equal $(v_z_tmin-v_z_bmax)
+variable        Lmob0  equal 10.070282542234419765
+variable        Nmob   equal $(count(mobile))
+variable        Nmob   equal 128
+
+velocity        bot_fix set 0.0 0.0 0.0
+velocity        top_fix set 0.0 0.0 ${vel}
+velocity        top_fix set 0.0 0.0 0.10
+
+compute         T_xy   mobile temp/partial 1 1 0
+compute         T_all  mobile temp
+compute         ftop   top_fix reduce sum fx fy fz
+compute         fbot   bot_fix reduce sum fx fy fz
+
+fix             1 mobile nvt temp 300.0 300.0 0.1
+fix_modify      1 temp T_xy
+WARNING: Temperature for fix modify is not for group all (src/fix_nh.cpp:1423)
+fix             2 top_fix move linear 0.0 0.0 ${vel} units box
+fix             2 top_fix move linear 0.0 0.0 0.10 units box
+
+variable        u_grip equal step*dt*${vel}
+variable        u_grip equal step*dt*0.10
+variable        tn_top equal -c_ftop[3]/v_A_area*160.2176634
+variable        tn_bot equal  c_fbot[3]/v_A_area*160.2176634
+variable        tn_avg equal  0.5*(v_tn_top+v_tn_bot)
+variable        ts_x   equal -c_ftop[1]/v_A_area*160.2176634
+variable        ts_y   equal -c_ftop[2]/v_A_area*160.2176634
+
+print           "# Cu Sigma5(310) 300 K pull | vtag=${vtag} | vel=${vel} A/ps | Lmob0=${Lmob0} A | Area=${A_area} A^2 | Nmob=${Nmob}" file pull300K_${vtag}_meta.txt screen no
+print           "# Cu Sigma5(310) 300 K pull | vtag=${vtag} | vel=${vel} A/ps | Lmob0=${Lmob0} A | Area=${A_area} A^2 | Nmob=${Nmob}" file pull300K_v10ms_dt0p5_s3_meta.txt screen no
+
+fix             out all ave/time 1 ${ave_n} ${ave_n} v_u_grip v_tn_avg v_tn_top v_tn_bot v_ts_x v_ts_y c_T_xy c_T_all file pull300K_${vtag}.dat
+fix             out all ave/time 1 100 ${ave_n} v_u_grip v_tn_avg v_tn_top v_tn_bot v_ts_x v_ts_y c_T_xy c_T_all file pull300K_${vtag}.dat
+fix             out all ave/time 1 100 100 v_u_grip v_tn_avg v_tn_top v_tn_bot v_ts_x v_ts_y c_T_xy c_T_all file pull300K_${vtag}.dat
+fix             out all ave/time 1 100 100 v_u_grip v_tn_avg v_tn_top v_tn_bot v_ts_x v_ts_y c_T_xy c_T_all file pull300K_v10ms_dt0p5_s3.dat
+
+variable        dfreq equal floor(${nsteps}/40)
+variable        dfreq equal floor(200000/40)
+dump            1 all custom ${dfreq} dump.pull300K_${vtag}.lammpstrj id type x y z
+dump            1 all custom 5000 dump.pull300K_${vtag}.lammpstrj id type x y z
+dump            1 all custom 5000 dump.pull300K_v10ms_dt0p5_s3.lammpstrj id type x y z
+dump_modify     1 sort id
+
+thermo          20000
+thermo_style    custom step v_u_grip v_tn_avg v_tn_top v_tn_bot c_T_xy c_T_all pe
+
+run             ${nsteps}
+run             200000
+Neighbor list info ...
+  update every 1 steps, delay 0 steps, check yes
+  max neighbors/atom: 2000, page size: 100000
+  master list distance cutoff = 7.50679
+  ghost atom cutoff = 7.50679
+  binsize = 3.753395, bins = 4 4 22
+  1 neighbor lists, perpetual/occasional/extra = 1 0 0
+  (1) pair eam/alloy, perpetual
+      attributes: half, newton on
+      pair build: half/bin/atomonly/newton
+      stencil: half/bin/3d
+      bin: standard
+Per MPI rank memory allocation (min/avg/max) = 5.279 | 5.279 | 5.279 Mbytes
+   Step        v_u_grip       v_tn_avg       v_tn_top       v_tn_bot        c_T_xy        c_T_all         PotEng    
+         0   0             -1.071733      -0.74282131    -1.4006446      315.94612      320.07412     -3917.5311    
+     20000   1              12.364731      12.230538      12.498924      339.58214      318.90508     -3908.4794    
+     40000   2              14.500579      14.350485      14.650673      301.00878      292.29827     -3892.3479    
+     60000   3              2.3976201      1.9229776      2.8722626      320.05716      319.59266     -3895.8426    
+     80000   4              0.32661187     0.73892489    -0.085701147    284.19751      298.0871      -3894.1889    
+    100000   5             -0.56493711     1.4421138     -2.571988       273.97142      286.7278      -3893.1811    
+    120000   6             -2.2687282     -2.1006542     -2.4368022      296.10804      305.78068     -3893.0647    
+    140000   7             -0.80270217     0.016496035   -1.6219004      308.66236      322.54675     -3892.7617    
+    160000   8              1.7174556      1.9831499      1.4517614      279.04166      309.36219     -3893.2575    
+    180000   9             -0.96853054    -0.20400567    -1.7330554      322.78351      327.48685     -3893.3062    
+    200000   10             1.9925668     -0.027392302    4.0125259      303.45679      298.2325      -3892.757     
+Loop time of 413.105 on 1 procs for 200000 steps with 1120 atoms
+
+Performance: 20.915 ns/day, 1.148 hours/ns, 484.138 timesteps/s
+98.6% CPU use with 1 MPI tasks x no OpenMP threads
+
+MPI task timing breakdown:
+Section |  min time  |  avg time  |  max time  |%varavg| %total
+---------------------------------------------------------------
+Pair    | 398.5      | 398.5      | 398.5      |   0.0 | 96.46
+Neigh   | 0.14006    | 0.14006    | 0.14006    |   0.0 |  0.03
+Comm    | 3.8655     | 3.8655     | 3.8655     |   0.0 |  0.94
+Output  | 0.044439   | 0.044439   | 0.044439   |   0.0 |  0.01
+Modify  | 9.3962     | 9.3962     | 9.3962     |   0.0 |  2.27
+Other   |            | 1.159      |            |       |  0.28
+
+Nlocal:           1120 ave        1120 max        1120 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Nghost:           4461 ave        4461 max        4461 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+Neighs:          72929 ave       72929 max       72929 min
+Histogram: 1 0 0 0 0 0 0 0 0 0
+
+Total # of neighbors = 72929
+Ave neighs/atom = 65.115179
+Neighbor list builds = 59
+Dangerous builds = 0
+
+print           "DONE_300K [${vtag}]: Lmob0 = $(v_Lmob0:%.4f) A | u_end = $(v_u_grip:%.3f) A | tn_end = $(v_tn_avg:%.4f) GPa"
+DONE_300K [v10ms_dt0p5_s3]: Lmob0 = 10.0703 A | u_end = 10.000 A | tn_end = 1.9926 GPa
+Total wall time: 0:06:53

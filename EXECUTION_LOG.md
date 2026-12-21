@@ -36,6 +36,9 @@
 | `03_lammps_czm_pull` | `log.pull0K_Hmob15` | `lmp_serial -var zmob 7.5 -var tag Hmob15 -in in.cu_pull_0K -log log.pull0K_Hmob15` | `0:04:12` |
 | `03_lammps_czm_pull` | `log.pull0K_Hmob25` | `lmp_serial -var zmob 12.5 -var tag Hmob25 -in in.cu_pull_0K -log log.pull0K_Hmob25` | `0:06:35` |
 | `03_lammps_czm_pull` | `log.pull300K_v10ms` | `lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var vtag v10ms -in in.cu_pull_300K -log log.pull300K_v10ms` | `0:05:54` |
+| `03_lammps_czm_pull` | `log.pull300K_v10ms_dt0p5` | `lmp_serial -var vel 0.10 -var nsteps 200000 -var ave_n 100 -var stag v2 -var vtag v10ms_dt0p5 -in in.cu_pull_300K_dt0p5 -log log.pull300K_v10ms_dt0p5` | `0:07:21` |
+| `03_lammps_czm_pull` | `log.pull300K_v10ms_dt0p5_s2` | `lmp_serial -var vel 0.10 -var nsteps 200000 -var ave_n 100 -var stag s2 -var vtag v10ms_dt0p5_s2 -in in.cu_pull_300K_dt0p5 -log log.pull300K_v10ms_dt0p5_s2` | `0:06:42` |
+| `03_lammps_czm_pull` | `log.pull300K_v10ms_dt0p5_s3` | `lmp_serial -var vel 0.10 -var nsteps 200000 -var ave_n 100 -var stag s3 -var vtag v10ms_dt0p5_s3 -in in.cu_pull_300K_dt0p5 -log log.pull300K_v10ms_dt0p5_s3` | `0:06:53` |
 | `03_lammps_czm_pull` | `log.pull300K_v10ms_s2` | `lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var stag s2 -var vtag v10ms_s2 -in in.cu_pull_300K_seed -log log.pull300K_v10ms_s2` | `0:03:41` |
 | `03_lammps_czm_pull` | `log.pull300K_v10ms_s3` | `lmp_serial -var vel 0.10 -var nsteps 100000 -var ave_n 50 -var stag s3 -var vtag v10ms_s3 -in in.cu_pull_300K_seed -log log.pull300K_v10ms_s3` | `0:03:34` |
 | `03_lammps_czm_pull` | `log.pull300K_v1ms` | `lmp_serial -var vel 0.01 -var nsteps 1000000 -var ave_n 500 -var vtag v1ms -in in.cu_pull_300K -log log.pull300K_v1ms` | `2:30:54` |
@@ -47,12 +50,20 @@
 | `04_lammps_bars` | `log.bar0K_L40nm_cont` | `lmp_serial -var Lnm 40 -var u0 42.0 -var dE0 34.9780 -var du 0.10 -var nsteps 150 -var dskip 25 -in in.bar_0K_cont -log log.bar0K_L40nm_cont` | `11:37:02` |
 | `04_lammps_bars` | `log.bar0K_L5nm` | `lmp_serial -var Lnm 5 -var du 0.02 -var nsteps 550 -var dskip 50 -in in.bar_0K_pull -log log.bar0K_L5nm` | `0:12:52` |
 | `04_lammps_bars` | `log.bar0K_L5nm_2x2` | `lmp_serial -var Lnm 5 -var du 0.02 -var nsteps 550 -var dskip 50 -in in.bar_0K_pull_2x2 -log log.bar0K_L5nm_2x2` | `0:26:25` |
+| `04_lammps_bars` | `log.bar0K_relax_L3nm` | `lmp_serial -var Lnm 3 -in in.bar_0K_relax -log log.bar0K_relax_L3nm` | `0:00:01` |
+| `04_lammps_bars` | `log.bar0K_relax_L4nm` | `lmp_serial -var Lnm 4 -in in.bar_0K_relax -log log.bar0K_relax_L4nm` | `0:00:01` |
 | `04_lammps_bars` | `log.bar300K_L10nm_v10ms` | `lmp_serial -var Lnm 10 -var vel 0.10 -var nsteps 180000 -var ave_n 50 -var seed 492845 -var tag L10nm_v10ms -in in.bar_300K_pull -log log.bar300K_L10nm_v10ms` | `0:12:04` |
+| `04_lammps_bars` | `log.bar300K_L10nm_v10ms_dt0p5` | `lmp_serial -var Lnm 10 -var vel 0.10 -var nsteps 360000 -var ave_n 100 -var seed 492845 -var tag L10nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L10nm_v10ms_dt0p5` | `0:23:32` |
+| `04_lammps_bars` | `log.bar300K_L10nm_v10ms_dt0p5_s2` | `lmp_serial -var Lnm 10 -var vel 0.10 -var nsteps 360000 -var ave_n 100 -var seed 918273 -var tag L10nm_v10ms_dt0p5_s2 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L10nm_v10ms_dt0p5_s2` | `0:23:17` |
+| `04_lammps_bars` | `log.bar300K_L10nm_v10ms_dt0p5_s3` | `lmp_serial -var Lnm 10 -var vel 0.10 -var nsteps 360000 -var ave_n 100 -var seed 135791 -var tag L10nm_v10ms_dt0p5_s3 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L10nm_v10ms_dt0p5_s3` | `0:23:47` |
 | `04_lammps_bars` | `log.bar300K_L20nm_cont` | `lmp_serial -var Lnm 20 -var nsteps 105000 -var ave_n 100 -in in.bar_300K_cont -log log.bar300K_L20nm_cont` | `0:14:09` |
 | `04_lammps_bars` | `log.bar300K_L20nm_v10ms` | `lmp_serial -var Lnm 20 -var vel 0.10 -var nsteps 280000 -var ave_n 100 -var seed 492845 -var tag L20nm_v10ms -in in.bar_300K_pull -log log.bar300K_L20nm_v10ms` | `0:35:19` |
 | `04_lammps_bars` | `log.bar300K_L2nm_v10ms` | `lmp_serial -var Lnm 2 -var vel 0.10 -var nsteps 80000 -var ave_n 50 -var seed 492845 -var tag L2nm_v10ms -in in.bar_300K_pull -log log.bar300K_L2nm_v10ms` | `0:02:34` |
+| `04_lammps_bars` | `log.bar300K_L2nm_v10ms_dt0p5` | `lmp_serial -var Lnm 2 -var vel 0.10 -var nsteps 160000 -var ave_n 100 -var seed 492845 -var tag L2nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L2nm_v10ms_dt0p5` | `0:04:17` |
+| `04_lammps_bars` | `log.bar300K_L3nm_v10ms_dt0p5` | `lmp_serial -var Lnm 3 -var vel 0.10 -var nsteps 180000 -var ave_n 100 -var seed 492845 -var tag L3nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L3nm_v10ms_dt0p5` | `0:06:00` |
 | `04_lammps_bars` | `log.bar300K_L40nm_cont` | `lmp_serial -var Lnm 40 -var nsteps 150000 -var ave_n 150 -in in.bar_300K_cont -log log.bar300K_L40nm_cont` | `0:32:42` |
 | `04_lammps_bars` | `log.bar300K_L40nm_v10ms` | `lmp_serial -var Lnm 40 -var vel 0.10 -var nsteps 480000 -var ave_n 150 -var seed 492845 -var tag L40nm_v10ms -in in.bar_300K_pull -log log.bar300K_L40nm_v10ms` | `2:27:13` |
+| `04_lammps_bars` | `log.bar300K_L4nm_v10ms_dt0p5` | `lmp_serial -var Lnm 4 -var vel 0.10 -var nsteps 200000 -var ave_n 100 -var seed 492845 -var tag L4nm_v10ms_dt0p5 -in in.bar_300K_pull_dt0p5 -log log.bar300K_L4nm_v10ms_dt0p5` | `0:08:39` |
 | `04_lammps_bars` | `log.bar300K_L5nm_v10ms` | `lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms -in in.bar_300K_pull -log log.bar300K_L5nm_v10ms` | `0:05:23` |
 | `04_lammps_bars` | `log.bar300K_L5nm_v10ms_2x2` | `lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_2x2 -in in.bar_300K_pull_2x2 -log log.bar300K_L5nm_v10ms_2x2` | `0:23:26` |
 | `04_lammps_bars` | `log.bar300K_L5nm_v10ms_4x4` | `lmp_serial -var Lnm 5 -var vel 0.10 -var nsteps 120000 -var ave_n 50 -var seed 492845 -var tag L5nm_v10ms_4x4 -in in.bar_300K_pull_4x4 -log log.bar300K_L5nm_v10ms_4x4` | `1:19:49` |
@@ -161,9 +172,9 @@
 | `06_abaqus_bars/extract_extra_abaqus.py` | Maquina B | `abaqus python extract_extra_abaqus.py` | n/d | Exporta contorno SDEG da malha M3 livre -> sdeg_free_M3.json |
 | `06_abaqus_bars/extract_timings.py` | Maquina B | `abaqus python extract_timings.py` | n/d | Extrai JOB TIME SUMMARY (.msg, notacao cientifica) -> abaqus_timings_new.csv |
 | `05_python_bridge/make_execution_log.py` | Maquina A | `python3 05_python_bridge/make_execution_log.py` | n/d | Regenera este ficheiro EXECUTION_LOG.md a partir dos logs reais |
-| `05_python_bridge/analyze_czm_300K_seeds.py` | Maquina A | `python3 05_python_bridge/analyze_czm_300K_seeds.py` | n/d | Lei 300 K por semente, dt = 1.0 vs 0.5 fs, calibracao media para o FE -> czm_300K_seeds_summary.json |
-| `05_python_bridge/analyze_bars_300K_dt0p5.py` | Maquina A | `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | n/d | Barras 300 K a dt = 0.5 fs: 3 sementes em L = 10 nm e intervalo de snap-back L = 2-5 nm -> bars_300K_dt0p5_summary.json |
-| `05_python_bridge/make_tabulated_law.py` | Maquina A | `python3 05_python_bridge/make_tabulated_law.py` | n/d | Lei coesiva tabelada a partir da curva MD a 0 K -> 06_abaqus_bars/czm_tab_0K.json |
+| `05_python_bridge/analyze_czm_300K_seeds.py` | Maquina A | `python3 05_python_bridge/analyze_czm_300K_seeds.py` | 9.3 | Lei 300 K por semente, dt = 1.0 vs 0.5 fs, calibracao media para o FE -> czm_300K_seeds_summary.json |
+| `05_python_bridge/analyze_bars_300K_dt0p5.py` | Maquina A | `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | 0.6 | Barras 300 K a dt = 0.5 fs: 3 sementes em L = 10 nm e intervalo de snap-back L = 2-5 nm -> bars_300K_dt0p5_summary.json |
+| `05_python_bridge/make_tabulated_law.py` | Maquina A | `python3 05_python_bridge/make_tabulated_law.py` | 0.3 | Lei coesiva tabelada a partir da curva MD a 0 K -> 06_abaqus_bars/czm_tab_0K.json |
 | `05_python_bridge/run_python_timed.py` | Maquina A | `python3 05_python_bridge/run_python_timed.py` | n/d | Corre scripts e regista tempo e maquina -> python_timings.csv |
 | `06_abaqus_bars/make_300K_mean_and_tab.py` | Maquina B | `abaqus python make_300K_mean_and_tab.py` | n/d | Gera .inp 300 K (media de 3 sementes) e 0 K (lei tabelada) -> jobs_300K_mean_and_tab.txt |
 
