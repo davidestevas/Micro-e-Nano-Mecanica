@@ -1,4 +1,4 @@
-"""Figura da lei coesiva tabelada (0 K): fig07_tabulated_law.pdf.
+"""Figura da lei coesiva tabelada (0 K): fig08_tabulated_law.pdf.
 
 (a) lei MS (Hmob11) contra as leis Xu-Needleman e bilinear calibradas;
 (b) caminhos Riks da barra com a lei tabelada em torno de L_snap = M0/Ks,max = 1.12 nm;
@@ -56,5 +56,5 @@ for L in [2, 5, 10, 20]:
 a3.set(xlim=(0, 2.6), ylim=(-0.5, 17.5), xlabel="Total displacement $u$ (nm)", ylabel=r"Normal traction $T_n$ (GPa)",
        title="(c) 0 K bars: MS vs. Abaqus (tabulated, XN)")
 a3.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=7.5, frameon=False)
-fig.tight_layout(); fig.savefig(FIG/"fig07_tabulated_law.pdf", bbox_inches="tight"); plt.close(fig)
-print("OK: fig07_tabulated_law.pdf")
+fig.tight_layout(); fig.savefig(FIG/"fig08_tabulated_law.pdf", bbox_inches="tight"); plt.close(fig)
+print("OK: fig08_tabulated_law.pdf")

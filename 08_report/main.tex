@@ -22,8 +22,6 @@
 \usepackage{etoolbox}
 \usepackage{caption}
 \usepackage{xcolor}
-% Valores a preencher depois das novas corridas (procurar "\VAL{" antes de entregar)
-\newcommand{\VAL}[1]{\textcolor{red}{\textbf{[#1]}}}
 \captionsetup{font=small, labelfont=bf}
 
 \pagestyle{fancy}
@@ -51,6 +49,9 @@
 \makeatletter
 \patchcmd{\@makechapterhead}{50\p@}{16pt}{}{}
 \patchcmd{\@makeschapterhead}{50\p@}{16pt}{}{}
+% limite de 20 paginas: os capitulos 2 a 5 e as referencias continuam na mesma pagina
+\newcommand{\chapternobreak}{\def\clearpage{\par\addvspace{14pt}}\let\cleardoublepage\clearpage}
+\patchcmd{\@makechapterhead}{40\p@}{12pt}{}{}
 \makeatother
 
 \begin{document}
@@ -89,11 +90,11 @@
 \chapterfont{\fontsize{14}{15}\selectfont\raggedright}
 \setstretch{1.08}
 
-\include{Chapter_1}
-\include{Chapter_2}
-\include{Chapter_3}
-\include{Chapter_4}
-\include{Conclusion}
-\include{References}
+\input{Chapter_1}
+{\chapternobreak\input{Chapter_2}}
+{\chapternobreak\input{Chapter_3}}
+{\chapternobreak\input{Chapter_4}}
+{\chapternobreak\input{Conclusion}}
+{\chapternobreak\small\input{References}}
 
 \end{document}

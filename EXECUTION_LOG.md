@@ -210,7 +210,7 @@
 | `05_python_bridge/make_execution_log.py` | Maquina A | `python3 05_python_bridge/make_execution_log.py` | n/d | Regenera este ficheiro EXECUTION_LOG.md a partir dos logs reais |
 | `05_python_bridge/analyze_czm_300K_seeds.py` | Maquina A | `python3 05_python_bridge/analyze_czm_300K_seeds.py` | 9.3 | Lei 300 K por semente, dt = 1.0 vs 0.5 fs, calibracao media para o FE -> czm_300K_seeds_summary.json |
 | `05_python_bridge/analyze_bars_300K_dt0p5.py` | Maquina A | `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | 0.6 | Barras 300 K a dt = 0.5 fs: 3 sementes em L = 10 nm e intervalo de snap-back L = 2-5 nm -> bars_300K_dt0p5_summary.json |
-| `05_python_bridge/make_fig_tab_law.py` | Maquina A | `python3 05_python_bridge/make_fig_tab_law.py` | n/d | Gera fig07_tabulated_law.pdf (lei tabelada: leis, Riks em torno de L_snap, barras a 0 K) |
+| `05_python_bridge/make_fig_tab_law.py` | Maquina A | `python3 05_python_bridge/make_fig_tab_law.py` | n/d | Gera fig08_tabulated_law.pdf (lei tabelada: leis, Riks em torno de L_snap, barras a 0 K) |
 | `05_python_bridge/make_tabulated_law.py` | Maquina A | `python3 05_python_bridge/make_tabulated_law.py` | 0.3 | Lei coesiva tabelada a partir da curva MD a 0 K -> 06_abaqus_bars/czm_tab_0K.json |
 | `05_python_bridge/run_python_timed.py` | Maquina A | `python3 05_python_bridge/run_python_timed.py` | n/d | Corre scripts e regista tempo e maquina -> python_timings.csv |
 | `06_abaqus_bars/make_300K_mean_and_tab.py` | Maquina B | `abaqus python make_300K_mean_and_tab.py` | n/d | Gera .inp 300 K (media de 3 sementes) e 0 K (lei tabelada) -> jobs_300K_mean_and_tab.txt |
@@ -228,5 +228,5 @@
 | Tabela 4.1 e figura do GCI | `python3 05_python_bridge/compute_gci.py`; `python3 05_python_bridge/make_figs_final_c.py` | gci_*_r2_M*_curve.csv |
 | Tabela 4.2 (sementes, dt, seccao) | `python3 05_python_bridge/analyze_md_verifications.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | bar300K_L5nm_*.dat, bar300K_L10nm_v10ms_dt0p5*.dat |
 | Deriva NVE (Sec. 2.2.2) | `python3 05_python_bridge/check_nve_drift.py` | nve_300K_dt1p0.dat, nve_300K_dt0p5.dat |
-| fig07_tabulated_law.pdf e linha da lei tabelada na Tabela 3.3 | `python3 05_python_bridge/make_tabulated_law.py`; `abaqus python make_300K_mean_and_tab.py`; `abaqus python make_retry_failed.py`; `abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_novos_todos.txt`; `python3 05_python_bridge/make_fig_tab_law.py` | pull0K_Hmob11.dat, czm_tab_0K.json, bar0K_L*nm_tab*_curve.csv |
+| fig08_tabulated_law.pdf e linha da lei tabelada na Tabela 3.3 | `python3 05_python_bridge/make_tabulated_law.py`; `abaqus python make_300K_mean_and_tab.py`; `abaqus python make_retry_failed.py`; `abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_novos_todos.txt`; `python3 05_python_bridge/make_fig_tab_law.py` | pull0K_Hmob11.dat, czm_tab_0K.json, bar0K_L*nm_tab*_curve.csv |
 | Verificacao de um elemento (Sec. 2.4) | `abaqus python check_verif_odb.py` -> verif_summary.txt | verif_coh_bilin.odb, verif_coh_xn.odb, verif_c3d8_ortho.odb |
