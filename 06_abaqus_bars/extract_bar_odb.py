@@ -4,6 +4,18 @@ import os
 from odbAccess import openOdb
 
 def job_params(jobname):
+    # F_ref lido do *CLOAD do proprio .inp (antes era fixo pelo nome do job, o que dava
+    # t0 = 15.909 GPa aos jobs bar300Kmean_*, calibrados com t0 = 15.511 GPa)
+    import re
+    if os.path.exists(jobname + ".inp"):
+        txt = open(jobname + ".inp").read()
+        m = re.search(r"\*CLOAD\s*\n\s*[^,]+,\s*3,\s*([0-9.eE+-]+)", txt)
+        if m:
+            if "300K" in jobname:
+                Area = 1.148498 * 1.452747
+            else:
+                Area = 1.143139657 * 1.445970000
+            return Area, float(m.group(1))
     if "300K1ms" in jobname:
         Lx, Ly, t0 = 1.148498, 1.452747, 15.025
     elif "300K" in jobname:
@@ -98,6 +110,11 @@ def extract_job(jobname):
                 allwk[i], allse[i], alldmd[i], allvd[i]
             ))
 
+    # Snap-back: algum incremento pos-pico com du < 0 (mesmo criterio de extract_new_history.py
+    # e extract_bracket_300K.py). O "recuo" > 1e-3 nm usado antes falha perto do limiar, onde o recuo e minusculo.
+    du_post = [us[i + 1] - us[i] for i in range(ipk, iend - 1)]
+    min_du = min(du_post) if du_post else 0.0
+
     us_c = us[:iend]
     ds_c = ds[:iend]
     tns_c = tns[:iend]
@@ -111,12 +128,12 @@ def extract_job(jobname):
     if not complete:
         snap_str = "INCOMP"
     else:
-        snap_str = "SIM" if (recuo > 1.0e-3) else "NAO"
+        snap_str = "SIM" if (min_du < -1.0e-6) else "NAO"
 
-    print("%-24s | pts=%3d | t_pk=%6.3f GPa @ u_pk=%6.4f nm | recuo=%6.4f nm | d_end=%6.4f nm | Tn_end=%5.3f | G_dmd=%.4f | Snap=%s" % (
-        jobname, iend, t_pk, u_pk, recuo, ds_c[-1], tns_c[-1], G_dmd, snap_str
+    print("%-24s | pts=%3d | t_pk=%6.3f GPa @ u_pk=%6.4f nm | recuo=%7.5f nm | min_du=%+.2e | d_end=%6.4f nm | Tn_end=%5.3f | G_dmd=%.4f | Snap=%s" % (
+        jobname, iend, t_pk, u_pk, recuo, min_du, ds_c[-1], tns_c[-1], G_dmd, snap_str
     ))
-    return (jobname, iend, t_pk, u_pk, recuo, ds_c[-1], tns_c[-1], G_dmd, G_vd, snap_str)
+    return (jobname, iend, t_pk, u_pk, recuo, ds_c[-1], tns_c[-1], G_dmd, G_vd, snap_str, min_du)
 
 if __name__ == "__main__":
     # Uso: abaqus python extract_bar_odb.py job1 job2 ...
@@ -142,6 +159,6 @@ if __name__ == "__main__":
             rows.append(r)
     if rows:
         with open(out_csv, "w") as f:
-            f.write("job,pts,t_pk_GPa,u_pk_nm,recuo_nm,d_end_nm,Tn_end_GPa,G_dmd_Jm2,G_vd_Jm2,snap_back\n")
+            f.write("job,pts,t_pk_GPa,u_pk_nm,recuo_nm,d_end_nm,Tn_end_GPa,G_dmd_Jm2,G_vd_Jm2,snap_back,min_du_nm\n")
             for r in rows:
-                f.write("%s,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s\n" % r)
+                f.write("%s,%d,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%.6f,%s,%.3e\n" % r)
