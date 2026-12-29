@@ -35,6 +35,7 @@ PIPELINE = [
     "05_python_bridge/compute_stats.py",
     "05_python_bridge/make_figs_final_a.py",
     "05_python_bridge/make_figs_final_b.py",
+    "05_python_bridge/make_fig_tab_law.py",
     "05_python_bridge/make_figs_final_c.py",
 ]
 

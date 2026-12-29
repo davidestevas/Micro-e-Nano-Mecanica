@@ -84,15 +84,15 @@ ax1.set(xlim=(0, 0.53), ylim=(0, 17.0), xlabel="Total displacement $u$ (nm)", yl
         title=r"(a) 0 K brackets: XN 1.5–1.6 nm, Bilin 2.6–2.7 nm")
 ax1.legend(loc="center right")
 
-for jn, col, ls, lbl in [("bar300K_L2p1nm_xn","C0","-",r"$L=2.1$ nm XN (stable)"),
-                         ("bar300K_L2p2nm_xn","C2","-",r"$L=2.2$ nm XN (snap-back)"),
-                         ("bar300K_L3p7nm_bilin","C1","--",r"$L=3.7$ nm Bilin (stable)"),
-                         ("bar300K_L3p8nm_bilin","C3","--",r"$L=3.8$ nm Bilin (snap-back)"),
-                         ("bar300K_L5nm_xn","k","-",r"$L=5.0$ nm XN (10 m/s)"),
-                         ("bar300K_L5nm_bilin","k","--",r"$L=5.0$ nm Bilin (10 m/s)")]:
+for jn, col, ls, lbl in [("bar300Kmean_L2p1nm_xn","C0","-",r"$L=2.1$ nm XN (stable)"),
+                         ("bar300Kmean_L2p2nm_xn","C2","-",r"$L=2.2$ nm XN (snap-back)"),
+                         ("bar300Kmean_L3p7nm_bilin","C1","--",r"$L=3.7$ nm Bilin (stable)"),
+                         ("bar300Kmean_L3p8nm_bilin","C3","--",r"$L=3.8$ nm Bilin (snap-back)"),
+                         ("bar300Kmean_L5nm_xn","k","-",r"$L=5.0$ nm XN"),
+                         ("bar300Kmean_L5nm_bilin","k","--",r"$L=5.0$ nm Bilin")]:
     u, t = load_abq(jn); ax2.plot(u, t, ls, color=col, lw=1.9, label=lbl)
 ax2.set(xlim=(0, 0.72), ylim=(0, 17.0), xlabel="Total displacement $u$ (nm)", ylabel=r"Normal traction $T_n$ (GPa)",
-        title=r"(b) 300 K brackets: XN 2.1–2.2 nm, Bilin 3.7–3.8 nm")
+        title=r"(b) 300 K (3-seed mean law): XN 2.1–2.2 nm, Bilin 3.7–3.8 nm")
 ax2.legend(loc="center right")
 fig.tight_layout(); fig.savefig(FIG/"fig03_abaqus_snapback.pdf", bbox_inches="tight"); plt.close(fig)
 
@@ -102,6 +102,8 @@ stags = ["L5nm_v10ms", "L5nm_v10ms_s2", "L5nm_v10ms_s3", "L5nm_v10ms_s4", "L5nm_
 sc = np.array([np.interp(ug, np.loadtxt(BAR/f"bar300K_{t}.dat", comments="#")[:,1]*0.1,
                          mavg(np.loadtxt(BAR/f"bar300K_{t}.dat", comments="#")[:,2], 15)) for t in stags])
 sm, ss = sc.mean(0), sc.std(0, ddof=1)
+# FE a 300 K: lei da media de 3 sementes (dt 0.5 fs); L = 20 nm e o job repetido _r2
+FE300 = {10: "bar300Kmean_L10nm_xn", 20: "bar300Kmean_L20nm_xn_r2", 40: "bar300Kmean_L40nm_xn"}
 cols = {2: "C4", 5: "C0", 10: "C2", 20: "C1", 40: "C3"}
 
 fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.8, 4.5))
@@ -119,11 +121,11 @@ ax1.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.16), fontsize=7.5
 
 ax2.fill_between(ug, sm-ss, sm+ss, color="C0", alpha=0.22)
 ax2.plot(ug, sm, "-", color="C0", lw=2.0, label=r"MD $L=5$ nm (5-seed mean$\pm$SD)")
-ua5, ta5 = load_abq("bar300K_L5nm_xn"); ax2.plot(ua5, ta5, "--", color="C0", lw=1.6, label="FE XN $L=5$ nm")
+ua5, ta5 = load_abq("bar300Kmean_L5nm_xn"); ax2.plot(ua5, ta5, "--", color="C0", lw=1.6, label="FE XN $L=5$ nm")
 for L in [10, 20, 40]:
     md = np.loadtxt(BAR/f"bar300K_L{L}nm_v10ms_full.dat", comments="#")
     ax2.plot(md[:,0]*0.1, mavg(md[:,1], 15), "-", color=cols[L], lw=1.9, label=rf"MD $L={L}$ nm")
-    ua, ta = load_abq(f"bar300K_L{L}nm_xn"); ax2.plot(ua, ta, "--", color=cols[L], lw=1.6, label=rf"FE XN $L={L}$ nm")
+    ua, ta = load_abq(FE300[L]); ax2.plot(ua, ta, "--", color=cols[L], lw=1.6, label=rf"FE XN $L={L}$ nm")
 ax2.set(xlim=(0, 6.0), ylim=(-2.5, 17.5), xlabel="Total displacement $u$ (nm)", ylabel=r"Normal traction $T_n$ (GPa)",
         title="(b) 300 K (10 m/s) bars: LAMMPS MD vs. Abaqus XN")
 # legenda fora dos eixos: em (b) tapava as curvas de L = 5-10 nm

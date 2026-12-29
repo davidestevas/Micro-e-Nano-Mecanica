@@ -169,6 +169,7 @@ py_rows = [
     ("05_python_bridge/make_execution_log.py", "Maquina A", "Regenera este ficheiro EXECUTION_LOG.md a partir dos logs reais"),
     ("05_python_bridge/analyze_czm_300K_seeds.py", "Maquina A", "Lei 300 K por semente, dt = 1.0 vs 0.5 fs, calibracao media para o FE -> czm_300K_seeds_summary.json"),
     ("05_python_bridge/analyze_bars_300K_dt0p5.py", "Maquina A", "Barras 300 K a dt = 0.5 fs: 3 sementes em L = 10 nm e intervalo de snap-back L = 2-5 nm -> bars_300K_dt0p5_summary.json"),
+    ("05_python_bridge/make_fig_tab_law.py", "Maquina A", "Gera fig07_tabulated_law.pdf (lei tabelada: leis, Riks em torno de L_snap, barras a 0 K)"),
     ("05_python_bridge/make_tabulated_law.py", "Maquina A", "Lei coesiva tabelada a partir da curva MD a 0 K -> 06_abaqus_bars/czm_tab_0K.json"),
     ("05_python_bridge/run_python_timed.py", "Maquina A", "Corre scripts e regista tempo e maquina -> python_timings.csv"),
     ("06_abaqus_bars/make_300K_mean_and_tab.py", "Maquina B", "Gera .inp 300 K (media de 3 sementes) e 0 K (lei tabelada) -> jobs_300K_mean_and_tab.txt"),
@@ -177,14 +178,15 @@ py_rows = [
 # Mapa resultado -> comando (o enunciado pede, para cada resultado, o comando que o produziu)
 result_map = [
     ("Tabela 3.1 (Cij, a, gamma_s, gamma_GB)", "`python3 05_python_bridge/analyze_elastic_300K.py`; `python3 05_python_bridge/analyze_gb_grid.py`", "log.cu_bulk_0K, log.cu_elastic_300K, log.cu_c44_300K, log.cu_npt_300K, gb310_grid_400.csv, surf310_summary.csv"),
-    ("Tabela 3.2 e Fig. 3.1 (leis coesivas)", "`python3 05_python_bridge/analyze_czm_0K.py`; `python3 05_python_bridge/analyze_czm_300K.py`; `python3 05_python_bridge/analyze_czm_300K_seeds.py`; `python3 05_python_bridge/make_figs_final_b.py`", "pull0K_Hmob*.dat, pull300K_*.dat"),
-    ("Tabela 3.3 e Fig. 3.2 (L_snap)", "`abaqus python extract_new_history.py`; `abaqus python extract_bracket_300K.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py`; `python3 05_python_bridge/make_figs_final_b.py`", "*_curve.csv dos brackets, bar300K_L*nm_v10ms_dt0p5.dat"),
-    ("Tabela 3.4 e Fig. 3.3 (barras MD vs FE)", "`python3 05_python_bridge/analyze_bars_0K.py`; `python3 05_python_bridge/analyze_bars_300K.py`; `abaqus python extract_bar_odb.py ...`; `python3 05_python_bridge/make_figs_final_b.py`", "bar0K_L*nm_full.dat, bar300K_L*nm_v10ms_full.dat, abaqus_summary.csv, abaqus_summary_new.csv"),
-    ("Fig. 3.4 (anarmonicidade, NLGEOM)", "`python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/make_figs_final_c.py`", "bulk310_anharmonic_*.dat, bar0K_L*nm_xn_nlgeom_curve.csv"),
+    ("Tabela 3.2 e fig02_czm_laws.pdf (leis coesivas)", "`python3 05_python_bridge/analyze_czm_0K.py`; `python3 05_python_bridge/analyze_czm_300K.py`; `python3 05_python_bridge/analyze_czm_300K_seeds.py`; `python3 05_python_bridge/make_figs_final_b.py`", "pull0K_Hmob*.dat, pull300K_*.dat"),
+    ("Tabela 3.3 e fig03_abaqus_snapback.pdf (L_snap)", "`abaqus python extract_new_history.py`; `abaqus python extract_bracket_300K.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py`; `python3 05_python_bridge/make_figs_final_b.py`", "*_curve.csv dos brackets, bar300K_L*nm_v10ms_dt0p5.dat"),
+    ("Tabela 3.4 e fig04_lammps_vs_abaqus_bars.pdf (barras MD vs FE)", "`python3 05_python_bridge/analyze_bars_0K.py`; `python3 05_python_bridge/analyze_bars_300K.py`; `abaqus python extract_bar_odb.py ...`; `python3 05_python_bridge/make_figs_final_b.py`", "bar0K_L*nm_full.dat, bar300K_L*nm_v10ms_full.dat, abaqus_summary.csv, abaqus_summary_new.csv"),
+    ("fig05_anharmonicity_and_rate.pdf (anarmonicidade, NLGEOM)", "`python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/make_figs_final_c.py`", "bulk310_anharmonic_*.dat, bar0K_L*nm_xn_nlgeom_curve.csv"),
     ("Fig. 2.1 e Fig. 3.5 (geometria, SDEG, OVITO)", "`abaqus python extract_extra_abaqus.py`; `python3 05_python_bridge/fracture_diagnostics.py`; `python3 05_python_bridge/make_figs_final_a.py`", "sdeg_free_M3.json, 08_report/ovito_frames/*"),
-    ("Tabela 4.1 e Fig. 4.1 (GCI)", "`python3 05_python_bridge/compute_gci.py`; `python3 05_python_bridge/make_figs_final_c.py`", "gci_*_r2_M*_curve.csv"),
+    ("Tabela 4.1 e figura do GCI", "`python3 05_python_bridge/compute_gci.py`; `python3 05_python_bridge/make_figs_final_c.py`", "gci_*_r2_M*_curve.csv"),
     ("Tabela 4.2 (sementes, dt, seccao)", "`python3 05_python_bridge/analyze_md_verifications.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py`", "bar300K_L5nm_*.dat, bar300K_L10nm_v10ms_dt0p5*.dat"),
     ("Deriva NVE (Sec. 2.2.2)", "`python3 05_python_bridge/check_nve_drift.py`", "nve_300K_dt1p0.dat, nve_300K_dt0p5.dat"),
+    ("fig07_tabulated_law.pdf e linha da lei tabelada na Tabela 3.3", "`python3 05_python_bridge/make_tabulated_law.py`; `abaqus python make_300K_mean_and_tab.py`; `abaqus python make_retry_failed.py`; `abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_novos_todos.txt`; `python3 05_python_bridge/make_fig_tab_law.py`", "pull0K_Hmob11.dat, czm_tab_0K.json, bar0K_L*nm_tab*_curve.csv"),
     ("Verificacao de um elemento (Sec. 2.4)", "`abaqus python check_verif_odb.py` -> verif_summary.txt", "verif_coh_bilin.odb, verif_coh_xn.odb, verif_c3d8_ortho.odb"),
 ]
 

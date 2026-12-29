@@ -81,7 +81,7 @@
 
 ## 3. Simulacoes Abaqus/Standard 2023 (Maquina B)
 
-### 3.1 Conjunto base e GCI (39 jobs — tempos de `pre.exe` no `.dat`)
+### 3.1 Conjunto base e GCI (39 jobs — tempos reais de `standard.exe` (.msg) em 3 de 39 jobs)
 
 | Job | Comando | Estado / Nota | CPU (s) | Wallclock (s) |
 | :--- | :--- | :--- | :---: | :---: |
@@ -121,9 +121,9 @@
 | `gci_pbc_r2_M1` | `abaqus job=gci_pbc_r2_M1 input=gci_pbc_r2_M1.inp interactive ask_delete=OFF` | COMPLETED | 0.4 | 0.0 |
 | `gci_pbc_r2_M2` | `abaqus job=gci_pbc_r2_M2 input=gci_pbc_r2_M2.inp interactive ask_delete=OFF` | COMPLETED | 0.6 | 0.0 |
 | `gci_pbc_r2_M3` | `abaqus job=gci_pbc_r2_M3 input=gci_pbc_r2_M3.inp interactive ask_delete=OFF` | COMPLETED | 0.8 | 1.0 |
-| `verif_c3d8_ortho` | `abaqus job=verif_c3d8_ortho input=verif_c3d8_ortho.inp interactive ask_delete=OFF` | COMPLETED | 0.3 | 1.0 |
-| `verif_coh_bilin` | `abaqus job=verif_coh_bilin input=verif_coh_bilin.inp interactive ask_delete=OFF` | COMPLETED | 0.3 | 1.0 |
-| `verif_coh_xn` | `abaqus job=verif_coh_xn input=verif_coh_xn.inp interactive ask_delete=OFF` | COMPLETED | 0.1 | 0.0 |
+| `verif_c3d8_ortho` | `abaqus job=verif_c3d8_ortho input=verif_c3d8_ortho.inp interactive ask_delete=OFF` | COMPLETED | 0.1 | 0.0 |
+| `verif_coh_bilin` | `abaqus job=verif_coh_bilin input=verif_coh_bilin.inp interactive ask_delete=OFF` | COMPLETED | 4.1 | 6.0 |
+| `verif_coh_xn` | `abaqus job=verif_coh_xn input=verif_coh_xn.inp interactive ask_delete=OFF` | COMPLETED | 4.2 | 5.0 |
 
 ### 3.2 Verificacoes avancadas (`abaqus_timings_new.csv`, 14 jobs — tempos reais de `standard.exe` lidos do `.msg`)
 
@@ -145,6 +145,42 @@
 | `bar300K_L3p9nm_bilin` | `abaqus job=bar300K_L3p9nm_bilin input=bar300K_L3p9nm_bilin.inp interactive ask_delete=OFF` | COMPLETED (300 K tight L_snap bracket, .msg) | 38.0 | 39.0 |
 
 **Total Abaqus verificacoes (14 jobs `.msg`):** CPU = 593.0 s (9.88 min) | Wallclock = 646.0 s (10.77 min).
+
+### 3.3 Jobs novos (`run_novas_abaqus.ps1` + `run_completar_abaqus.ps1`, 31 jobs, 28 COMPLETED — tempo de parede medido pelo PowerShell)
+
+| Job | Comando | Estado | CPU (s, .msg) | Wallclock (s) |
+| :--- | :--- | :--- | :---: | :---: |
+| `bar300Kmean_L2nm_xn` | `abaqus job=bar300Kmean_L2nm_xn interactive ask_delete=OFF` | COMPLETED | 23.0 | 44.8 |
+| `bar300Kmean_L3nm_xn` | `abaqus job=bar300Kmean_L3nm_xn interactive ask_delete=OFF` | COMPLETED | 30.0 | 42.7 |
+| `bar300Kmean_L5nm_xn` | `abaqus job=bar300Kmean_L5nm_xn interactive ask_delete=OFF` | COMPLETED | 40.0 | 54.8 |
+| `bar300Kmean_L10nm_xn` | `abaqus job=bar300Kmean_L10nm_xn interactive ask_delete=OFF` | COMPLETED | 48.0 | 61.0 |
+| `bar300Kmean_L20nm_xn` | `abaqus job=bar300Kmean_L20nm_xn interactive ask_delete=OFF` | INCOMPLETE | 24.0 | 40.7 |
+| `bar300Kmean_L40nm_xn` | `abaqus job=bar300Kmean_L40nm_xn interactive ask_delete=OFF` | COMPLETED | 120.0 | 133.4 |
+| `bar300Kmean_L2nm_bilin` | `abaqus job=bar300Kmean_L2nm_bilin interactive ask_delete=OFF` | COMPLETED | 21.0 | 34.7 |
+| `bar300Kmean_L3nm_bilin` | `abaqus job=bar300Kmean_L3nm_bilin interactive ask_delete=OFF` | COMPLETED | 28.0 | 42.6 |
+| `bar300Kmean_L5nm_bilin` | `abaqus job=bar300Kmean_L5nm_bilin interactive ask_delete=OFF` | COMPLETED | 37.0 | 50.5 |
+| `bar300Kmean_L10nm_bilin` | `abaqus job=bar300Kmean_L10nm_bilin interactive ask_delete=OFF` | COMPLETED | 45.0 | 58.8 |
+| `bar300Kmean_L20nm_bilin` | `abaqus job=bar300Kmean_L20nm_bilin interactive ask_delete=OFF` | COMPLETED | 64.0 | 77.0 |
+| `bar300Kmean_L2p1nm_xn` | `abaqus job=bar300Kmean_L2p1nm_xn interactive ask_delete=OFF` | COMPLETED | 27.0 | 40.5 |
+| `bar300Kmean_L2p2nm_xn` | `abaqus job=bar300Kmean_L2p2nm_xn interactive ask_delete=OFF` | COMPLETED | 31.0 | 45.2 |
+| `bar300Kmean_L2p3nm_xn` | `abaqus job=bar300Kmean_L2p3nm_xn interactive ask_delete=OFF` | COMPLETED | 31.0 | 44.8 |
+| `bar300Kmean_L3p7nm_bilin` | `abaqus job=bar300Kmean_L3p7nm_bilin interactive ask_delete=OFF` | COMPLETED | 33.0 | 46.8 |
+| `bar300Kmean_L3p8nm_bilin` | `abaqus job=bar300Kmean_L3p8nm_bilin interactive ask_delete=OFF` | COMPLETED | 33.0 | 46.6 |
+| `bar300Kmean_L3p9nm_bilin` | `abaqus job=bar300Kmean_L3p9nm_bilin interactive ask_delete=OFF` | COMPLETED | 36.0 | 48.7 |
+| `bar0K_L2nm_tab` | `abaqus job=bar0K_L2nm_tab interactive ask_delete=OFF` | COMPLETED | 24.0 | 36.6 |
+| `bar0K_L5nm_tab` | `abaqus job=bar0K_L5nm_tab interactive ask_delete=OFF` | COMPLETED | 45.0 | 56.9 |
+| `bar0K_L10nm_tab` | `abaqus job=bar0K_L10nm_tab interactive ask_delete=OFF` | COMPLETED | 49.0 | 64.2 |
+| `bar0K_L20nm_tab` | `abaqus job=bar0K_L20nm_tab interactive ask_delete=OFF` | COMPLETED | 77.0 | 90.9 |
+| `bar0K_L40nm_tab` | `abaqus job=bar0K_L40nm_tab interactive ask_delete=OFF` | INCOMPLETE | 73.0 | 91.0 |
+| `bar0K_L1nm_tab` | `abaqus job=bar0K_L1nm_tab interactive ask_delete=OFF` | COMPLETED | 19.0 | 32.4 |
+| `bar0K_L1p1nm_tab` | `abaqus job=bar0K_L1p1nm_tab interactive ask_delete=OFF` | COMPLETED | 18.0 | 32.3 |
+| `bar0K_L1p2nm_tab` | `abaqus job=bar0K_L1p2nm_tab interactive ask_delete=OFF` | COMPLETED | 18.0 | 32.6 |
+| `bar300Kmean_L20nm_xn_r2` | `abaqus job=bar300Kmean_L20nm_xn_r2 interactive ask_delete=OFF` | COMPLETED | 153.0 | 169.4 |
+| `bar0K_L40nm_tab_r2` | `abaqus job=bar0K_L40nm_tab_r2 interactive ask_delete=OFF` | INCOMPLETE | 88.0 | 107.2 |
+| `verif_c3d8_ortho` | `abaqus job=verif_c3d8_ortho interactive ask_delete=OFF` | COMPLETED | 0.1 | 13.1 |
+| `verif_coh_bilin` | `abaqus job=verif_coh_bilin interactive ask_delete=OFF` | COMPLETED | 4.1 | 18.4 |
+| `verif_coh_xn` | `abaqus job=verif_coh_xn interactive ask_delete=OFF` | COMPLETED | 4.2 | 18.3 |
+| `bar0K_L10nm_tab_r2` | `abaqus job=bar0K_L10nm_tab_r2 interactive ask_delete=OFF` | COMPLETED | 124.0 | 139.6 |
 
 ## 4. Scripts de Analise, Verificacao e Figuras (Python)
 
@@ -174,6 +210,7 @@
 | `05_python_bridge/make_execution_log.py` | Maquina A | `python3 05_python_bridge/make_execution_log.py` | n/d | Regenera este ficheiro EXECUTION_LOG.md a partir dos logs reais |
 | `05_python_bridge/analyze_czm_300K_seeds.py` | Maquina A | `python3 05_python_bridge/analyze_czm_300K_seeds.py` | 9.3 | Lei 300 K por semente, dt = 1.0 vs 0.5 fs, calibracao media para o FE -> czm_300K_seeds_summary.json |
 | `05_python_bridge/analyze_bars_300K_dt0p5.py` | Maquina A | `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | 0.6 | Barras 300 K a dt = 0.5 fs: 3 sementes em L = 10 nm e intervalo de snap-back L = 2-5 nm -> bars_300K_dt0p5_summary.json |
+| `05_python_bridge/make_fig_tab_law.py` | Maquina A | `python3 05_python_bridge/make_fig_tab_law.py` | n/d | Gera fig07_tabulated_law.pdf (lei tabelada: leis, Riks em torno de L_snap, barras a 0 K) |
 | `05_python_bridge/make_tabulated_law.py` | Maquina A | `python3 05_python_bridge/make_tabulated_law.py` | 0.3 | Lei coesiva tabelada a partir da curva MD a 0 K -> 06_abaqus_bars/czm_tab_0K.json |
 | `05_python_bridge/run_python_timed.py` | Maquina A | `python3 05_python_bridge/run_python_timed.py` | n/d | Corre scripts e regista tempo e maquina -> python_timings.csv |
 | `06_abaqus_bars/make_300K_mean_and_tab.py` | Maquina B | `abaqus python make_300K_mean_and_tab.py` | n/d | Gera .inp 300 K (media de 3 sementes) e 0 K (lei tabelada) -> jobs_300K_mean_and_tab.txt |
@@ -183,12 +220,13 @@
 | Resultado no relatorio | Comandos (por ordem) | Dados de entrada |
 | :--- | :--- | :--- |
 | Tabela 3.1 (Cij, a, gamma_s, gamma_GB) | `python3 05_python_bridge/analyze_elastic_300K.py`; `python3 05_python_bridge/analyze_gb_grid.py` | log.cu_bulk_0K, log.cu_elastic_300K, log.cu_c44_300K, log.cu_npt_300K, gb310_grid_400.csv, surf310_summary.csv |
-| Tabela 3.2 e Fig. 3.1 (leis coesivas) | `python3 05_python_bridge/analyze_czm_0K.py`; `python3 05_python_bridge/analyze_czm_300K.py`; `python3 05_python_bridge/analyze_czm_300K_seeds.py`; `python3 05_python_bridge/make_figs_final_b.py` | pull0K_Hmob*.dat, pull300K_*.dat |
-| Tabela 3.3 e Fig. 3.2 (L_snap) | `abaqus python extract_new_history.py`; `abaqus python extract_bracket_300K.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py`; `python3 05_python_bridge/make_figs_final_b.py` | *_curve.csv dos brackets, bar300K_L*nm_v10ms_dt0p5.dat |
-| Tabela 3.4 e Fig. 3.3 (barras MD vs FE) | `python3 05_python_bridge/analyze_bars_0K.py`; `python3 05_python_bridge/analyze_bars_300K.py`; `abaqus python extract_bar_odb.py ...`; `python3 05_python_bridge/make_figs_final_b.py` | bar0K_L*nm_full.dat, bar300K_L*nm_v10ms_full.dat, abaqus_summary.csv, abaqus_summary_new.csv |
-| Fig. 3.4 (anarmonicidade, NLGEOM) | `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/make_figs_final_c.py` | bulk310_anharmonic_*.dat, bar0K_L*nm_xn_nlgeom_curve.csv |
+| Tabela 3.2 e fig02_czm_laws.pdf (leis coesivas) | `python3 05_python_bridge/analyze_czm_0K.py`; `python3 05_python_bridge/analyze_czm_300K.py`; `python3 05_python_bridge/analyze_czm_300K_seeds.py`; `python3 05_python_bridge/make_figs_final_b.py` | pull0K_Hmob*.dat, pull300K_*.dat |
+| Tabela 3.3 e fig03_abaqus_snapback.pdf (L_snap) | `abaqus python extract_new_history.py`; `abaqus python extract_bracket_300K.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py`; `python3 05_python_bridge/make_figs_final_b.py` | *_curve.csv dos brackets, bar300K_L*nm_v10ms_dt0p5.dat |
+| Tabela 3.4 e fig04_lammps_vs_abaqus_bars.pdf (barras MD vs FE) | `python3 05_python_bridge/analyze_bars_0K.py`; `python3 05_python_bridge/analyze_bars_300K.py`; `abaqus python extract_bar_odb.py ...`; `python3 05_python_bridge/make_figs_final_b.py` | bar0K_L*nm_full.dat, bar300K_L*nm_v10ms_full.dat, abaqus_summary.csv, abaqus_summary_new.csv |
+| fig05_anharmonicity_and_rate.pdf (anarmonicidade, NLGEOM) | `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/make_figs_final_c.py` | bulk310_anharmonic_*.dat, bar0K_L*nm_xn_nlgeom_curve.csv |
 | Fig. 2.1 e Fig. 3.5 (geometria, SDEG, OVITO) | `abaqus python extract_extra_abaqus.py`; `python3 05_python_bridge/fracture_diagnostics.py`; `python3 05_python_bridge/make_figs_final_a.py` | sdeg_free_M3.json, 08_report/ovito_frames/* |
-| Tabela 4.1 e Fig. 4.1 (GCI) | `python3 05_python_bridge/compute_gci.py`; `python3 05_python_bridge/make_figs_final_c.py` | gci_*_r2_M*_curve.csv |
+| Tabela 4.1 e figura do GCI | `python3 05_python_bridge/compute_gci.py`; `python3 05_python_bridge/make_figs_final_c.py` | gci_*_r2_M*_curve.csv |
 | Tabela 4.2 (sementes, dt, seccao) | `python3 05_python_bridge/analyze_md_verifications.py`; `python3 05_python_bridge/compute_stats.py`; `python3 05_python_bridge/analyze_bars_300K_dt0p5.py` | bar300K_L5nm_*.dat, bar300K_L10nm_v10ms_dt0p5*.dat |
 | Deriva NVE (Sec. 2.2.2) | `python3 05_python_bridge/check_nve_drift.py` | nve_300K_dt1p0.dat, nve_300K_dt0p5.dat |
+| fig07_tabulated_law.pdf e linha da lei tabelada na Tabela 3.3 | `python3 05_python_bridge/make_tabulated_law.py`; `abaqus python make_300K_mean_and_tab.py`; `abaqus python make_retry_failed.py`; `abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_novos_todos.txt`; `python3 05_python_bridge/make_fig_tab_law.py` | pull0K_Hmob11.dat, czm_tab_0K.json, bar0K_L*nm_tab*_curve.csv |
 | Verificacao de um elemento (Sec. 2.4) | `abaqus python check_verif_odb.py` -> verif_summary.txt | verif_coh_bilin.odb, verif_coh_xn.odb, verif_c3d8_ortho.odb |
