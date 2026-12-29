@@ -1,5 +1,6 @@
 job,wallclock_s,cpu_s,status
 bar0K_L10nm_tab,50.0,49.0,COMPLETED
+bar0K_L10nm_tab_r2,126.0,124.0,COMPLETED
 bar0K_L1nm_tab,20.0,19.0,COMPLETED
 bar0K_L1p1nm_tab,20.0,18.0,COMPLETED
 bar0K_L1p2nm_tab,19.0,18.0,COMPLETED
