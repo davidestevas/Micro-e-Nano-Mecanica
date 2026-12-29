@@ -1,0 +1,75 @@
+
+===== bar300Kmean_L20nm_xn =====
+
+> bar300Kmean_L20nm_xn.msg:45:     CONTACT FORCE ERROR TOLERANCE FOR CONVERT SDI=YES                 1.00    
+  bar300Kmean_L20nm_xn.msg:46:     DISPLACEMENT COMPATIBILITY TOLERANCE FOR DCOUP ELEMENTS           1.000E-05
+  bar300Kmean_L20nm_xn.msg:47:     ROTATION COMPATIBILITY TOLERANCE FOR DCOUP ELEMENTS               1.000E-05
+  bar300Kmean_L20nm_xn.msg:48:
+  bar300Kmean_L20nm_xn.msg:49: EQUILIBRIUM WILL BE CHECKED FOR SEVERE DISCONTINUITY ITERATIONS
+> bar300Kmean_L20nm_xn.msg:4954: ***ERROR: TOO MANY ATTEMPTS MADE FOR THIS INCREMENT
+  bar300Kmean_L20nm_xn.msg:4955:
+> bar300Kmean_L20nm_xn.msg:4956: ***ERROR: THE ANALYSIS HAS BEEN TERMINATED DUE TO PREVIOUS ERRORS. ALL OUTPUT 
+  bar300Kmean_L20nm_xn.msg:4957:           REQUESTS HAVE BEEN WRITTEN FOR THE LAST CONVERGED INCREMENT.
+  bar300Kmean_L20nm_xn.msg:4958:
+  bar300Kmean_L20nm_xn.msg:4959:
+  bar300Kmean_L20nm_xn.msg:4960:
+> bar300Kmean_L20nm_xn.msg:4975:                       2  ERROR MESSAGES
+  bar300Kmean_L20nm_xn.msg:4976:
+  bar300Kmean_L20nm_xn.msg:4977:
+  bar300Kmean_L20nm_xn.msg:4978:
+  bar300Kmean_L20nm_xn.msg:4979:     JOB TIME SUMMARY
+
+
+
+   1    80   1     0     1     1             0.942      0.01115               R
+   1    81   1     0     2     2             0.953      0.01098               R
+   1    82   1     0     2     2             0.964      0.01089               R
+   1    83   1     0     1     1             0.975      0.01073               R
+   1    84   1     0     2     2             0.985      0.01024               R
+   1    85   1     0     2     2             0.995      0.009621              R
+   1    86   1     0     5     5             0.994     -0.0004446             R
+   1    87   1U    0     5     5             0.994      0.02239               R
+   1    87   2U    0     5     5             0.994      0.006766              R
+   1    87   3U    0     5     5             0.994      0.0005070             R
+   1    87   4U    0     5     5             0.994      5.471e-05             R
+   1    87   5U    0     5     5             0.994      4.751e-05             R
+   1    87   6U    0     5     5             0.994      4.751e-05             R
+                          
+ THE ANALYSIS HAS NOT BEEN COMPLETED
+===== bar0K_L40nm_tab =====
+
+> bar0K_L40nm_tab.msg:45:     CONTACT FORCE ERROR TOLERANCE FOR CONVERT SDI=YES                 1.00    
+  bar0K_L40nm_tab.msg:46:     DISPLACEMENT COMPATIBILITY TOLERANCE FOR DCOUP ELEMENTS           1.000E-05
+  bar0K_L40nm_tab.msg:47:     ROTATION COMPATIBILITY TOLERANCE FOR DCOUP ELEMENTS               1.000E-05
+  bar0K_L40nm_tab.msg:48:
+  bar0K_L40nm_tab.msg:49: EQUILIBRIUM WILL BE CHECKED FOR SEVERE DISCONTINUITY ITERATIONS
+> bar0K_L40nm_tab.msg:9840: ***ERROR: TIME INCREMENT REQUIRED IS LESS THAN THE MINIMUM SPECIFIED
+  bar0K_L40nm_tab.msg:9841:
+> bar0K_L40nm_tab.msg:9842: ***ERROR: THE ANALYSIS HAS BEEN TERMINATED DUE TO PREVIOUS ERRORS. ALL OUTPUT 
+  bar0K_L40nm_tab.msg:9843:           REQUESTS HAVE BEEN WRITTEN FOR THE LAST CONVERGED INCREMENT.
+  bar0K_L40nm_tab.msg:9844:
+  bar0K_L40nm_tab.msg:9845:
+  bar0K_L40nm_tab.msg:9846:
+> bar0K_L40nm_tab.msg:9861:                       2  ERROR MESSAGES
+  bar0K_L40nm_tab.msg:9862:
+  bar0K_L40nm_tab.msg:9863:
+  bar0K_L40nm_tab.msg:9864:
+  bar0K_L40nm_tab.msg:9865:     JOB TIME SUMMARY
+
+
+
+   1   129   2     0     1     1             1.00       5.769e-10             R
+   1   130   1     0     1     1             1.00       8.653e-10             R
+   1   131   1U    0     5     5             1.00       5.107e-08             R
+   1   131   2     0     1     1             1.00       4.867e-10             R
+   1   132   1     0     1     1             1.00       7.301e-10             R
+   1   133   1     0     1     1             1.00       1.095e-09             R
+   1   134   1U    0     5     5             1.00       5.634e-08             R
+   1   134   2     0     1     1             1.00       6.160e-10             R
+   1   135   1     0     1     1             1.00       9.241e-10             R
+   1   136   1U    0     5     5             1.00       5.985e-08             R
+   1   136   2     0     1     1             1.00       8.831e-10             R
+   1   137   1U    0     5     5             1.00       6.187e-08             R
+   1   137   2U    0     5     5             1.00       6.187e-08             R
+                          
+ THE ANALYSIS HAS NOT BEEN COMPLETED
