@@ -29,3 +29,12 @@ __pycache__/
 # Os .msg e .dat do Abaqus sao texto pequeno e guardam os tempos reais (JOB TIME SUMMARY):
 # ficam no repositorio para rastreabilidade (o enunciado pede que os logs sejam guardados).
 !06_abaqus_bars/*.msg
+
+# Compilacao LaTeX do relatorio (o PDF final e entregue a parte)
+08_report/*.aux
+08_report/*.bbl
+08_report/*.blg
+08_report/*.log
+08_report/*.out
+08_report/*.toc
+08_report/main.pdf
