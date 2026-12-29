@@ -120,19 +120,24 @@ def extract_job(jobname):
 
 if __name__ == "__main__":
     # Uso: abaqus python extract_bar_odb.py job1 job2 ...
-    #      abaqus python extract_bar_odb.py --out=abaqus_summary_new.csv --list=jobs_300K_mean_and_tab.txt
+    #      abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_300K_mean_and_tab.txt
+    # (o "abaqus python" rejeita argumentos com "-" e "=", por isso usa-se "CHAVE:valor")
     out_csv = "abaqus_summary.csv"
     jobs = []
     for a in sys.argv[1:]:
-        if a.startswith("--out="):
-            out_csv = a.split("=", 1)[1]
-        elif a.startswith("--list="):
-            jobs += [l.strip() for l in open(a.split("=", 1)[1]) if l.strip()]
+        if a.startswith("OUT:"):
+            out_csv = a[4:]
+        elif a.startswith("LIST:"):
+            jobs += [l.strip() for l in open(a[5:]) if l.strip()]
         else:
             jobs.append(a)
     rows = []
     for j in jobs:
-        r = extract_job(j)
+        try:
+            r = extract_job(j)
+        except Exception as e:
+            print("%-24s | ERRO na extracao: %s" % (j, e))
+            r = None
         if r is not None:
             rows.append(r)
     if rows:

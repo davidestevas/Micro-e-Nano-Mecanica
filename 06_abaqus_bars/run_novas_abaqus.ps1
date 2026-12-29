@@ -20,7 +20,7 @@ $jobs = Get-Content jobs_300K_mean_and_tab.txt | Where-Object { $_.Trim() -ne ""
 foreach ($j in $jobs) { Run-AbqTimed $j }
 
 # 2. Curvas e tabela resumo dos jobs novos (nao reescreve abaqus_summary.csv)
-abaqus python extract_bar_odb.py --out=abaqus_summary_new.csv --list=jobs_300K_mean_and_tab.txt
+abaqus python extract_bar_odb.py OUT:abaqus_summary_new.csv LIST:jobs_300K_mean_and_tab.txt
 
 # 3. Verificacao de um elemento (o relatorio cita estes numeros): guardar a saida em texto
 abaqus python check_verif_odb.py | Tee-Object -FilePath verif_summary.txt

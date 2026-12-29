@@ -1,4 +1,5 @@
 from __future__ import print_function, division
+import os
 from odbAccess import openOdb
 
 def get_nset(odb, name):
@@ -19,6 +20,9 @@ for name, expected_t0, expected_Gc in [
     ("verif_coh_bilin", 15.6991, 2.126821),
     ("verif_coh_xn",    15.6991, 2.126821),
 ]:
+    if not os.path.exists(name + ".odb"):
+        print("=== %s: .odb em falta (correr primeiro: abaqus python make_verif_inputs.py; abaqus job=%s) ===" % (name, name))
+        continue
     odb = openOdb(name + ".odb", readOnly=True)
     step = odb.steps["PULL"]
     top_set = get_nset(odb, "TOP")
@@ -45,10 +49,15 @@ for name, expected_t0, expected_Gc in [
 # --- C3D8 rodado para [310]: deformacao uniaxial eps33 = 1e-3 (topo e base sem deslocamento lateral)
 # Resposta esperada: sigma33 / eps33 = C'_3333 = 188.84 GPa (Tabela 3.1; com sigma_xz livre seria M = 177.73 GPa)
 C3333_ref = 188.84
-odb = openOdb("verif_c3d8_ortho.odb", readOnly=True)
-fr = odb.steps["UNIAX_STRAIN"].frames[-1]
-s33 = [v.data[2] for v in fr.fieldOutputs["S"].values]
-odb.close()
-C_fe = (sum(s33) / len(s33)) / 1.0e-3
-print("=== VERIFICACAO: verif_c3d8_ortho ===")
-print("  sigma33/eps33 = %.3f GPa (alvo C'_3333 = %.2f GPa, erro = %+.3f%%)" % (C_fe, C3333_ref, 100.0 * (C_fe / C3333_ref - 1.0)))
+if not os.path.exists("verif_c3d8_ortho.odb"):
+    print("=== verif_c3d8_ortho: .odb em falta ===")
+else:
+    odb = openOdb("verif_c3d8_ortho.odb", readOnly=True)
+    fr = odb.steps["UNIAX_STRAIN"].frames[-1]
+    # S sai no referencial local do *ORIENTATION; a reacao RF3 no topo (area 1 nm^2) esta no global
+    top = get_nset(odb, "TOP")
+    rf3 = sum(v.data[2] for v in fr.fieldOutputs["RF"].getSubset(region=top).values)
+    odb.close()
+    C_fe = (rf3 / 1.0) / 1.0e-3
+    print("=== VERIFICACAO: verif_c3d8_ortho ===")
+    print("  sigma33/eps33 = %.3f GPa (alvo C'_3333 = %.2f GPa, erro = %+.3f%%)" % (C_fe, C3333_ref, 100.0 * (C_fe / C3333_ref - 1.0)))
