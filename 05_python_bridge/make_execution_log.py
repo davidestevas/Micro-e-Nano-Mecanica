@@ -119,6 +119,7 @@ if ps_csv.exists():
         for r in csv.DictReader(f):
             j = r["job"]
             c = msg_all.get(j, (float("nan"), None))[0]
+            abq_ps = [x for x in abq_ps if x[0] != j]  # fica so a ultima corrida de cada job
             abq_ps.append((j, f"abaqus job={j} interactive ask_delete=OFF", r["status"], c, float(r["wallclock_s"])))
 
 # Scripts Python com tempo medido (run_python_timed.py); fica a ultima execucao de cada script
@@ -207,7 +208,7 @@ L = [
 ] + [f"| `{j}` | `{cmd}` | {st} | {c:.1f} | {w:.1f} |" for j, cmd, st, c, w in abq_new] + [
     "", f"**Total Abaqus verificacoes ({len(abq_new)} jobs `.msg`):** CPU = {sum(c for _,_,_,c,_ in abq_new):.1f} s ({sum(c for _,_,_,c,_ in abq_new)/60:.2f} min) | Wallclock = {sum(w for _,_,_,_,w in abq_new):.1f} s ({sum(w for _,_,_,_,w in abq_new)/60:.2f} min).",
 ] + ([
-    "", f"### 3.3 Jobs novos (`run_novas_abaqus.ps1`, {len(abq_ps)} jobs — tempo de parede medido pelo PowerShell)", "",
+    "", f"### 3.3 Jobs novos (`run_novas_abaqus.ps1` + `run_completar_abaqus.ps1`, {len(abq_ps)} jobs, {sum(1 for x in abq_ps if x[2] == 'COMPLETED')} COMPLETED — tempo de parede medido pelo PowerShell)", "",
     "| Job | Comando | Estado | CPU (s, .msg) | Wallclock (s) |", "| :--- | :--- | :--- | :---: | :---: |"
 ] + [f"| `{j}` | `{cmd}` | {st} | {c:.1f} | {w:.1f} |" for j, cmd, st, c, w in abq_ps] if abq_ps else []) + [
     "", "## 4. Scripts de Analise, Verificacao e Figuras (Python)", "",
